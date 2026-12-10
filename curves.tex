@@ -14,7 +14,7 @@ To learn more about this problem check the reference given after Exercise~\ref{e
 The notion of curve comes with many variations.
 Some of them are described by nouns (path, arc, and so on) and  
 others by adjectives (closed, open, proper, simple, smooth, and so on).
-The following picture gives an idea about four of these variations.
+The picture illustrates the terms simple and closed.
 
 \vskip-0mm
 \begin{figure}[h!]
@@ -39,7 +39,7 @@ The following picture gives an idea about four of these variations.
 \vskip-0mm
 
 This chapter covers all these definitions.
-One may skip this chapter and use it as a quick reference while reading the book.
+One may skim this chapter and use it as a quick reference while reading the book.
 
 \section{Simple curves}
 
@@ -50,7 +50,7 @@ Recall that a \index{real interval}\emph{real interval} is a connected subset of
 A bijective continuous map $f\:X\to Y$ between subsets of some metric spaces is called a {}\emph{homeomorphism} if its inverse $f^{-1}\:Y\z\to X$ is continuous.  
 
 \begin{thm}{Definition} 
-A connected subset $\gamma$ in a metric space is called a \index{simple curve}\emph{simple curve} if it is \index{locally homeomorphic}\emph{locally} homeomorphic to a real interval;
+A connected subset $\gamma$ with at least two points in a metric space is called a \index{simple curve}\emph{simple curve} if it is \index{locally homeomorphic}\emph{locally} homeomorphic to a real interval;
 that is, any point $p\in\gamma$ has a neighborhood in $\gamma$ that is homeomorphic to a real interval.
 \end{thm}
 
@@ -58,8 +58,8 @@ It turns out that any simple curve $\gamma$ can be \index{parametrization}\emph{
 That is, there is a homeomorphism $\GG\to\gamma$ 
 where $\GG$ is a real interval (open, closed, or semi-open) or the circle
 \[\mathbb{S}^1=\set{(x,y)\in\mathbb{R}^2}{x^2+y^2=1}.\] 
-A complete proof of the latter statement is given by David Gale \cite{gale}.
-The proof is not hard, but it would take us away from the main subject.
+The proof is not hard, but it would take us away from the main subject;
+it is outlined by David Gale in~\cite{gale}.
 %A~finicky reader may add this property in the definition of curves.
 
 The parametrization $\GG\to\gamma$ describes the curve completely.
@@ -70,7 +70,7 @@ Note, however, that any simple curve admits many parametrizations.
 \begin{thm}{Exercise}\label{ex:9}
 
 \begin{subthm}{ex:9:compact}
-Show that the image of any continuous injective map $\gamma\:[0,1]\to\mathbb{R}^2$ is a simple arc.
+Show that the image of any continuous injective map $\gamma\:[0,1]\to\mathbb{R}^2$ is a simple curve.
 \end{subthm}
 
 \begin{subthm}{ex:9:9}
@@ -122,8 +122,8 @@ Then we say that $\gamma_2$ is a \index{reparametrization}\emph{reparametrizatio
 \footnote{In general, $\gamma_1$ is \textit{not} a reparametrization of $\gamma_2$.
 In other words, according to our definition, the described relation \textit{being a reparametrization} is not symmetric;
 in particular, it is not an equivalence relation.
-Usually, it is fixed by extending it to the minimal equivalence relation that includes ours \cite[2.5.1]{burago-burago-ivanov}.
-But we will stick to our version.}
+(Usually, it is fixed by extending it to the minimal equivalence relation that includes ours \cite[2.5.1]{burago-burago-ivanov}.
+But we will stick to our version.)}
 of $\gamma_1$ by $\tau$.
 
 
@@ -225,7 +225,7 @@ Find a parametrization of the cubic parabola $y=x^3$ in the plane that is smooth
 \section{Implicitly defined curves}\label{sec:implicit-curves}
 
 Suppose $f\:\mathbb{R}^2\to \mathbb{R}$ is a smooth function; 
-that is, all its partial derivatives are defined everywhere.
+that is, all its partial derivatives of every order exist and are continuous.
 Let $\gamma\subset \mathbb{R}^2$ be its level set described by  the equation $f(x,y)=0$.
 
 Assume $0$ is a \index{regular!value}\emph{regular value} of~$f$; that is, the gradient $\nabla_p f$ does not vanish at any point $p\in \gamma$.
@@ -233,7 +233,7 @@ In other words, if $f(p)=0$, then
 $f_x(p)\ne 0$ or $f_y(p)\ne 0$.%
 \footnote{Here $f_x$ is a shortcut notation for the partial derivative
 $\tfrac{\partial f}{\partial x}$.\index{10f@$f_x$ (partial derivative)}}
-If $\gamma$ is connected, then by the implicit function theorem (\ref{thm:imlicit}), it is a smooth simple curve. 
+If $\gamma$ is connected, then by the implicit function theorem (\ref{thm:imlicit}), it is a smooth simple curve: one can choose a parametrization with velocity vector $(-f_y,f_x)$ at any point.
 
 The described condition is sufficient but \textit{not necessary}.
 For example, zero is \textit{not} a regular value of the function $f(x,y)=y^2$, but the equation $f(x,y)=0$ describes a smooth curve --- the $x$-axis.
@@ -241,14 +241,14 @@ For example, zero is \textit{not} a regular value of the function $f(x,y)=y^2$, 
 Similarly, assume $(f,h)$ is a pair of smooth functions defined in $\mathbb{R}^3$.
 Again, the implicit function theorem (\ref{thm:imlicit}) implies that the system of equations
 \[\begin{cases}
-   f(x,y,z)=0,
-   \\
-   h(x,y,z)=0
+   f(x,y,z)=0,\\ h(x,y,z)=0
   \end{cases}
 \]
 defines a smooth space curve if the set $\gamma$ of solutions is connected, and $0$ is a regular value of the map $F\:\mathbb{R}^3\to\mathbb{R}^2$ defined by
 \[F\:(x,y,z)\mapsto (f(x,y,z),h(x,y,z)).\]
-It means that the gradients $\nabla f$ and $\nabla h$ are linearly independent at any point $p\in \gamma$.
+In this case the gradients $\nabla f$ and $\nabla h$ are linearly independent at any point $p\in \gamma$.
+(One can choose a parametrization with velocity vector $\nabla f\times\nabla h$ at any point.)
+
 In other words, the Jacobian matrix
 \[
 \Jac_pF=\begin{pmatrix}
@@ -279,7 +279,7 @@ x^2+y^2+z^2&=1
 \\
 x^2+\ell\cdot x+y^2&=0
 \end{cases}\]
-describes a smooth curve.
+describes a single smooth simple curve.
 \end{thm}
 
 \section{Proper, closed, and open curves}\label{sec:proper-curves}
@@ -290,8 +290,7 @@ For example, the curve $\gamma(t)=(e^t,0,0)$ defined on the real line is not pro
 Indeed, the half-line $(-\infty,0]$ is not compact, but it is the inverse image of the closed unit ball around the origin.
 
 \begin{thm}{Exercise}\label{ex:open-curve}
-Suppose $\gamma\:\mathbb{R}\to\mathbb{R}^3$ is a proper curve.
-Show that  $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
+Show that a curve $\gamma\:\mathbb{R}\to\mathbb{R}^3$ is a proper if and only if $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
 \end{thm}
 
 
@@ -309,7 +308,7 @@ Show that a simple space curve is proper if and only if it is a closed set.
 
 A proper simple curve is called \index{open!curve}\emph{open} if it is not closed and has no endpoints.
 So any simple proper curve without endpoints is either closed or open.
-The terms \textit{open curve} and \textit{closed curve} have nothing to do with open and closed sets.
+Here \textit{open} and \textit{closed} refer to whether the curve closes up on itself; the same adjectives make a very different meaning for sets.
 
 \begin{thm}{Exercise}\label{ex:proper-curve}
 Use Jordan's theorem (\ref{thm:jordan}) to show that any simple open plane curve divides the plane in two connected components.  

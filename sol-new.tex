@@ -36,12 +36,12 @@ Note that for any $x\in [0,1]$ the set $\beta^{-1}\{\beta(x)\}$ is connected.
 
 It remains to show that a reparametrization of $\beta$ is a simple path.
 In order to do that, we need to construct a non-decreasing surjective function $\tau\:[0,1]\z\to[0,1]$ such that 
-$\tau(t_1)\z=\tau(t_2)$ if and only if there is a connected component $(a,b)\subset\hat \Omega$ such that $t_1,t_2\z\in [a,b]$.
+$\tau(t_1)\z=\tau(t_2)$ if and only if $t_1=t_2$ or $t_1$ and $t_2$ lie in one connected component of $\hat \Omega$.
 
 The required function $\tau$ can be constructed similarly to the so-called {}\emph{devil's staircase} --- learn this construction and modify it.
 
 \parit{Source:}
-This argument is due to Reinhard Börger \cite{borger}; see also the note by Jeremy Brazas \cite{brazas}.
+This argument appears in the lecture notes of Adrien Douady and John Hubbard \cite{douady-hubbard}; see also the notes by Reinhard Börger \cite{borger} and Jeremy Brazas \cite{brazas}.
 
 \parbf{\ref{ex:L-shape}.}
 Denote the union of two half-axes by~$L$.
@@ -89,14 +89,23 @@ For $\ell=0$ the system describes a pair of points $(0,0,\pm1)$, so we can assum
 
 The first equation describes the unit sphere centered at the origin, and the second equation describes a cylinder over the circle in the $(x,y)$-plane with center at $(-\tfrac\ell2,0)$ and radius~$|\tfrac\ell2|$.
 
+\begin{Figure}
+\centering
+\vskip-5mm
+\begin{lpic}[t(2mm),b(0mm),r(0mm),l(0mm)]{asy/viviani(1)}
+\lbl[r]{-.5,18;$x$}
+\lbl[l]{41,22;$y$}
+\lbl[r]{18,54;$z$}
+\end{lpic}
+\end{Figure}
+
 Find the gradients $\nabla f$ and $\nabla h$ for the functions
 \begin{align*}
  f(x,y,z)&=x^2+y^2+z^2-1,
  \\
  h(x,y,z)&=x^2+\ell\cdot x+y^2.
 \end{align*}
-Show that for $\ell\ne 0$,
-the gradients are linearly dependent only on the $x$-axis.
+Show that if $\nabla f$ and $\nabla h$ are be linearly dependent at a point of the intersection, then this point lies on the $x$-axis.
 Conclude that for $\ell\ne\pm 1$ each connected component of the set of solutions is a smooth curve.
 
 Show that 
@@ -108,17 +117,7 @@ Show that
 The linear independence of the gradients provides only a sufficient condition.
 Therefore, the case $\ell=\pm1$ has to be checked by hand.
 In this case, a neighborhood of $(\pm1,0,0)$ does not admit a smooth regular parametrization --- try to prove it. 
-The case $\ell=1$ is shown on the picture.
-
-\begin{Figure}
-\centering
-\vskip-0mm
-\begin{lpic}[t(2mm),b(0mm),r(0mm),l(0mm)]{asy/viviani(1)}
-\lbl[r]{-.5,18;$x$}
-\lbl[l]{41,22;$y$}
-\lbl[r]{18,54;$z$}
-\end{lpic}
-\end{Figure}
+The case $\ell=-1$ is shown in the picture.
 
 \parit{Remark.}
 In the case $\ell=\pm1$, the curve is called {}\emph{Viviani's curve}.
@@ -848,8 +847,10 @@ $\tgc{\gamma_a}=0$ and $\tc{\gamma_a}=4\cdot\theta_a$.
 
 \parit{Case $a=-1$.}
 The velocity $\gamma'_{-1}(t)$ vanishes at $t=0$ and $2\cdot\pi$.
-Nevertheless, the curve admits a smooth regular parametrization --- find it.
-You should get $\tc{\gamma_{-1}}=-\tgc{\gamma_{-1}}=\pi$.
+Show that the curvature of $\gamma_{-1}$ blows up at the endpoints;
+conclude that $\gamma_{-1}$ is not smooth.
+Thus, formally speaking $\tgc{\gamma_{-1}}$ and $\tc{\gamma_{-1}}$ are undefined.
+(If you define them as the limits for subarcs $\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}$ as $\varepsilon\to 0$; you should get $\tc{\gamma_{-1}}=-\tgc{\gamma_{-1}}=\pi$.)
 
 \parit{Case $a=1$.}
 The velocity $\gamma'_1(t)$ vanishes at $t=\pi$.
@@ -859,7 +860,6 @@ So $\gamma_1(t)$ has undefined total signed curvature.
 The curve is a joint of two smooth arcs with external angle $\pi$, and
 the total curvature of each arc is $\tfrac\pi2$, so 
 $\tc{\gamma_{1}}=\tfrac\pi2+\pi+\tfrac\pi2=2\cdot\pi$.
-
 
 \parbf{\ref{ex:zero-tsc}.}
 The answers are shown.
