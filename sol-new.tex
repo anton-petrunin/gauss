@@ -41,8 +41,8 @@ $\tau(t_1)\z=\tau(t_2)$ if and only if $t_1=t_2$ or $t_1$ and $t_2$ lie in the c
 The required function $\tau$ can be constructed similarly to the so-called {}\emph{devil's staircase} --- learn this construction and modify it.
 
 \parit{Source:}
-This construction is due to Stefan Mazurkiewicz \cite{mazurkiewicz1913}.
-A note of B. J. Ball \cite{ball1984} discusses a standard error in the proof of this statement that appeared in several textbooks.
+This construction is essentially due to Stefan Mazurkiewicz \cite{mazurkiewicz1913}.
+A note of B. J. Ball \cite{ball1984} discusses a related error in the proof of this statement that appeared in several textbooks.
 See also the notes by Reinhard Börger \cite{borger} and Jeremy Brazas \cite{brazas}.
 
 \parbf{\ref{ex:L-shape}.}
@@ -123,8 +123,8 @@ The case $\ell=-1$ is shown in the picture.
 
 \parit{Remark.}
 In the case $\ell=\pm1$, the curve is called {}\emph{Viviani's curve}.
-It admits the following smooth regular parametrization with a self-intersection at $(\pm1,0,0)$
-\[t\mapsto(\pm(\cos t)^2,\cos t\cdot\sin t,\sin t).\]
+It admits the following smooth regular parametrization with a self-intersection at $(\mp1,0,0)$
+\[t\mapsto(\mp\cdot(\cos t)^2,\cos t\cdot\sin t,\sin t).\]
 
 \parbf{\ref{ex:open-curve}.}
 Assume that $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
@@ -851,10 +851,9 @@ $\tgc{\gamma_a}=0$ and $\tc{\gamma_a}=4\cdot|\theta_a|$.
 The velocity $\gamma'_{-1}(t)$ vanishes at $t=0$ and $2\cdot\pi$.
 Show that the curvature of $\gamma_{-1}$ blows up at the endpoints;
 conclude that $\gamma_{-1}$ is not smooth.
-Thus, $\tc{\gamma_{-1}}$ and $\tgc{\gamma_{-1}}$ are undefined if they are defined as in \ref{sec:Total curvature} and \ref{sec:Total signed curvature}, respectivley.
-
-(For the generlized definiton in \ref{sec:Generalized curvature}, you should get $\tc{\gamma_{-1}}=\pi$, and if you define
-\[\tgc{\gamma_{-1}}\df\lim_{\varepsilon\to0+}\tgc{\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}};\]
+Thus, $\tc{\gamma_{-1}}$ and $\tgc{\gamma_{-1}}$ are undefined if they are defined as in \ref{sec:Total curvature} and \ref{sec:Total signed curvature}, respectively.
+(For the generalized definition in \ref{sec:Generalized curvature}, you should get $\tc{\gamma_{-1}}=\pi$, and if you define
+$\tgc{\gamma_{-1}}\df\lim_{\varepsilon\to0+}\tgc{\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}}$;
 you should get $\tgc{\gamma_{-1}}=-\pi$.)
 
 \parit{Case $a=1$.}
@@ -865,10 +864,11 @@ So $\gamma_1(t)$ has undefined total signed curvature.
 
 As in the previous case, the curvature blows up at $t=\pi$;
 therefore $\gamma_1(t)$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
-For the generlized definiton in \ref{sec:Generalized curvature},
-The curve is a joint of two arcs with external angle $\pi$, and
-the total curvature of each arc is $\tfrac\pi2$, so 
+For the generalized definition in \ref{sec:Generalized curvature},
+the curve is a joint of two arcs with external angle $\pi$,
+and the total curvature of each arc is $\tfrac\pi2$, so
 $\tc{\gamma_{1}}=\tfrac\pi2+\pi+\tfrac\pi2=2\cdot\pi$.
+(For an inscribed polygon with a vertex at the cusp, the turn at that vertex tends to $\pi$ as its two neighbors approach the cusp.)
 
 \parbf{\ref{ex:zero-tsc}.}
 The answers are shown.
