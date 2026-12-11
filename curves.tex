@@ -233,7 +233,7 @@ In other words, if $f(p)=0$, then
 $f_x(p)\ne 0$ or $f_y(p)\ne 0$.%
 \footnote{Here $f_x$ is a shortcut notation for the partial derivative
 $\tfrac{\partial f}{\partial x}$.\index{10f@$f_x$ (partial derivative)}}
-If $\gamma$ is connected, then by the implicit function theorem (\ref{thm:imlicit}), it is a smooth simple curve: one can choose a parametrization with velocity vector $(-f_y,f_x)$ at any point.
+If $\gamma$ is connected, then by the implicit function theorem (\ref{thm:imlicit}), it is a smooth simple curve: one can choose a parametrization with velocity vector $(-f_y,f_x)$ at any point (apply \ref{thm:ODE}).
 
 The described condition is sufficient but \textit{not necessary}.
 For example, zero is \textit{not} a regular value of the function $f(x,y)=y^2$, but the equation $f(x,y)=0$ describes a smooth curve --- the $x$-axis.
@@ -290,7 +290,7 @@ For example, the curve $\gamma(t)=(e^t,0,0)$ defined on the real line is not pro
 Indeed, the half-line $(-\infty,0]$ is not compact, but it is the inverse image of the closed unit ball around the origin.
 
 \begin{thm}{Exercise}\label{ex:open-curve}
-Show that a curve $\gamma\:\mathbb{R}\to\mathbb{R}^3$ is a proper if and only if $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
+Show that a curve $\gamma\:\mathbb{R}\to\mathbb{R}^3$ is proper if and only if $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
 \end{thm}
 
 
@@ -308,7 +308,7 @@ Show that a simple space curve is proper if and only if it is a closed set.
 
 A proper simple curve is called \index{open!curve}\emph{open} if it is not closed and has no endpoints.
 So any simple proper curve without endpoints is either closed or open.
-Here \textit{open} and \textit{closed} refer to whether the curve closes up on itself; the same adjectives make a very different meaning for sets.
+Here \textit{open} and \textit{closed} refer to whether the curve closes up on itself; the same adjectives have a very different meaning for sets.
 
 \begin{thm}{Exercise}\label{ex:proper-curve}
 Use Jordan's theorem (\ref{thm:jordan}) to show that any simple open plane curve divides the plane in two connected components.  

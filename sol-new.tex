@@ -36,12 +36,14 @@ Note that for any $x\in [0,1]$ the set $\beta^{-1}\{\beta(x)\}$ is connected.
 
 It remains to show that a reparametrization of $\beta$ is a simple path.
 In order to do that, we need to construct a non-decreasing surjective function $\tau\:[0,1]\z\to[0,1]$ such that 
-$\tau(t_1)\z=\tau(t_2)$ if and only if $t_1=t_2$ or $t_1$ and $t_2$ lie in one connected component of $\hat \Omega$.
+$\tau(t_1)\z=\tau(t_2)$ if and only if $t_1=t_2$ or $t_1$ and $t_2$ lie in the closure of the same connected component of $\hat \Omega$.
 
 The required function $\tau$ can be constructed similarly to the so-called {}\emph{devil's staircase} --- learn this construction and modify it.
 
 \parit{Source:}
-This argument appears in the lecture notes of Adrien Douady and John Hubbard \cite{douady-hubbard}; see also the notes by Reinhard Börger \cite{borger} and Jeremy Brazas \cite{brazas}.
+This construction is due to Stefan Mazurkiewicz \cite{mazurkiewicz1913}.
+A note of B. J. Ball \cite{ball1984} discusses a standard error in the proof of this statement that appeared in several textbooks.
+See also the notes by Reinhard Börger \cite{borger} and Jeremy Brazas \cite{brazas}.
 
 \parbf{\ref{ex:L-shape}.}
 Denote the union of two half-axes by~$L$.
@@ -105,7 +107,7 @@ Find the gradients $\nabla f$ and $\nabla h$ for the functions
  \\
  h(x,y,z)&=x^2+\ell\cdot x+y^2.
 \end{align*}
-Show that if $\nabla f$ and $\nabla h$ are be linearly dependent at a point of the intersection, then this point lies on the $x$-axis.
+Show that if $\nabla f$ and $\nabla h$ are linearly dependent at a point of the intersection, then this point lies on the $x$-axis.
 Conclude that for $\ell\ne\pm 1$ each connected component of the set of solutions is a smooth curve.
 
 Show that 
@@ -116,7 +118,7 @@ Show that
 
 The linear independence of the gradients provides only a sufficient condition.
 Therefore, the case $\ell=\pm1$ has to be checked by hand.
-In this case, a neighborhood of $(\pm1,0,0)$ does not admit a smooth regular parametrization --- try to prove it. 
+In this case, a neighborhood of $(-\ell,0,0)$ does not admit a smooth regular parametrization --- try to prove it.
 The case $\ell=-1$ is shown in the picture.
 
 \parit{Remark.}
@@ -841,23 +843,30 @@ Therefore, $\tgc{\gamma_a}=-2\cdot\pi$ and $\tc{\gamma_a}\z=|\tgc{\gamma_a}|=2\c
 
 \parit{Case $|a|<1$.}
 Set $\theta_a=\arcsin a$.
-Show that $\tan_a(t)=\gamma'_a/|\gamma'_a|$ starts with the horizontal direction $\tan_a(0)=(1,0)$, turns monotonically to angle $\theta_a$, then monotonically to $-\theta_a$ and then monotonically back to $\tan_a(2\cdot\pi)=(1,0)$.
+Show that $\tan_a(t)=\gamma'_a/|\gamma'_a|$ starts with the horizontal direction $\tan_a(0)=(1,0)$, turns monotonically to angle $-\theta_a$, then monotonically to $\theta_a$ and then monotonically back to $\tan_a(2\cdot\pi)=(1,0)$.
 It follows that 
-$\tgc{\gamma_a}=0$ and $\tc{\gamma_a}=4\cdot\theta_a$.
+$\tgc{\gamma_a}=0$ and $\tc{\gamma_a}=4\cdot|\theta_a|$.
 
 \parit{Case $a=-1$.}
 The velocity $\gamma'_{-1}(t)$ vanishes at $t=0$ and $2\cdot\pi$.
 Show that the curvature of $\gamma_{-1}$ blows up at the endpoints;
 conclude that $\gamma_{-1}$ is not smooth.
-Thus, formally speaking $\tgc{\gamma_{-1}}$ and $\tc{\gamma_{-1}}$ are undefined.
-(If you define them as the limits for subarcs $\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}$ as $\varepsilon\to 0$; you should get $\tc{\gamma_{-1}}=-\tgc{\gamma_{-1}}=\pi$.)
+Thus, $\tc{\gamma_{-1}}$ and $\tgc{\gamma_{-1}}$ are undefined if they are defined as in \ref{sec:Total curvature} and \ref{sec:Total signed curvature}, respectivley.
+
+(For the generlized definiton in \ref{sec:Generalized curvature}, you should get $\tc{\gamma_{-1}}=\pi$, and if you define
+\[\tgc{\gamma_{-1}}\df\lim_{\varepsilon\to0+}\tgc{\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}};\]
+you should get $\tgc{\gamma_{-1}}=-\pi$.)
 
 \parit{Case $a=1$.}
 The velocity $\gamma'_1(t)$ vanishes at $t=\pi$.
 At $t=\pi$ the curve has a cusp;
 that is, $\gamma_1$ turns exactly back at the time $\pi$.
 So $\gamma_1(t)$ has undefined total signed curvature.
-The curve is a joint of two smooth arcs with external angle $\pi$, and
+
+As in the previous case, the curvature blows up at $t=\pi$;
+therefore $\gamma_1(t)$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
+For the generlized definiton in \ref{sec:Generalized curvature},
+The curve is a joint of two arcs with external angle $\pi$, and
 the total curvature of each arc is $\tfrac\pi2$, so 
 $\tc{\gamma_{1}}=\tfrac\pi2+\pi+\tfrac\pi2=2\cdot\pi$.
 
