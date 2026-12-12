@@ -27,7 +27,9 @@ If a curve is parametrized by an open or semi-open interval, then its length is 
 
 A curve is called \index{rectifiable curve}\emph{rectifiable} if its length is finite.
 
-In the definition we can allways assume that sequence $t_0,\dots,t_k$ contains a given value in inteval of definion, and it leads to the following.
+By the triangle inequality, inserting a point into a partition
+cannot decrease the sum in the definition of length.
+Thus we have the following.
 
 \begin{thm}{Observation}
 If a curve $\gamma$ defined on $[a,c]$ and any $b\in[a,c]$, then
@@ -36,7 +38,7 @@ If a curve $\gamma$ defined on $[a,c]$ and any $b\in[a,c]$, then
 \end{thm}
 
 \begin{thm}{Exercise}\label{ex:integral-length-0}
-Suppose a curve $\gamma_1\:[a_1,b_1] \to\mathbb{R}^3$ is a reparametrization of $\gamma_2\:[a_2,b_2] \to\mathbb{R}^3$.
+Suppose a curve $\gamma_2\:[a_2,b_2] \to\mathbb{R}^3$ is a reparametrization of $\gamma_1\:[a_1,b_1] \to\mathbb{R}^3$.
 Show that
 \[\length \gamma_1 = \length \gamma_2.\]
 
@@ -499,22 +501,25 @@ For any $u,v\in \mathbb{S}^2$, we have
 \end{thm}
 
 \parbf{Proof.}
-Let $\alpha=\measuredangle(u,v)$, and let $\gamma$ be the short arc of a great circle%
-\footnote{A great circle is the intersection of the sphere with a plane passing thru its center.}
-from $u$ to $v$ in $\mathbb{S}^2$;
-so, $\length\gamma=\alpha$.
-Note that $\alpha=\length\gamma$ and hence
+Let $\alpha=\measuredangle(u,v)$.
+Choose coordinates so that $u=(0,0,1)$ and $v=(0,\sin\alpha,\cos\alpha)$.
+
+Consider path $\gamma(t)=(0,\sin(\alpha\cdot t),\cos(\alpha\cdot t))$ for $t\in [0,1]$.
+Note that $\gamma$ runs along a meridian
+from $u$ to $v$, and $\alpha=\length\gamma$.
+In particular,
 \[\dist{u}{v}{\mathbb{S}^2}\le\alpha.\]
 
-To prove the opposite inequality, let us choose coordinates so that $u=(0,0,1)$ and $v=(0,\sin\alpha,\cos\alpha)$.
-Note that the map
-\[f\colon(x,y,z)\mapsto (0,\sqrt{x^2+y^2},z)\]
-does not increrease distances; in particular, it does not increase the lengths of curves.
-Furthermore, $f$ maps the whole sphere to the meridian that contains $v$ and has an endpoint at $u$.
+To prove the opposite inequality, consider the map
+\[f\colon(x,y,z)\mapsto (0,\sqrt{x^2+y^2},z).\]
+Note that it does not increase distances; in particular, it does not increase the lengths of curves.
+Furthermore, $f$ maps the whole sphere to the meridian.
 
 If $\gamma_1$ is a spherical path from $u$ to $v$, then $f(\gamma_1)\supset\gamma$.
-The points of $f(\gamma_1)$ on the meridian behind $v$ can be projected to $v$;
-it remains to apply \ref{ex:length-image}.\qeds
+Stop $f\circ\gamma_1$ when it first hits $v$.
+The resulting path has the same image as $\gamma$.
+It remains to apply \ref{ex:length-image}.
+\qeds
 
 \begin{thm}{Hemisphere lemma}\label{lem:hemisphere}
 Any closed spherical curve of length less than $2\cdot \pi$ lies in an open hemisphere. 

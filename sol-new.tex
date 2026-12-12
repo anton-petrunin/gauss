@@ -157,12 +157,12 @@ Apply Jordan's theorem for the obtained curve, and use the inversion again.
 Show that if we take the least upper bound in \ref{def:length} for all sequences
 $a=t_0\le t_1\le\z\dots\le t_k=b$, then the result is the same.
 
-Suppose $\gamma_2$ is reparametrization of $\gamma_1$ by $\tau\:[a_1,b_1]\to [a_2,b_2]$;
+Suppose $\gamma_2$ is s reparametrization of $\gamma_1$ by $\tau\:[a_1,b_1]\to [a_2,b_2]$;
 without loss of generality, we may assume that $\tau$ is nondecreasing.
 Observe that $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$ if
 $\theta_i=\tau(t_i)$ for some sequence
 $a_1=t_0\le t_1\le\z\dots\le t_k=b_1$.
-Furthemore, if $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$, then
+Furthermore, if $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$, then
 one can choose a sequence $a_1=t_0\le t_1\le\z\dots\le t_k=b_1$ such that $\theta_i=\tau(t_i)$.
 Make a conclusion.
 
@@ -180,7 +180,7 @@ Reparametrizing $\beta$ and passing to a subpath, we can assume that $\beta(0)=\
 
 Choose a partition $0=t_0<\dots <t_n=1$ of $[0,1]$.
 Set $\tau_0=0$ and 
-\[\tau_i=\max\set{\tau \in[0,1]}{\beta(\tau_i)=\gamma(t_i)}\]
+\[\tau_i=\max\set{\tau \in[0,1]}{\beta(\tau)=\gamma(t_i)}\]
 for $i>0$.
 Show that $(\tau_i)$ is a partition of $[0,1]$;
 that is, $0=\tau_0<\tau_1<\dots<\tau_n=1$.
@@ -207,8 +207,8 @@ It happens if $\beta$ runs back and forth along $\gamma$.
 In this case the partition $(\tau_i)$ above is \textit{not} arbitrary.
 
 If one assumes only $\beta([0,1])\supset\gamma([0,1])$, then the problem becomes harder.
-It follows from the following inequality \cite[2.6.1+2.6.2]{burago-burago-ivanov}:
-\[h\le \length\gamma.\]
+It follows from the following inequality \cite[2.6.2+2.6.3]{burago-burago-ivanov}:
+\[h\le \length\gamma,\]
 where $h$ denotes the 1-dimensional Hausdorff measure of the image $\gamma([0,1])$.
 Moreover the equality holds if $\gamma$ is simple.
 
@@ -262,7 +262,7 @@ We have to assume $a\ne 0$ or $b\ne0$;
 otherwise, we get a constant curve.
 
 Show that $|\gamma'(t)|\equiv \sqrt{a^2+b^2}$;
-in particular, the velocity is constant.
+in particular, the speed is constant.
 Therefore, $s\z=t\cdot \sqrt{a^2+b^2}$ is an arc-length parameter.
 It remains to substitute $s/\sqrt{a^2+b^2}$ for~$t$.
 
@@ -331,14 +331,17 @@ Let $d$ be the original metric on $\spc{X}$.
 
 Observe that $\ell\ge d$.
 Conclude that if $\gamma\:[a,b]\to (\spc{X},\ell)$ is continuous, then so is $\gamma\:[a,b]\to (\spc{X},d)$.
-In particular, any $\ell$-curve is a $d$-curve and its $\ell$-length cannot be smaller than $d$-length.
+In particular, any $\ell$-curve is a $d$-curve and its $\ell$-length cannot be smaller than its $d$-length.
 
-Apply \ref{thm:semicontinuity-of-length} in $\ell$-metric to prove the opposite inequality.
+Parametrize a rectifiable $d$-curve by its $d$-length (\ref{ex:cont-length}).
+Show that it is $1$-Lipschitz in the $\ell$-metric.
+Make a conclusion.
 
 \parit{Remark.}
-An $\ell$-continuous curve, might fail to be $d$-continous.
-For example, consider the following metric on the closed upper half-plane
-\[d(x,y)=\min\{|x|+|y|,\bigl||x|-|y|\bigr|+\sqrt{\measuredangle(x,y)}\}.\]  
+A $d$-continuous curve need not be $\ell$-continuous.
+For example, consider the following metric on the closed upper half-plane defined by $d(0,y)=|y|$ and
+\[d(x,y)=\min\{|x|+|y|,\bigl||x|-|y|\bigr|+\sqrt{\measuredangle(x,y)}\}\]
+if $x\ne 0$ and $y\ne 0$.
 
 \parbf{\ref{ex:intrinsic-convex}.}
 The only-if part is trivial.
@@ -869,7 +872,7 @@ that is, $\gamma_1$ turns exactly back at the time $\pi$.
 So $\gamma_1$ has undefined total signed curvature.
 
 As in the previous case, the curvature blows up at $t=\pi$;
-therefore $\gamma_1(t)$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
+therefore $\gamma_1$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
 For the generalized definition in \ref{sec:Generalized curvature},
 the two arcs meet at an external angle of $\pi$,
 and the total curvature of each arc is $\tfrac\pi2$, so
@@ -1070,6 +1073,8 @@ by Jordan's theorem, it bounds a figure, say~$F$.
 Assume that $F$ is not convex and arrive at a contradiction as in \ref{prop:convex}. 
 
 \parbf{\ref{ex:diameter-of-simple-curve}.}
+We can assume that $\gamma$ is an arc. (Why?)
+
 Choose two points $p,q\in\gamma$ on the maximal distance.
 Apply \ref{ex:convex-lens} to the arc of $\gamma$ from $p$ to $q$.
 After that use the bow lemma (\ref{lem:bow}), or argue as in \ref{ex:convex small}.
