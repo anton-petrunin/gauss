@@ -25,19 +25,19 @@ To view a copy of this license, visit
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,scale=.25,
   thick,main node/.style={circle,draw,font=\sffamily\bfseries,minimum size=8mm}]
 
-  \node[main node] (1) at (0,0) {\ref{chap:curves-def}};
+  \node[main node] (1) at (0,-10) {\ref{chap:curves-def}};
   \node[main node] (2) at (3,-5) {\ref{chap:length}};
   \node[main node] (3) at (6,-10) {\ref{chap:curve-curvature}};
   \node[main node] (4) at (9,-5) {\ref{chap:poly}};
-  \node[main node] (5) at (9,-15) {\ref{chap:torsion}};
+  \node[main node] (5) at (3,-15) {\ref{chap:torsion}};
   \node[main node] (6) at (12,-10) {\ref{chap:signed-curvature}};
-  \node[main node] (7) at (15,-15) {\ref{chap:supporting-curves}};
-  \node[main node] (8) at (18,0) {\ref{chap:surfaces-def}};
+  \node[main node] (7) at (9,-15) {\ref{chap:supporting-curves}};
+  \node[main node] (8) at (21,-5) {\ref{chap:surfaces-def}};
   \node[main node] (9) at (15,-5) {\ref{chap:first-order}};
   \node[main node] (10) at (18,-10) {\ref{chap:surface-curvature}};
   \node[main node] (11) at (21,-15) {\ref{chap:Curves in a surface}};  
-  \node[main node] (12) at (18,-20) {\ref{chap:surface-support}};
-  \node[main node] (13) at (21,-5) {\ref{chap:shortest}};
+  \node[main node] (12) at (15,-15) {\ref{chap:surface-support}};
+  \node[main node] (13) at (27,-5) {\ref{chap:shortest}};
   \node[main node] (14) at (24,-10) {\ref{chap:geodesics}};
   \node[main node] (15) at (27,-15) {\ref{chap:parallel-transport}};
   \node[main node] (16) at (33,-15) {\ref{chap:gauss-bonnet}};
@@ -47,6 +47,7 @@ To view a copy of this license, visit
   \path[every node/.style={font=\sffamily\small}]
    (1) edge node{}(2)
    (2) edge node{}(3)
+   (2) edge[bend left=30] node{}(13)
    (3) edge node{}(5)
    (3) edge node{}(4)
    (3) edge node{}(6)

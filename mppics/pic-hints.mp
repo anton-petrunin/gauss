@@ -144,7 +144,7 @@ label.lrt(btex $\tfrac14$ etex, z1);
 label.llft(btex $\tfrac34$ etex, z3);
 label.top(btex $\tfrac18$ etex, point 4 of p2);
 label.ulft(btex $\tfrac38$ etex, point 12 of p2);
-label.rt(btex $\tfrac7{16}$ etex, point 10 of p2);
+label.rt(btex $\tfrac5{16}$ etex, point 10 of p2);
 endfig;
 
 beginfig(255)

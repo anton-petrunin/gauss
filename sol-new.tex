@@ -42,7 +42,7 @@ The required function $\tau$ can be constructed similarly to the so-called {}\em
 
 \parit{Source:}
 This construction is essentially due to Stefan Mazurkiewicz \cite{mazurkiewicz1913}.
-A note of B. J. Ball \cite{ball1984} discusses a related error in the proof of this statement that appeared in several textbooks.
+A note of B. J. Ball \cite{ball1984} discusses a related error that appeared in several textbooks.
 See also the notes by Reinhard Börger \cite{borger} and Jeremy Brazas \cite{brazas}.
 
 \parbf{\ref{ex:L-shape}.}
@@ -124,7 +124,7 @@ The case $\ell=-1$ is shown in the picture.
 \parit{Remark.}
 In the case $\ell=\pm1$, the curve is called {}\emph{Viviani's curve}.
 It admits the following smooth regular parametrization with a self-intersection at $(\mp1,0,0)$
-\[t\mapsto(\mp\cdot(\cos t)^2,\cos t\cdot\sin t,\sin t).\]
+\[t\mapsto(\mp(\cos t)^2,\cos t\cdot\sin t,\sin t).\]
 
 \parbf{\ref{ex:open-curve}.}
 Assume that $|\gamma(t)|\z\to\infty$ as $t\to\pm\infty$.
@@ -159,22 +159,25 @@ $a=t_0\le t_1\le\z\dots\le t_k=b$, then the result is the same.
 
 Suppose $\gamma_2$ is reparametrization of $\gamma_1$ by $\tau\:[a_1,b_1]\to [a_2,b_2]$;
 without loss of generality, we may assume that $\tau$ is nondecreasing.
-Set $\theta_i=\tau(t_i)$.
-Observe that $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$ if and only if 
+Observe that $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$ if
+$\theta_i=\tau(t_i)$ for some sequence
 $a_1=t_0\le t_1\le\z\dots\le t_k=b_1$.
+Furthemore, if $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$, then
+one can choose a sequence $a_1=t_0\le t_1\le\z\dots\le t_k=b_1$ such that $\theta_i=\tau(t_i)$.
 Make a conclusion.
 
 \parbf{\ref{ex:length-chain}.}
-Show that for any inscribed polygonal line $\beta$ and any $\epsilon>0$ we have
-\[\length\beta_n>\length\beta-\epsilon.\]
-for all large $n$.
+Fix a partition as in the definition of length.
+Observe that each $t_j$ can be approximated by $\tfrac in$.
 Conclude that
 \[\liminf_{n\to\infty}\length\beta_n\ge \length \gamma.\]
+
 Use the definition of length to show that 
 \[\limsup_{n\to\infty}\length\beta_n\le \length \gamma.\]
-Observe that the two obtained inequalities imply the required statement.
 
 \parbf{\ref{ex:length-image}.}
+Reparametrizing $\beta$ and passing to a subpath, we can assume that $\beta(0)=\gamma(0)$ and $\beta(1)=\gamma(1)$.
+
 Choose a partition $0=t_0<\dots <t_n=1$ of $[0,1]$.
 Set $\tau_0=0$ and 
 \[\tau_i=\max\set{\tau \in[0,1]}{\beta(\tau_i)=\gamma(t_i)}\]
@@ -207,20 +210,22 @@ If one assumes only $\beta([0,1])\supset\gamma([0,1])$, then the problem becomes
 It follows from the following inequality \cite[2.6.1+2.6.2]{burago-burago-ivanov}:
 \[h\le \length\gamma.\]
 where $h$ denotes the 1-dimensional Hausdorff measure of the image $\gamma([0,1])$.
-Moreover the equality holds if and only if $\gamma$ is simple.
+Moreover the equality holds if $\gamma$ is simple.
 
 \parbf{\ref{ex:integral-length}}; \ref{SHORT.ex:integral-length>}.
 Apply the fundamental theorem of calculus for each segment in a given partition.
 
-\parit{\ref{SHORT.ex:integral-length<}.} Consider a partition such that the velocity vector $\alpha'(t)$ is nearly constant on each of its segments.
+\parit{\ref{SHORT.ex:integral-length<}.} Consider a partition such that the velocity vector $\gamma'(t)$ is nearly constant on each of its segments.
 
-\parbf{\ref{adex:integral-length}.}
+\parbf{\ref{adex:integral-length}}; \ref{SHORT.adex:integral-length:a}.
 Use the theorems of Rademacher and Lusin (\ref{thm:rademacher} and \ref{thm:lusin}).
+
+\parit{\ref{SHORT.adex:integral-length:b}.} Check Cantor's staircase.
 
 \parbf{\ref{ex:nonrectifiable-curve}}; \ref{SHORT.ex:nonrectifiable-curve:a}.
 Look at the picture, and guess the parametrization of an arc of the snowflake by $[0,1]$.
 Extend it to the whole snowflake.
-Show that it indeed describes an embedding of the circle into the plane.
+Show that it indeed describes an embedding of the circle into the plane (estimate the distance for a given pair of parameters).
 
 \begin{Figure}
 \vskip-0mm
@@ -248,7 +253,9 @@ Observe that
 \[s(t)=s(b)-\length(\gamma|_{[t,b]}).\]
 Apply \ref{thm:length-semicont} to show that $s$ is upper semicontinuous.
 Conclude that $s$ is continuous.
-Finally, show and use that $s$ is nondecreasing.
+
+
+Finally, show and use that $s$ is nondecreasing and $s(t)$ determines $\gamma(t)$.
 
 \parbf{\ref{ex:arc-length-helix}.} 
 We have to assume $a\ne 0$ or $b\ne0$;
@@ -256,8 +263,8 @@ otherwise, we get a constant curve.
 
 Show that $|\gamma'(t)|\equiv \sqrt{a^2+b^2}$;
 in particular, the velocity is constant.
-Therefore, $s\z=t/\sqrt{a^2+b^2}$ is an arc-length parameter.
-It remains to substitute $s\cdot \sqrt{a^2+b^2}$ for~$t$.
+Therefore, $s\z=t\cdot \sqrt{a^2+b^2}$ is an arc-length parameter.
+It remains to substitute $s/\sqrt{a^2+b^2}$ for~$t$.
 
 
 
@@ -321,17 +328,16 @@ The answers are $k_1=2$ and $k_2=\tfrac4\pi$.
 
 \parbf{\ref{ex:induced-is-length}.}
 Let $d$ be the original metric on $\spc{X}$.
-Suppose that $\gamma\:[a,b]\to (\spc{X},\ell)$ is continuous.
-Show that so is $\gamma\:[a,b]\to (\spc{X},d)$.
 
-Choose a curve $\gamma$ in $(\spc{X},\ell)$.
-Denote by $r$ and $s$ its $d$-length and $\ell$-length, respectively.
-Show that $s\ge r\ge s-\epsilon$ for any $\epsilon>0$.
-Deduce that any curve in $(\spc{X},\ell)$ has equal $d$-length and $\ell$-length.
-Make a conclusion.
+Observe that $\ell\ge d$.
+Conclude that if $\gamma\:[a,b]\to (\spc{X},\ell)$ is continuous, then so is $\gamma\:[a,b]\to (\spc{X},d)$.
+In particular, any $\ell$-curve is a $d$-curve and its $\ell$-length cannot be smaller than $d$-length.
 
-\parit{Remark.} The converse to the first statement does not hold in general.
-Consider for example, the following metric on the upper half-plane 
+Apply \ref{thm:semicontinuity-of-length} in $\ell$-metric to prove the opposite inequality.
+
+\parit{Remark.}
+An $\ell$-continuous curve, might fail to be $d$-continous.
+For example, consider the following metric on the closed upper half-plane
 \[d(x,y)=\min\{|x|+|y|,\bigl||x|-|y|\bigr|+\sqrt{\measuredangle(x,y)}\}.\]  
 
 \parbf{\ref{ex:intrinsic-convex}.}
@@ -851,21 +857,21 @@ $\tgc{\gamma_a}=0$ and $\tc{\gamma_a}=4\cdot|\theta_a|$.
 The velocity $\gamma'_{-1}(t)$ vanishes at $t=0$ and $2\cdot\pi$.
 Show that the curvature of $\gamma_{-1}$ blows up at the endpoints;
 conclude that $\gamma_{-1}$ is not smooth.
-Thus, $\tc{\gamma_{-1}}$ and $\tgc{\gamma_{-1}}$ are undefined if they are defined as in \ref{sec:Total curvature} and \ref{sec:Total signed curvature}, respectively.
+Thus, $\tc{\gamma_{-1}}$ and $\tgc{\gamma_{-1}}$ are undefined under the definitions in \ref{sec:Total curvature} and \ref{sec:Total signed curvature}, respectively.
 (For the generalized definition in \ref{sec:Generalized curvature}, you should get $\tc{\gamma_{-1}}=\pi$, and if you define
-$\tgc{\gamma_{-1}}\df\lim_{\varepsilon\to0+}\tgc{\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}}$;
+$\tgc{\gamma_{-1}}\df\lim_{\varepsilon\to0+}\tgc{\gamma_{-1}|_{[\varepsilon,2\cdot\pi-\varepsilon]}}$,
 you should get $\tgc{\gamma_{-1}}=-\pi$.)
 
 \parit{Case $a=1$.}
 The velocity $\gamma'_1(t)$ vanishes at $t=\pi$.
 At $t=\pi$ the curve has a cusp;
 that is, $\gamma_1$ turns exactly back at the time $\pi$.
-So $\gamma_1(t)$ has undefined total signed curvature.
+So $\gamma_1$ has undefined total signed curvature.
 
 As in the previous case, the curvature blows up at $t=\pi$;
 therefore $\gamma_1(t)$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
 For the generalized definition in \ref{sec:Generalized curvature},
-the curve is a joint of two arcs with external angle $\pi$,
+the two arcs meet at an external angle of $\pi$,
 and the total curvature of each arc is $\tfrac\pi2$, so
 $\tc{\gamma_{1}}=\tfrac\pi2+\pi+\tfrac\pi2=2\cdot\pi$.
 (For an inscribed polygon with a vertex at the cusp, the turn at that vertex tends to $\pi$ as its two neighbors approach the cusp.)
@@ -1069,6 +1075,7 @@ Apply \ref{ex:convex-lens} to the arc of $\gamma$ from $p$ to $q$.
 After that use the bow lemma (\ref{lem:bow}), or argue as in \ref{ex:convex small}.
 
 For the last part of the problem, consider the smallest circle $\sigma$ that surrounds $\gamma$ and argue as before for one of the arcs of $\gamma$ between common points with $\sigma$.
+(Compare with \ref{ex:flaw}.)
 
 \parit{Remark.}
 If self-intersections are allowed, then diameter of the curve can be arbitrarily large.

@@ -27,6 +27,14 @@ If a curve is parametrized by an open or semi-open interval, then its length is 
 
 A curve is called \index{rectifiable curve}\emph{rectifiable} if its length is finite.
 
+In the definition we can allways assume that sequence $t_0,\dots,t_k$ contains a given value in inteval of definion, and it leads to the following.
+
+\begin{thm}{Observation}
+If a curve $\gamma$ defined on $[a,c]$ and any $b\in[a,c]$, then
+\[\length(\gamma|_{[a,c]})=\length(\gamma|_{[a,b]})+\length(\gamma|_{[b,c]}).\]
+
+\end{thm}
+
 \begin{thm}{Exercise}\label{ex:integral-length-0}
 Suppose a curve $\gamma_1\:[a_1,b_1] \to\mathbb{R}^3$ is a reparametrization of $\gamma_2\:[a_2,b_2] \to\mathbb{R}^3$.
 Show that
@@ -70,7 +78,7 @@ Try to prove the same assuming only that $\beta([0,1])\supset\gamma([0,1])$.
 
 
 \begin{thm}{Exercise}\label{ex:integral-length}
-Assume $\gamma\:[a,b]\to\mathbb{R}^3$ is a smooth curve.
+Let $\gamma\:[a,b]\to\mathbb{R}^3$ be a smooth map.
 Show that
 \vskip1mm
 \begin{minipage}{.48\textwidth}
@@ -145,7 +153,7 @@ It is defined as the lowest partial limit; that is, the lowest possible limit of
 The lower limit is defined for any sequence of real numbers, and it lies in the extended real line $[-\infty,\infty]$.
 
 
-\begin{thm}{Theorem}
+\begin{thm}{Theorem}\label{thm:semicontinuity-of-length}
 Assume a sequence
 of curves $\gamma_n\:[a,b]\to \spc{X}$ in a metric space $\spc{X}$ converges pointwise 
 to a curve $\gamma_\infty\:[a,b]\to \spc{X}$;
@@ -158,7 +166,7 @@ $$\liminf_{n\to\infty} \length\gamma_n \ge \length\gamma_\infty.\eqlbl{eq:semico
 Length is lower semicontinuous with respect to the pointwise convergence of curves. 
 \end{thm}
 
-\parbf{Proof.}
+\parbf{Proof of \ref{thm:semicontinuity-of-length}.}
 Fix a partition $a=t_0<t_1<\dots<t_k=b$.
 Set 
 \begin{align*}\Sigma_n
@@ -212,7 +220,6 @@ In this case,
 \text{for any}\quad
 n.\]
 
-  
 \section{Arc-length parametrization}
 
 We say that a curve $\gamma$ has an \index{arc-length parametrization}\emph{arc-length parametrization} (also called \index{natural parametrization}\emph{natural parametrization})
@@ -370,7 +377,7 @@ where $\gamma_{\vec u}$ is the curve defined by $\gamma_{\vec u}(t) \df (\gamma 
 The magnitude of any vector ${\vec w}$ is proportional to the average magnitude of its projections; that is,
 \[|{\vec w}|=k\cdot \overline{|{\vec w}_{\vec u}|}\]
 for some $k \in \mathbb{R}$.
-(The exact value of $k$ can be found by integration\footnote{It is the average value of $|\cos x|$.}, but we will find it differently.)
+(The exact value of $k$ can be found by integration\footnote{Its reciprocal is the average value of $|\cos x|$.}, but we will find it differently.)
 Assume $\gamma\:[a,b]\to\mathbb{R}^2$ is a smooth curve.
 Note that 
 \[\gamma_{\vec u}'(t)=(\gamma'(t))_{\vec u}
@@ -457,7 +464,7 @@ in this case, $\ell$ is called the \index{induced length-metric}\emph{induced le
 Evidently, $\ell(x,y)\ge \dist{x}{y}{}$ for any pair of points $x,y\in \spc{X}$.
 If the equality holds for all pairs, then the metric $\dist{{*}}{{*}}{}$ is said to be a \index{length-metric}\emph{length-metric}, and the corresponding metric space is called a \index{}\emph{length-metric space}.
 
-\begin{thm}{Exercise}\label{ex:induced-is-length}
+\begin{thm}{Advanced exercise}\label{ex:induced-is-length}
 Let $\spc{X}$ be a metric space with a well-defined induced length-metric $(x,y)\mapsto \ell(x,y)$.
 Show that $\ell$ is a length-metric.
 \end{thm}
@@ -492,38 +499,29 @@ For any $u,v\in \mathbb{S}^2$, we have
 \end{thm}
 
 \parbf{Proof.}
-Let $\gamma$ be the short arc of a great circle%
+Let $\alpha=\measuredangle(u,v)$, and let $\gamma$ be the short arc of a great circle%
 \footnote{A great circle is the intersection of the sphere with a plane passing thru its center.}
-from $u$ to $v$ in $\mathbb{S}^2$.
-Note that $\length\gamma=\measuredangle(u,v)$.
-Therefore,
-\[\dist{u}{v}{\mathbb{S}^2}\le\measuredangle(u,v).\]
+from $u$ to $v$ in $\mathbb{S}^2$;
+so, $\length\gamma=\alpha$.
+Note that $\alpha=\length\gamma$ and hence
+\[\dist{u}{v}{\mathbb{S}^2}\le\alpha.\]
 
-It remains to prove the opposite inequality.
-In other words, we need to show that given a polygonal line $\beta=p_0\dots p_n$ inscribed in $\gamma$ there is a polygonal line
-$\beta_1=q_0\dots q_n$ inscribed in any given spherical path $\gamma_1$ connecting $u$ to $v$ such that 
-\[\length\beta_1\ge \length \beta.\eqlbl{eq:length beta=<length beta}\]
+To prove the opposite inequality, let us choose coordinates so that $u=(0,0,1)$ and $v=(0,\sin\alpha,\cos\alpha)$.
+Note that the map
+\[f\colon(x,y,z)\mapsto (0,\sqrt{x^2+y^2},z)\]
+does not increrease distances; in particular, it does not increase the lengths of curves.
+Furthermore, $f$ maps the whole sphere to the meridian that contains $v$ and has an endpoint at $u$.
 
-Define $q_i$ as the first point on $\gamma_1$ such that $|u-p_i|=|u-q_i|$, but set $q_n=v$.
-Clearly, $\beta_1$ is inscribed in $\gamma_1$, and, according to the triangle inequality for angles (\ref{thm:spherical-triangle-inq}), we have that 
-\begin{align*}
- \measuredangle(q_{i-1},q_i) &\ge  \measuredangle (u, q_i) - \measuredangle ( u , q_{i-1})  =
-\\
-&= \measuredangle (u,p_i) - \measuredangle (u,p_{i-1}) =
-\\
-& = \measuredangle(p_{i-1},p_i).
-\end{align*}
-By the angle monotonicity (\ref{lem:angle-monotonicity}),
-\[|q_{i-1}-q_i|\ge|p_{i-1}-p_i|\]
-and \ref{eq:length beta=<length beta} follows.
-\qeds
+If $\gamma_1$ is a spherical path from $u$ to $v$, then $f(\gamma_1)\supset\gamma$.
+The points of $f(\gamma_1)$ on the meridian behind $v$ can be projected to $v$;
+it remains to apply \ref{ex:length-image}.\qeds
 
 \begin{thm}{Hemisphere lemma}\label{lem:hemisphere}
 Any closed spherical curve of length less than $2\cdot \pi$ lies in an open hemisphere. 
 \end{thm}
 
 This lemma will play a key role in the proof of Fenchel's theorem (\ref{thm:fenchel}).
-The following proof is due to Stephanie Alexander;
+The following proof is due to Roger Horn \cite{horn1971};
 it is not as simple as one may think.
 Try to prove the lemma before reading further.
 
@@ -618,6 +616,6 @@ Use \ref{SHORT.adex:crofton:crofton} to give another proof of the hemisphere lem
 
 Spherical Crofton's formula can be rewritten the following way:
 \[\length\gamma=\overline n\cdot \pi,\]
-where $\overline n$ denotes the average number of intersection points of $\gamma$ with equators.
+where $\overline n$ denotes the average number (counted with multiplicity) of intersections of $\gamma$ with equators.
 The equivalence can be proved using Levi's monotone convergence theorem.
 
