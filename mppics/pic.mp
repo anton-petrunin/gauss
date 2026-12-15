@@ -3482,6 +3482,44 @@ whitelabel.lft (btex $\gamma'(b)$ etex, z.b+z.aa);
 whitelabel.lrt (btex $\gamma'(a)$ etex, z.b+z.bb+(-8,2));
 endfig;
 
+beginfig(440)
+save u;
+u:=1.4cm;
+
+z.a0=(0,0)*u;
+z.a1=(1,1.2)*u;
+z.a2=(0.1,2)*u;
+z.a3=(-1,1.1)*u;
+
+save p; path p[];
+p0=z.a0..tension .8..z.a1..z.a3..tension .8..cycle;
+p1=z.a0--z.a1--z.a3--cycle;
+
+z.b0= .5*u*unitvector(direction 0 of p0);
+z.b1= .5*u*unitvector(direction 1 of p0);
+z.b3= .5*u*unitvector(direction 2 of p0);
+
+labelarcsprof(z.a0+z.b0, z.a0, z.a1, 10,7, btex {\small $\alpha_1$} etex);
+labelarcsprof(z.a1+z.b1, z.a1, z.a3, 10,7, btex {\small $\alpha_2$} etex);
+whitelabelarcsprof(z.a3+z.b3, z.a3, z.a0, 10,7, btex {\small $\alpha_3$} etex);
+
+labelarcsprof(z.a0-z.b0, z.a0, z.a3, 10,7, btex {\small $\beta_1$} etex);
+labelarcsprof(z.a1-z.b1, z.a1, z.a0, 10,7, btex {\small $\beta_2$} etex);
+labelarcsprof(z.a3-z.b3, z.a3, z.a1, 10,7, btex {\small $\beta_3$} etex);
+
+draw p0;
+draw p1;
+draw z.a0-z.b0--z.a0+z.b0 penhair;
+draw z.a1-z.b1--z.a1+z.b1 penhair;
+draw z.a3-z.b3--z.a3+z.b3 penhair;
+
+dOt z.a0,z.a1,z.a3;
+
+label.bot(btex $p_1$ etex, z.a0);
+label.rt(btex $p_2$ etex, z.a1);
+label.lft(btex $p_3$ etex, z.a3);
+endfig;
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 beginfig(713) 

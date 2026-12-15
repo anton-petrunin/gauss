@@ -34,12 +34,12 @@ To do this, the time intervals of the curves should be shifted so that they fit 
 If in addition $\beta(c)=\alpha(a)$, then we can do cyclic concatenation of these curves;
 this way we obtain a closed curve.
 
-If $\alpha'(b)$ and $\beta'(b)$ are defined, then the angle $\theta\z=\measuredangle(\alpha'(b),\beta'(b))$ is called the \index{external angle}\emph{external angle} of $\gamma$ at time~$b$.
+If $\alpha'(b)$ and $\beta'(b)$ are defined and nonzero, then the angle $\theta\z=\measuredangle(\alpha'(b),\beta'(b))$ is called the \index{external angle}\emph{external angle} of $\gamma$ at time~$b$.
 If $\theta=\pi$, then we say that $\gamma$ has a \index{cusp}\emph{cusp} at  time~$b$.
 
 A space curve $\gamma$ is called \index{piecewise smooth curve}\emph{piecewise smooth} if it can be presented as an iterated concatenation of a finite number of smooth curves; if $\gamma$ is closed, then the  concatenation is assumed to be cyclic.
 
-If $\gamma$ is a concatenation of smooth arcs $\gamma_1,\dots,\gamma_n$, then the total curvature of $\gamma$ is defined as a sum of the total curvatures of $\gamma_i$ and the external angles;
+If $\gamma$ is a concatenation of smooth curves $\gamma_1,\dots,\gamma_n$, then the total curvature of $\gamma$ is defined as a sum of the total curvatures of $\gamma_i$ and the external angles;
 that is, 
 \[\tc\gamma=\tc{\gamma_1}+\dots+\tc{\gamma_n}+\theta_1+\dots+\theta_{n-1}\]
 where $\theta_i$ is the external angle at the joint between $\gamma_i$ and $\gamma_{i+1}$.
@@ -83,7 +83,7 @@ these are spherical arcs.
 The same argument as in the proof of Fenchel's theorem (\ref{thm:fenchel}) shows that the curves $\tan_1,\dots,\tan_n$ cannot lie in an open hemisphere.
 
 The spherical distance from the endpoint of $\tan_i$ to the starting point of $\tan_{i+1}$ is equal to the external angle $\theta_i$ (we enumerate the arcs modulo $n$, so $\gamma_{n+1}=\gamma_1$).
-Let us connect the endpoint of $\tan_i$ to the starting point of $\tan_{i+1}$ by a short arc of a great circle in the sphere.
+Let us connect the endpoint of $\tan_i$ to the starting point of $\tan_{i+1}$ by a shortest arc of a great circle in the sphere.
 This way we get a closed spherical curve that is $\theta_1+\dots+\theta_n$ longer than the total length of $\tan_1,\dots,\tan_n$.
 
 Applying the hemisphere lemma (\ref{lem:hemisphere}) to the obtained closed curve, we get that
@@ -93,7 +93,7 @@ By \ref{obs:tantrix}, the statement follows.
 
 \begin{thm}{Chord lemma}\label{lem:chord}
 Let $\gamma\:[a,b]\z\to\mathbb{R}^3$
-be a smooth arc, and
+be a smooth arc with distinct endpoints, and
 $\ell$ be its chord.
 Assume $\gamma$ meets $\ell$ at angles $\alpha$ and $\beta$ at $\gamma (a)$ and $\gamma (b)$, respectively;
 that is,
@@ -134,13 +134,13 @@ $\tc\gamma$ is arbitrarily close to $\measuredangle(\vec w,\vec u)+\measuredangl
 \section{Polygonal lines} 
 
 Polygonal lines are a particular case of piecewise smooth curves;
-each arc in its concatenation is a line segment.
+each arc in its concatenation is a line segment; we assume that it is nondegenerate.
 Since the curvature of a line segment vanishes, the total curvature of a polygonal line is the sum of its external angles.
 
 \begin{thm}{Exercise}\label{ex:monotonic-tc}
-Let $a$, $b$, $c$, $d$, and $x$ be distinct points in $\mathbb{R}^3$.
-Show that the total curvature of the polygonal line $abcd$ cannot exceed the total curvature of $abxcd$; that is, 
-\[\tc {abcd} \le \tc {abxcd}.\]
+Consider two polygonal lines $abcd$ and $abxcd$ in $\mathbb{R}^3$.
+Show that
+\[\tc{abcd} \le \tc{abxcd}.\]
 
 Use this statement to show that any closed polygonal line has curvature at least $2\cdot\pi$.
 \end{thm}
@@ -148,7 +148,7 @@ Use this statement to show that any closed polygonal line has curvature at least
 
 
 \begin{thm}{Proposition}\label{prop:inscribed-total-curvature}
-Assume a polygonal line $p_1\dots p_n$ is inscribed in a smooth curve~$\gamma$.
+Assume a polygonal line $p_1\dots p_n$ is inscribed in a smooth curve~$\gamma$ (or its subarc).
 Then 
 \[\tc\gamma\ge \tc{p_1\dots p_n}.\]
 Moreover, if $\gamma$ is closed, we allow the inscribed polygonal line $p_1\dots p_n$ to be closed.
@@ -157,8 +157,8 @@ Moreover, if $\gamma$ is closed, we allow the inscribed polygonal line $p_1\dots
 
 {
 
-\begin{wrapfigure}[7]{o}{40 mm}
-\vskip-8mm
+\begin{wrapfigure}[7]{r}{40 mm}
+\vskip-9mm
 \centering
 \includegraphics{mppics/pic-55}
 \vskip0mm
@@ -226,7 +226,7 @@ Use the above results to give another solution to Exercise \ref{ex:length-dist:s
 \end{wrapfigure}
 
 \begin{thm}{Exercise}\label{ex:quadrisecant}
-Suppose a closed curve $\gamma$ crosses a line at four points $a$, $b$, $c$, and~$d$.
+Suppose a smooth closed curve $\gamma$ crosses a line at four points $a$, $b$, $c$, and~$d$.
 Assume these points appear on the line in the order $a$, $b$, $c$, $d$
 and they appear on the curve $\gamma$ in the order $a$, $c$, $b$,~$d$.
 Show that 
@@ -236,80 +236,38 @@ Show that
 
 \section[\texorpdfstring{What if $\Phi(\gamma)=2\cdot \pi$?}{What if Φ(γ)=2·π?}]{What if $\bm{\Phi(\gamma)=2\cdot \pi}$?}
 
-\begin{thm}{Proposition}\label{prop:fenchel=}
+\begin{thm}{Corollary}\label{prop:fenchel=}
 The equality case in Fenchel's theorem holds only for closed convex plane curves;
 that is, the total curvature of a smooth closed space curve $\gamma$ equals $2\cdot\pi$ if and only if $\gamma$ is a convex plane curve.
 \end{thm}
 
-\parbf{Proof of \ref{prop:fenchel=}.}
-The if part is proved in Corollary~\ref{cor:fenchel=convex};
+\parbf{Proof.}
+The if part is proved in \ref{cor:fenchel=convex};
 it remains to prove the only-if part.
+We can assume that $\gamma$ is simple;
+otherwise it has two loops and by \ref{prop:inscribed-total-curvature} the total curvature of each is strictly larger than $\pi$.
 
-Consider an inscribed quadrangle $abcd$ in~$\gamma$.
-By the definition of total curvature, we have that
-\begin{align*}
-\tc{abcd}&=(\pi-
-\measuredangle\hinge adb)+(\pi-
-\measuredangle\hinge bac)+(\pi-
-\measuredangle\hinge cbd)+(\pi-
-\measuredangle\hinge dca)=
-\\
-&=4\cdot\pi -(
-\measuredangle\hinge adb
-+
-\measuredangle\hinge bac
-+
-\measuredangle\hinge cbd
-+
-\measuredangle\hinge dca)
-\end{align*}
-
-
-By the triangle inequality for angles (\ref{thm:spherical-triangle-inq}),
-\[
-\measuredangle\hinge bac
-\le
-\measuredangle\hinge bad
-+ 
-\measuredangle\hinge bdc
-\quad\text{and}\quad
-\measuredangle\hinge dca\le
-\measuredangle\hinge dcb
-+ 
-\measuredangle\hinge dba.
-\eqlbl{eq:spheric-triangle}
-\]
-
-\begin{wrapfigure}{r}{30 mm}
-\vskip-5mm
+\begin{wrapfigure}{0}{40 mm}
+\vskip-4mm
 \centering
-\includegraphics{mppics/pic-56}
+\includegraphics{mppics/pic-440}
 \vskip0mm
 \end{wrapfigure}
 
-The sum of angles in any triangle is $\pi$, so combining these inequalities, we get that 
-\begin{align*}
-\tc{abcd}\ge 4\cdot \pi 
-&- (\measuredangle\hinge adb+\measuredangle\hinge bad+ 
-\measuredangle\hinge dba)-
-\\
-&-(\measuredangle\hinge cbd+\measuredangle\hinge dcb 
-+\measuredangle\hinge  bdc)=
-\\
-=2\cdot\pi.&
-\end{align*}
+Choose a nondegenerate triangle $p_1p_2p_3$ inscribed in~$\gamma$.
+Applying \ref{prop:inscribed-total-curvature}, we get
+\[
+2\cdot\pi=\tc{p_1p_2p_3}\le
+\tc\gamma=2\cdot\pi.
+\]
+Therefore, $\theta_i= \alpha_i+\beta_i$
+for each $i$; here $\alpha_i$, $\beta_i$, and $\theta_i$ are as in the proof of \ref{prop:inscribed-total-curvature}.
 
-By \ref{prop:inscribed-total-curvature},
-\[\tc{abcd}\le \tc\gamma\le 2\cdot\pi.\]
-Therefore, we have equalities in \ref{eq:spheric-triangle}.
-It means that point $d$ lies in the angle $abc$ 
-and point $b$ lies in the angle $cda$.
-The latter implies that $abcd$ is a convex plane quadrangle.
+It follows that $p_2$ and $p_3$ lie in a half-plane bounded by the tangent line at $p_1$.
 
-It follows that any quadrangle inscribed in $\gamma$ is a convex plane quadrangle.
-Therefore, all points of $\gamma$ lie in one plane defined by three points on~$\gamma$.
-Further, since any quadrangle inscribed in $\gamma$ is convex,
-we get that $\gamma$ is convex as well. 
+We may assume that $p_2$ does not lie on the tangent line at $p_1$.
+Fixing $p_1$ and $p_2$ and varying $p_3$, we get that $\gamma$ is a plane curve.
+Since $p_1$ can be chosen arbitrary on $\gamma$, we have that $\gamma$ lies on one side of each of of its tangent lines --- hence the result.
 \qeds
 
 \section{Generalized DNA theorem}\label{sec:DNA-poly}
@@ -320,12 +278,13 @@ Then
 \[\tc{p_1\dots p_n}>\length(p_1\dots p_n).\]
 \end{thm}
 
-Exercise \ref{ex:total-curvature=} and this theorem imply the original DNA theorem (\ref{thm:DNA}).
+Proposition \ref{prop:inscribed-total-curvature} and this theorem imply the original DNA theorem (\ref{thm:DNA}).
 Therefore, \ref{thm:DNA-poly} generalizes \ref{thm:DNA}.
 
 \parbf{Proof.}
 We assume that $p_n=p_0$, $p_{n+1}=p_1$, and so on.
-Denote by $\theta_i$ the external angle at $p_i$.
+Denote by $\theta_i$ the external angle at $p_i$;
+we can assume that $\theta_i\ne0$ for each $i$.
 
 \begin{figure}[ht!]
 \vskip-0mm
@@ -368,7 +327,7 @@ it was proved by Jeffrey Lagarias and Thomas Richardson \cite{lagarias-richardso
 Both proofs are annoyingly tricky.
 
 \begin{thm}{Theorem}
-Let $\alpha$ be a closed curve that lies in a convex plane figure bounded by a curve $\gamma$.
+Let $\alpha$ be a nonconstant rectifiable closed curve that lies in a convex plane figure bounded by a curve $\gamma$.
 Then the average curvature of $\alpha$ is not less than the average curvature of $\gamma$.
 
 \end{thm}
