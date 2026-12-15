@@ -154,10 +154,11 @@ Apply Jordan's theorem for the obtained curve, and use the inversion again.
 \setcounter{eqtn}{0}
 
 \parbf{\ref{ex:integral-length-0}.}
-Show that if we take the least upper bound in \ref{def:length} for all sequences
-$a=t_0\le t_1\le\z\dots\le t_k=b$, then the result is the same.
+Assume that in the definition of length we take the least upper bound for all sequences
+$a=t_0\le t_1\le\z\dots\le t_k=b$.
+Show that the result is the same.
 
-Suppose $\gamma_2$ is s reparametrization of $\gamma_1$ by $\tau\:[a_1,b_1]\to [a_2,b_2]$;
+Suppose $\gamma_2$ is a reparametrization of $\gamma_1$ by $\tau\:[a_1,b_1]\to [a_2,b_2]$;
 without loss of generality, we may assume that $\tau$ is nondecreasing.
 Observe that $a_2=\theta_0\z\le\theta_1\le \z\dots\le\theta_k=b_2$ if
 $\theta_i=\tau(t_i)$ for some sequence
@@ -203,7 +204,7 @@ Since the partition $(t_i)$ is arbitrary, we get
 It is instructive to compare this exercise with \ref{obs:S2-length}.
 
 The inequality might be strict.
-It happens if $\beta$ runs back and forth along $\gamma$.
+It may happen if $\beta$ runs back and forth along $\gamma$.
 In this case the partition $(\tau_i)$ above is \textit{not} arbitrary.
 
 If one assumes only $\beta([0,1])\supset\gamma([0,1])$, then the problem becomes harder.
@@ -413,7 +414,8 @@ Then $\gamma''\equiv 0$; therefore, the velocity $\vec v=\gamma'$ is constant.
 Hence, $\gamma(t)=p+(t-t_0)\cdot \vec v$, where $p=\gamma(t_0)$.
 
 
-\parbf{\ref{ex:scaled-curvature}.} 
+\parbf{\ref{ex:scaled-curvature}.}
+We may assume that $\gamma$ is unit-speed.
 Observe that $\alpha(t)\df\gamma_{\lambda}(t/\lambda)$ is a unit-speed parametrization of the curve $ \gamma_{\lambda}$.
 Apply the chain rule twice.
 
@@ -430,16 +432,18 @@ Prove and use the following identities:
 \end{align*}
 
 \parbf{\ref{ex:curvature-graph}.} 
-Apply \ref{ex:curvature-formulas:a} for the parametrization $t\z\mapsto (t,f(t))$.
+Apply \ref{ex:curvature-formulas} for the parametrization $t\z\mapsto (t,f(t))$.
 
 \parbf{\ref{ex:approximation-const-curvature}.}
 Without loss of generality, we may assume that $\gamma$ has a unit-speed parametrization.
 
 Consider the tangent indicatrix $\tan(s)\z=\gamma'(s)$.
 Note that $\tan$ is a spherical curve and $|\tan'|\le 1$.
-Use it to construct a sequence of unit-speed spherical curves $\tan_n\:\mathbb{I}\to\mathbb{S}^2$ such that $\tan_n(s)\to \tan(s)$ as $n\to\infty$ for any~$s$.
+Use it to construct a sequence of smooth unit-speed spherical curves $\tan_n\:\mathbb{I}\to\mathbb{S}^2$ such that $\tan_n(s)\to \tan(s)$ as $n\to\infty$ for any~$s$.
 Show that the following sequence of curves solves the problem:
-\[\gamma_n(s)=\gamma(a)+\int_a^s\tan_n(t)\cdot dt.\]
+\[\gamma_n(s)=\gamma(s_0)+\int_{s_0}^s\tan_n(t)\cdot dt.\]
+
+(Compare to \ref{ex:bow-upper}.)
 
 \parbf{\ref{ex:no-parallel-tangents}.}
 Reuse the construction in \ref{ex:antipodal} to get a closed smooth simple spherical curve $\tan\:\mathbb{S}^1\z\to\mathbb{S}^2$ that contains no pair of antipodal points and has zero average.
@@ -471,9 +475,10 @@ therefore
 \end{align*}
 Whence $\kur\ge |\sigma'|+\theta'$
 if $\theta\ne0,\pi$.
-It remains to integrate this inequality and show that the set with $\theta\ne0$ or $\pi$ does not create a problem.
+It remains to integrate this inequality and show that the set with $\theta\in\{0,\pi\}$ does not create a problem.
 
-\parit{An alternative solution} can be built on \ref{prop:inscribed-total-curvature}.
+One alternative solutions can be built on \ref{prop:inscribed-total-curvature}.
+Yet another solution can be done by applying Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
 
 \parbf{\ref{ex:DNA}}; \ref{SHORT.ex:DNA:c''c>=k}.
 Since $|\gamma(s)|\le 1$, we have
@@ -525,22 +530,12 @@ Make a conclusion.
 
 \parbf{\ref{ex:anti-bow}.}
 Start with the curve $\gamma_1$ shown on the picture.
-To obtain $\gamma_2$, slightly unbend (that is, decrease the curvature of) the dashed arc.
+To obtain $\gamma_2$, unbend (that is, decrease the curvature of) mostly on the dashed arc.
 
 }
 
-\parbf{\ref{ex:bow'}}; \ref{SHORT.ex:bow'+}.
-We can assume that $p=\gamma_1(a)\z=\gamma_2(a)$ is the origin, 
-$\vec u=\tan_1(a)\z=\tan_2(a)$ points in the direction of $x$-axis,
-and the points $q_1=\gamma_1(b)$ and $q_2=\gamma_2(b)$ lie in the upper half-plane of the $(x,y)$-plane.
-
-Suppose $\alpha_1<\alpha_2$.
-Find a point $x$ such that 
-$\dist{x}{q_1}{}<\dist{x}{q_2}{}$, and
-$\gamma_1$ with the line segments $[p,x]$ and $[x,q_1]$ bound a convex region in the $(x,y)$-plane.
-(Here you have to use that $\beta_1\le\tfrac\pi2$.)
-
-Modify the proof of the bow lemma (\ref{lem:bow}) so that it works for concatenations of $[x,p]$ with $\gamma_1$ and $\gamma_2$, and arrive at a contradiction.
+\parbf{\ref{ex:bow'}.}
+Look in the picture and think.
 
 \begin{Figure}
 \vskip-0mm
@@ -549,7 +544,7 @@ Modify the proof of the bow lemma (\ref{lem:bow}) so that it works for concatena
 \vskip0mm
 \end{Figure}
 
-\parit{\ref{SHORT.ex:bow'-}.} Look at the picture and think.
+For the second part it tricky; try to apply the bow lemma for $\alpha_1$ with inserted line segment.
 
 \parit{Remark.} It is instructive to compare the exercise and the chord lemma (\ref{lem:chord}).
 
@@ -579,6 +574,11 @@ Show that the distance between the endpoints of $\gamma_1$ is larger than $|p-q|
 
 \parit{Source:} The exercise is generally attributed to Hermann Schwarz \cite{shur}.
 
+\parbf{\ref{ex:semicircle}.}
+Use the bow lemma to show that the ends of the curve, say $\gamma$, are antipodal points of the ball, say $p$ and $q$.
+Apply the bow lemma again, to show that $\dist{p}{\gamma(t)}{}\ge 2\cdot\sin \tfrac t2$ and $\dist{q}{\gamma(t)}{}\ge 2\cdot\cos \tfrac t2$.
+Make a conclusion.
+
 
 \parbf{\ref{ex:loop}.}
 Suppose $\length\gamma<2\cdot\pi$. 
@@ -590,13 +590,17 @@ for example, a small spherical circle centered at this point.
 Consider a curve $\tan$ that runs along $\alpha$ with speed $\kappa(s)$ at any $s\in [0,\ell]$.
 Show that a curve with tangent indicatrix $\tan$ solves the problem.
 
+(Compare to \ref{ex:curvature-graph}.)
+
+
+
 \parbf{\ref{ex:gromov-twist}.}
 We can assume that $\gamma$ is unit-speed.
 Suppose the inequality fails at $t=0$.
 We may assume that $\alpha(0)\le\tfrac\pi2$;
 otherwise, revert the parametrization.
 
-In the plane spanned by $\gamma(0)$ and~$\gamma'(0)$, choose a unit-speed circle arc (or line segment) $\sigma$ from $0$ to $\gamma(0)$ that comes to $\gamma(0)$ in the direction opposite to $\gamma'(0)$.
+In the plane spanned by $\gamma(0)$ and~$\gamma'(0)$, choose a unit-speed circle arc (or line segment) $\sigma$ from $0$ to $\gamma(0)$ that comes to $\gamma(0)$ from the direction opposite to $\gamma'(0)$.
 Consider a unit-speed semicircle $\tilde\gamma$ with curvature $2$
 that starts at $\gamma(0)$ in the direction $\gamma'(0)$ so that the concatenation $\sigma*\tilde\gamma$ is an arc of a convex plane curve; see the figure.
 
@@ -692,6 +696,10 @@ An example for the second question can be found among logarithmic spirals.
 \setcounter{eqtn}{0}
 
 
+\parbf{\ref{ex:helix-torsion}.} 
+The arc-length parameter $s$ is already found in   \ref{ex:arc-length-helix}.
+It remains to calculate the Frenet frame, curvature, and torsion.
+
 {
 
 \begin{wrapfigure}{r}{25 mm}
@@ -704,10 +712,6 @@ An example for the second question can be found among logarithmic spirals.
 \end{lpic}
 \vskip-0mm
 \end{wrapfigure}
-
-\parbf{\ref{ex:helix-torsion}.} 
-The arc-length parameter $s$ is already found in   \ref{ex:arc-length-helix}.
-It remains to calculate the Frenet frame, curvature, and torsion.
 
 
 One should get 
@@ -1157,6 +1161,8 @@ In the remaining case $r_p\ge 1$ and $r_q<1$, combine both arguments.
 It is unknown whether \textit{any simple closed plane curve with curvature at most 1 and length at least $4\cdot\pi$ surrounds two disjoint unit discs.}
 
 \parbf{\ref{ex:4x0-torsion}.}
+(А smooth closed space curve without parallel tangent lines was constructed in \ref{ex:no-parallel-tangents}, and the constructed curve nonzero curvature everywhere.)
+
 Observe that the tangent indicatrix $\tan$ of $\gamma$ is a smooth simple closed spherical curve.
 Show that each point of $\gamma$ with vanishing torsion corresponds to an {}\emph{inflection point} of $\tan$;
 that is, a point with vanishing geodesic curvature (see Section~\ref{sec:Darboux}).
