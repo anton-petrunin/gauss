@@ -477,8 +477,8 @@ Whence $\kur\ge |\sigma'|+\theta'$
 if $\theta\ne0,\pi$.
 It remains to integrate this inequality and show that the set with $\theta\in\{0,\pi\}$ does not create a problem.
 
-One alternative solutions can be built on \ref{prop:inscribed-total-curvature}.
-Yet another solution can be done by applying Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
+One alternative solution can be built on \ref{prop:inscribed-total-curvature}.
+For yet another solution, apply Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
 
 \parbf{\ref{ex:DNA}}; \ref{SHORT.ex:DNA:c''c>=k}.
 Since $|\gamma(s)|\le 1$, we have
@@ -530,12 +530,13 @@ Make a conclusion.
 
 \parbf{\ref{ex:anti-bow}.}
 Start with the curve $\gamma_1$ shown on the picture.
-To obtain $\gamma_2$, unbend (that is, decrease the curvature of) mostly on the dashed arc.
+To obtain $\gamma_2$,
+decrease the curvature of $\gamma_1$ everywhere (unbend it), but do it mostly on the dashed arc.
 
 }
 
 \parbf{\ref{ex:bow'}.}
-Look in the picture and think.
+Look at the picture and think.
 
 \begin{Figure}
 \vskip-0mm
@@ -544,7 +545,7 @@ Look in the picture and think.
 \vskip0mm
 \end{Figure}
 
-For the second part it tricky; try to apply the bow lemma for $\alpha_1$ with inserted line segment.
+The second part is tricky. Try inserting equally long line segments into both curves and apply the bow lemma.
 
 \parit{Remark.} It is instructive to compare the exercise and the chord lemma (\ref{lem:chord}).
 
@@ -575,9 +576,10 @@ Show that the distance between the endpoints of $\gamma_1$ is larger than $|p-q|
 \parit{Source:} The exercise is generally attributed to Hermann Schwarz \cite{shur}.
 
 \parbf{\ref{ex:semicircle}.}
-Use the bow lemma to show that the ends of the curve, say $\gamma$, are antipodal points of the ball, say $p$ and $q$.
+Assume that our curve $\gamma\colon[0,\pi]\to\mathbb{R}^3$ is unit-speed and lies in the unit ball centered at the origin.
+Use the bow lemma to show that the ends of $\gamma$, are antipodal points of the ball, say $p$ and $q$.
 Apply the bow lemma again, to show that $\dist{p}{\gamma(t)}{}\ge 2\cdot\sin \tfrac t2$ and $\dist{q}{\gamma(t)}{}\ge 2\cdot\cos \tfrac t2$.
-Make a conclusion.
+Conclude that $|\gamma(t)|=1$ for any $t$ and think bit more.
 
 
 \parbf{\ref{ex:loop}.}
@@ -590,17 +592,16 @@ for example, a small spherical circle centered at this point.
 Consider a curve $\tan$ that runs along $\alpha$ with speed $\kappa(s)$ at any $s\in [0,\ell]$.
 Show that a curve with tangent indicatrix $\tan$ solves the problem.
 
-(Compare to \ref{ex:curvature-graph}.)
+(Compare to \ref{ex:approximation-const-curvature}.)
 
 
 
 \parbf{\ref{ex:gromov-twist}.}
-We can assume that $\gamma$ is unit-speed.
 Suppose the inequality fails at $t=0$.
 We may assume that $\alpha(0)\le\tfrac\pi2$;
-otherwise, revert the parametrization.
+otherwise, reverse the parametrization.
 
-In the plane spanned by $\gamma(0)$ and~$\gamma'(0)$, choose a unit-speed circle arc (or line segment) $\sigma$ from $0$ to $\gamma(0)$ that comes to $\gamma(0)$ from the direction opposite to $\gamma'(0)$.
+Choose a unit-speed circle arc (or line segment) $\sigma$ from $0$ to $\gamma(0)$ that comes to $\gamma(0)$ from the direction opposite to $\gamma'(0)$.
 Consider a unit-speed semicircle $\tilde\gamma$ with curvature $2$
 that starts at $\gamma(0)$ in the direction $\gamma'(0)$ so that the concatenation $\sigma*\tilde\gamma$ is an arc of a convex plane curve; see the figure.
 
@@ -613,7 +614,7 @@ that starts at $\gamma(0)$ in the direction $\gamma'(0)$ so that the concatenati
 
 Show that if $|\gamma(0)|> \sin(\alpha(0))$, then $\tilde\gamma$ leaves the unit ball; that is, $|\tilde\gamma(t_0)|>1$ for some~$t_0$.
 
-The concatenations $\sigma*\gamma$ and $\sigma*\tilde\gamma$ fail to be smooth at the joint, but it is differentiable at this point.
+The concatenations $\sigma*\gamma$ and $\sigma*\tilde\gamma$ fail to be smooth at the joint, but both are differentiable at this point.
 Check that the proof of the bow lemma works in this more general case.
 
 Apply this bow lemma to $\sigma*\gamma$ and $\sigma*\tilde\gamma$, to get $|\gamma(t_0)|\ge |\tilde\gamma(t_0)|$, and arrive at a contradiction.
@@ -1161,7 +1162,7 @@ In the remaining case $r_p\ge 1$ and $r_q<1$, combine both arguments.
 It is unknown whether \textit{any simple closed plane curve with curvature at most 1 and length at least $4\cdot\pi$ surrounds two disjoint unit discs.}
 
 \parbf{\ref{ex:4x0-torsion}.}
-(А smooth closed space curve without parallel tangent lines was constructed in \ref{ex:no-parallel-tangents}, and the constructed curve nonzero curvature everywhere.)
+(А smooth closed space curve without parallel tangent lines was constructed in \ref{ex:no-parallel-tangents}, and the constructed curve has nonzero curvature everywhere.)
 
 Observe that the tangent indicatrix $\tan$ of $\gamma$ is a smooth simple closed spherical curve.
 Show that each point of $\gamma$ with vanishing torsion corresponds to an {}\emph{inflection point} of $\tan$;
