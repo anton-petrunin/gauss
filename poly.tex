@@ -2,7 +2,7 @@
 \label{chap:poly}
 
 Recall that the length of a curve can be defined via inscribed polygonal lines.
-This chapter does the same for the curvature.
+This chapter does the same for the total curvature.
 
 \section{Piecewise smooth curves}\label{sec:Piecewise smooth curves}
 
@@ -40,8 +40,8 @@ If $\theta=\pi$, then we say that $\gamma$ has a \index{cusp}\emph{cusp} at  tim
 A space curve $\gamma$ is called \index{piecewise smooth curve}\emph{piecewise smooth} if it can be presented as an iterated concatenation of a finite number of smooth curves; if $\gamma$ is closed, then the  concatenation is assumed to be cyclic.
 
 Let $\gamma$ be a concatenation of smooth curves $\gamma_1,\dots,\gamma_n$.
-At each joint, the tangent indicatrix of $\gamma$ jumps by the external angle; it is natural to add these jumps to the definition of total curvatures:
-the total curvature of $\gamma$ is is the sum of the total curvatures of $\gamma_i$ and the external angles;
+At each joint, the tangent indicatrix of $\gamma$ jumps by the external angle; it is natural to add these jumps to the definition of total curvature:
+the total curvature of $\gamma$ is the sum of the total curvatures of $\gamma_i$ and the external angles;
 that is, 
 \[\tc\gamma=\tc{\gamma_1}+\dots+\tc{\gamma_n}+\theta_1+\dots+\theta_{n-1}\]
 where $\theta_i$ is the external angle at the joint between $\gamma_i$ and $\gamma_{i+1}$.
@@ -193,7 +193,7 @@ the total curvature of the polygonal line $p_1\dots p_n$ is the sum of external 
 By the triangle inequality for angles \ref{thm:spherical-triangle-inq}, we get that
 \[\theta_i\le \alpha_i+\beta_i.\]
 By the chord lemma (\ref{lem:chord}), the total curvature of the arc of $\gamma$ from $p_i$ to $p_{i+1}$ is at least $\alpha_i+\beta_{i+1}$.
-Therefore, if $\gamma$ is a closed curve, we have
+Therefore,
 \begin{align*}
 \tc{p_1\dots p_n}&=\theta_1+\dots+\theta_n\le
 \\
@@ -287,7 +287,7 @@ Therefore, \ref{thm:DNA-poly} generalizes \ref{thm:DNA}.
 We assume that $p_n=p_0$, $p_{n+1}=p_1$, and so on.
 Denote by $\theta_i$ the external angle at $p_i$.
 Denote by $o$ the center of the ball.
-We can assume that $\theta_i\ne0$ and $p_i\ne o$ for each $i$.
+We can assume that $\theta_i\ne0$ for each $i$.
 Let us straighten the polygonal line and see what happens to $o$.
 
 \begin{figure}[ht!]
@@ -311,10 +311,10 @@ Furthermore,
 \[|q_i-s_{i-1}|=|q_i-s_i|=|p_i-o|\le 1\]
 and by the triangle inequality for angles \ref{thm:spherical-triangle-inq},
 \[\theta_i\ge\measuredangle \hinge{q_i}{s_{i-1}}{s_i}\]
-for each $i$.
+for each $i$ with $p_i\ne o$.
 It follows that
 \[\theta_i>|s_{i-1}-s_i|\]
-for each $i$.
+for each $i$ (if $p_i=o$, then $s_{i-1}=q_i=s_i$).
 Therefore,
 \begin{align*}
 \tc {p_1\dots p_n}
@@ -331,7 +331,7 @@ it was proved by Jeffrey Lagarias and Thomas Richardson \cite{lagarias-richardso
 Both proofs are annoyingly tricky.
 
 \begin{thm}{Theorem}
-Let $\alpha$ be a smooth closed curve that lies in a convex plane figure bounded by a smooth curve $\gamma$.
+Let $\alpha$ be a smooth closed curve that lies in a convex plane figure bounded by a smooth closed curve $\gamma$.
 Then the {}\emph{average curvature} of $\alpha$ (that is, the total curvature divided by the length) is not less than the average curvature of $\gamma$.
 
 \end{thm}

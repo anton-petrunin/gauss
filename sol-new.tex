@@ -481,7 +481,7 @@ One alternative solution can be built on \ref{prop:inscribed-total-curvature}.
 For yet another solution, apply Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
 
 \parit{Comment.}
-A more elementary proof is based on \ref{thm:DNA-poly}, and it also leads to a genralization.
+A more elementary proof is based on \ref{ex:total-curvature=}, and it also leads to a generalization.
 
 \parbf{\ref{ex:DNA}}; \ref{SHORT.ex:DNA:c''c>=k}.
 Since $|\gamma(s)|\le 1$, we have
@@ -591,13 +591,15 @@ Suppose $\length\gamma<2\cdot\pi$.
 Apply the bow lemma (\ref{lem:bow}) to $\gamma$ and an arc of the unit circle of the same length.
 
 \parbf{\ref{ex:tc-length-converge}.}
-Choose large $N$.
-Let $\beta_n$ be an inscribed polygonal line in $\gamma_n$ with $N$ edges such that its vertices divide the total curvature of $\gamma_n$ into $N$ equal part.
+Fix a large integer $N$.
+Given $n$, consider a polygonal line  $\beta_n$ inscribedbe in $\gamma_n$ with $N$ edges such that its vertices divide the total curvature of $\gamma_n$ into $N$ equal parts.
 Use \ref{ex:length-dist:>} to bound $\length \beta_n$ in terms of $\length \gamma_n$.
-Pass to the limit of a subsequence of $\beta_n$.
 
+Let $\beta_\infty$ be an inscribed polygonal line in $\gamma_\infty$ defined by the same partition.
+Show that $|\length \beta_\infty-\length \beta_n|$ is small assuming that $n$ is large.
 Apply the definition of length and pass to the limit as $N\to \infty$ to show that
 \[\limsup_{n\to\infty}\length\gamma_n\le\length\gamma_\infty.\]
+
 Finally, apply \ref{thm:semicontinuity-of-length}.
 
 \parbf{\ref{ex:bow-upper}.}
@@ -657,8 +659,8 @@ Arc II goes very close and almost parallel to the chord $pq$, and its total curv
 \vskip-1mm
 \end{Figure}
 
-The construction has a lot freedom;
-for example you may assume that the arcs are straight and parallel to $pq$ newr the joints.
+The construction has a lot of freedom;
+for example you may assume that the arcs are straight and parallel to $pq$ near the joints.
 
 
 \parbf{\ref{ex:monotonic-tc}.}
@@ -669,10 +671,10 @@ For the second part apply induction on the number of vertices.
 \parbf{\ref{ex:sef-intersection}.} Assume $x$ is the base point of the loop, say $\gamma$.
 Show that we may choose two points $y$ and $z$ on $\gamma$ so that the triangle $xyz$ is nondegenerate and apply \ref{prop:inscribed-total-curvature}.
 
-\parit{Comment.} This exercise is a partial case of \ref{ex:length-dist:self-intersection:>pi}.
+\parit{Comment.} This exercise is a special case of \ref{ex:length-dist:self-intersection:>pi}.
 
 \parbf{\ref{ex:tc-triple}.}
-Divide the curve $\gamma$ in three loops $\gamma_1$, $\gamma_2$, and $\gamma_3$ with base at the triple point, say $p$.
+Divide the curve $\gamma$ into three loops $\gamma_1$, $\gamma_2$, and $\gamma_3$ with base at the triple point, say $p$.
 Note that
 \[\tc\gamma=\tc{\gamma_1}+\tc{\gamma_2}+\tc{\gamma_3}.\]
 
@@ -710,7 +712,7 @@ Apply \ref{thm:DNA-poly} or show directly that for any polygonal line $\beta$ in
 \[\tc{\beta}+2\cdot \pi\ge\frac{\length\beta}R.\]
 Observe that $\gamma$ lies in a ball and apply this inequality.
 
-An example for the second question can be found among logarithmic spirals, or consider an infinite polygonal chain with vertices $p_n=(-\tfrac12)^n\cdot \vec u$ for a unit vector $\vec u$.
+An example for the second question can be found among logarithmic spirals, or consider an infinite polygonal chain with vertices $p_n=(-\tfrac12)^n\cdot \vec u$ for a unit vector $\vec u$ and endpoint at the origin.
 
 %\end{multicols}
 %\par\noindent\rule{\textwidth}{0.4pt}
