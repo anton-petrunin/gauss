@@ -1,8 +1,8 @@
 \chapter{Polygonal lines}
 \label{chap:poly}
 
-This chapter reinterprets the curvature of curves via angles of inscribed polygonal lines;
-it should help to build a firm geometric intuition about curvature.
+Recall that the length of a curve can be defined via inscribed polygonal lines.
+This chapter does the same for the curvature.
 
 \section{Piecewise smooth curves}\label{sec:Piecewise smooth curves}
 
@@ -39,7 +39,9 @@ If $\theta=\pi$, then we say that $\gamma$ has a \index{cusp}\emph{cusp} at  tim
 
 A space curve $\gamma$ is called \index{piecewise smooth curve}\emph{piecewise smooth} if it can be presented as an iterated concatenation of a finite number of smooth curves; if $\gamma$ is closed, then the  concatenation is assumed to be cyclic.
 
-If $\gamma$ is a concatenation of smooth curves $\gamma_1,\dots,\gamma_n$, then the total curvature of $\gamma$ is defined as a sum of the total curvatures of $\gamma_i$ and the external angles;
+Let $\gamma$ be a concatenation of smooth curves $\gamma_1,\dots,\gamma_n$.
+At each joint, the tangent indicatrix of $\gamma$ jumps by the external angle; it is natural to add these jumps to the definition of total curvatures:
+the total curvature of $\gamma$ is is the sum of the total curvatures of $\gamma_i$ and the external angles;
 that is, 
 \[\tc\gamma=\tc{\gamma_1}+\dots+\tc{\gamma_n}+\theta_1+\dots+\theta_{n-1}\]
 where $\theta_i$ is the external angle at the joint between $\gamma_i$ and $\gamma_{i+1}$.
@@ -134,7 +136,7 @@ $\tc\gamma$ is arbitrarily close to $\measuredangle(\vec w,\vec u)+\measuredangl
 \section{Polygonal lines} 
 
 Polygonal lines are a particular case of piecewise smooth curves;
-each arc in its concatenation is a line segment; we assume that it is nondegenerate.
+each of their arcs is a line segment; we assume that it is nondegenerate.
 Since the curvature of a line segment vanishes, the total curvature of a polygonal line is the sum of its external angles.
 
 \begin{thm}{Exercise}\label{ex:monotonic-tc}
@@ -142,7 +144,7 @@ Consider two polygonal lines $abcd$ and $abxcd$ in $\mathbb{R}^3$.
 Show that
 \[\tc{abcd} \le \tc{abxcd}.\]
 
-Use this statement to show that any closed polygonal line has curvature at least $2\cdot\pi$.
+Use this statement to show that any closed polygonal line has total curvature at least $2\cdot\pi$.
 \end{thm}
 
 
@@ -165,7 +167,7 @@ Moreover, if $\gamma$ is closed, we allow the inscribed polygonal line $p_1\dots
 \end{wrapfigure}
 
 \parbf{Proof.}
-Assume that $\gamma$ is closed.
+Assume first that the polygonal line is closed.
 Set 
 \begin{align*}
 p_i&=\gamma(t_i),
@@ -188,7 +190,7 @@ so $p_{n+1}\z=p_1$.
 Since the curvature of line segments vanishes, 
 the total curvature of the polygonal line $p_1\dots p_n$ is the sum of external angles $\theta_i$.
 
-By triangle inequality for angles \ref{thm:spherical-triangle-inq}, we get that
+By the triangle inequality for angles \ref{thm:spherical-triangle-inq}, we get that
 \[\theta_i\le \alpha_i+\beta_i.\]
 By the chord lemma (\ref{lem:chord}), the total curvature of the arc of $\gamma$ from $p_i$ to $p_{i+1}$ is at least $\alpha_i+\beta_{i+1}$.
 Therefore, if $\gamma$ is a closed curve, we have
@@ -202,20 +204,20 @@ Therefore, if $\gamma$ is a closed curve, we have
 &\le \tc\gamma.
 \end{align*}
 
-If $\gamma$ is not closed, the calculations are analogous:
-\begin{align*}
-\tc{p_1\dots p_n}&=\theta_2+\dots+\theta_{n-1}\le
-\\
-&\le\beta_2+\alpha_2+\dots+\beta_{n-1}+\alpha_{n-1} \le
-\\
-&\le (\alpha_1+\beta_2)+\dots+(\alpha_{n-1}+\beta_n) \le
-\\
-&\le \tc\gamma.
-\end{align*}
-\qedsf
+If the polygonal line is not closed, then two angles
+are left over, and the same argument gives
+\[\tc{p_1\dots p_n}\le\alpha_1+\tc{p_1\dots p_n}+\beta_n\le\tc\gamma.\]
+(Note that the second inequality generalizes the chord lemma.)
+\qeds
 
-\begin{thm}{Exercise}\label{ex:sef-intersection}\label{ex:sef-intersection:>pi}  
-Use the above results to give another solution to Exercise \ref{ex:length-dist:self-intersection:>pi}. 
+\begin{thm}{Exercise}\label{ex:sef-intersection}\label{ex:sef-intersection:>pi}
+Show that the total curvature of any smooth loop exceeds~$\pi$.
+\end{thm}
+
+\begin{thm}{Exercise}\label{ex:tc-triple}
+Suppose that a smooth closed space curve $\gamma$ visits the same point three times.
+Show that $\tc\gamma\ge 4\cdot\pi$.
+
 \end{thm}
 
 \begin{wrapfigure}{r}{30 mm}
@@ -245,16 +247,16 @@ that is, the total curvature of a smooth closed space curve $\gamma$ equals $2\c
 The if part is proved in \ref{cor:fenchel=convex};
 it remains to prove the only-if part.
 We can assume that $\gamma$ is simple;
-otherwise it has two loops and by \ref{prop:inscribed-total-curvature} the total curvature of each is strictly larger than $\pi$.
+otherwise it has two loops and by \ref{ex:sef-intersection} the total curvature of each is larger than $\pi$.
 
-\begin{wrapfigure}{0}{40 mm}
+\begin{wrapfigure}{o}{40 mm}
 \vskip-4mm
 \centering
 \includegraphics{mppics/pic-440}
 \vskip0mm
 \end{wrapfigure}
 
-Choose a nondegenerate triangle $p_1p_2p_3$ inscribed in~$\gamma$.
+Choose a triangle $p_1p_2p_3$ inscribed in~$\gamma$.
 Applying \ref{prop:inscribed-total-curvature}, we get
 \[
 2\cdot\pi=\tc{p_1p_2p_3}\le
@@ -267,7 +269,7 @@ It follows that $p_2$ and $p_3$ lie in a half-plane bounded by the tangent line 
 
 We may assume that $p_2$ does not lie on the tangent line at $p_1$.
 Fixing $p_1$ and $p_2$ and varying $p_3$, we get that $\gamma$ is a plane curve.
-Since $p_1$ can be chosen arbitrary on $\gamma$, we have that $\gamma$ lies on one side of each of of its tangent lines --- hence the result.
+Since $p_1$ can be chosen arbitrarily on $\gamma$, we have that $\gamma$ lies on one side of each of its tangent lines --- hence the result.
 \qeds
 
 \section{Generalized DNA theorem}\label{sec:DNA-poly}
@@ -283,8 +285,10 @@ Therefore, \ref{thm:DNA-poly} generalizes \ref{thm:DNA}.
 
 \parbf{Proof.}
 We assume that $p_n=p_0$, $p_{n+1}=p_1$, and so on.
-Denote by $\theta_i$ the external angle at $p_i$;
-we can assume that $\theta_i\ne0$ for each $i$.
+Denote by $\theta_i$ the external angle at $p_i$.
+Denote by $o$ the center of the ball.
+We can assume that $\theta_i\ne0$ and $p_i\ne o$ for each $i$.
+Let us straighten the polygonal line and see what happens to $o$.
 
 \begin{figure}[ht!]
 \vskip-0mm
@@ -293,7 +297,7 @@ we can assume that $\theta_i\ne0$ for each $i$.
 \vskip0mm
 \end{figure}
 
-Denote by $o$ the center of the ball.
+
 Consider a sequence of triangles 
 \[\triangle q_0q_1s_0\cong \triangle p_0p_1o,\ \ \triangle q_1q_2s_1\cong \triangle p_1p_2o,\ \dots\]
 such that the points $q_0,q_1,\dots$ lie on one line in that order and all the $s_i$'s lie on one side from this line.
@@ -305,7 +309,7 @@ Therefore
 
 Furthermore,
 \[|q_i-s_{i-1}|=|q_i-s_i|=|p_i-o|\le 1\]
-and
+and by the triangle inequality for angles \ref{thm:spherical-triangle-inq},
 \[\theta_i\ge\measuredangle \hinge{q_i}{s_{i-1}}{s_i}\]
 for each $i$.
 It follows that
@@ -327,8 +331,8 @@ it was proved by Jeffrey Lagarias and Thomas Richardson \cite{lagarias-richardso
 Both proofs are annoyingly tricky.
 
 \begin{thm}{Theorem}
-Let $\alpha$ be a nonconstant rectifiable closed curve that lies in a convex plane figure bounded by a curve $\gamma$.
-Then the average curvature of $\alpha$ is not less than the average curvature of $\gamma$.
+Let $\alpha$ be a smooth closed curve that lies in a convex plane figure bounded by a smooth curve $\gamma$.
+Then the {}\emph{average curvature} of $\alpha$ (that is, the total curvature divided by the length) is not less than the average curvature of $\gamma$.
 
 \end{thm}
 

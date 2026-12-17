@@ -480,6 +480,9 @@ It remains to integrate this inequality and show that the set with $\theta\in\{0
 One alternative solution can be built on \ref{prop:inscribed-total-curvature}.
 For yet another solution, apply Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
 
+\parit{Comment.}
+A more elementary proof is based on \ref{thm:DNA-poly}, and it also leads to a genralization.
+
 \parbf{\ref{ex:DNA}}; \ref{SHORT.ex:DNA:c''c>=k}.
 Since $|\gamma(s)|\le 1$, we have
 \begin{align*}
@@ -587,6 +590,16 @@ Conclude that $|\gamma(t)|=1$ for any $t$ and think a bit more.
 Suppose $\length\gamma<2\cdot\pi$. 
 Apply the bow lemma (\ref{lem:bow}) to $\gamma$ and an arc of the unit circle of the same length.
 
+\parbf{\ref{ex:tc-length-converge}.}
+Choose large $N$.
+Let $\beta_n$ be an inscribed polygonal line in $\gamma_n$ with $N$ edges such that its vertices divide the total curvature of $\gamma_n$ into $N$ equal part.
+Use \ref{ex:length-dist:>} to bound $\length \beta_n$ in terms of $\length \gamma_n$.
+Pass to the limit of a subsequence of $\beta_n$.
+
+Apply the definition of length and pass to the limit as $N\to \infty$ to show that
+\[\limsup_{n\to\infty}\length\gamma_n\le\length\gamma_\infty.\]
+Finally, apply \ref{thm:semicontinuity-of-length}.
+
 \parbf{\ref{ex:bow-upper}.}
 Choose a smooth spherical curve $\alpha$ that runs near one point;
 for example, a small spherical circle centered at this point.
@@ -644,25 +657,33 @@ Arc II goes very close and almost parallel to the chord $pq$, and its total curv
 \vskip-1mm
 \end{Figure}
 
+The construction has a lot freedom;
+for example you may assume that the arcs are straight and parallel to $pq$ newr the joints.
+
 
 \parbf{\ref{ex:monotonic-tc}.}
 Use that an exterior angle of a triangle equals the sum of the two remote interior angles.
 For the second part apply induction on the number of vertices.
 
 
-\parbf{\ref{ex:sef-intersection}.} Assume $x$ is a point of self-intersection.
-Show that we may choose two points $y$ and $z$ between the self-intersections on $\gamma$ so that the triangle $xyz$ is nondegenerate.
-In particular, 
-$\measuredangle\hinge yxz
-\z+
-\measuredangle\hinge zyx
-\z<\pi$, or, equivalently, for the \textit{nonclosed} inscribed polygonal line $xyzx$ we have $\tc{xyzx}\z>\pi$.
-It remains to apply \ref{prop:inscribed-total-curvature}.
+\parbf{\ref{ex:sef-intersection}.} Assume $x$ is the base point of the loop, say $\gamma$.
+Show that we may choose two points $y$ and $z$ on $\gamma$ so that the triangle $xyz$ is nondegenerate and apply \ref{prop:inscribed-total-curvature}.
+
+\parit{Comment.} This exercise is a partial case of \ref{ex:length-dist:self-intersection:>pi}.
+
+\parbf{\ref{ex:tc-triple}.}
+Divide the curve $\gamma$ in three loops $\gamma_1$, $\gamma_2$, and $\gamma_3$ with base at the triple point, say $p$.
+Note that
+\[\tc\gamma=\tc{\gamma_1}+\tc{\gamma_2}+\tc{\gamma_3}.\]
+
+Let $\theta_i$ be the external angle of $\gamma_i$ at $p$.
+Apply Fenchel's theorem to show that
+\[\tc{\gamma_i}+\theta_i\ge 2\cdot\pi.\]
+Show and use that $\theta_1+\theta_2+\theta_3\le 2\cdot \pi$.
+
 
 \parbf{\ref{ex:quadrisecant}.}
 Consider the closed polygonal line $acbd$.
-Observe that $\tc{acbd}=4\cdot\pi$.
-It remains to apply \ref{prop:inscribed-total-curvature}.
 
 \parit{Remarks.}
 Lines crossing a curve as in the exercise are called \index{alternating quadrisecants}\emph{alternating quadrisecants}.
@@ -685,11 +706,11 @@ so we can assume that the direction of $p_{2\cdot i+1}-p_{2\cdot i}$ is sufficie
 Show that \ref{eq:tc=<tc} holds true for the constructed polygonal line~$\beta$.
 
 \parbf{\ref{ex:tc-rectifiable}.}
-Show that for any polygonal line $\beta$ in a ball of radius $R$, we have
+Apply \ref{thm:DNA-poly} or show directly that for any polygonal line $\beta$ in a ball of radius $R$, we have
 \[\tc{\beta}+2\cdot \pi\ge\frac{\length\beta}R.\]
 Observe that $\gamma$ lies in a ball and apply this inequality.
 
-An example for the second question can be found among logarithmic spirals.
+An example for the second question can be found among logarithmic spirals, or consider an infinite polygonal chain with vertices $p_n=(-\tfrac12)^n\cdot \vec u$ for a unit vector $\vec u$.
 
 %\end{multicols}
 %\par\noindent\rule{\textwidth}{0.4pt}
