@@ -1,9 +1,8 @@
 \chapter{Torsion}
 \label{chap:torsion}
 
-This chapter provides mostly practice in computations.
-Except for the definitions in Section~\ref{sec:frenet-frame},
-it will not be used in the sequel.
+This chapter provides mostly practice in computations,
+but only the definitions in Section~\ref{sec:frenet-frame} are needed to follow the main text.
 
 Torsion is a close relative of curvature.
 The curvature measures how much a curve fails to be a straight line, and the torsion measures how much a space curve fails to be a plane curve (see \ref{ex:torsion=0}).
@@ -51,6 +50,8 @@ equivalently it can be defined as a plane thru $\gamma(s)$ that is perpendicular
 This is the unique plane that has a \index{order of contact}\emph{second-order contact} with $\gamma$ at $s$;
 that is, $\rho(\ell)=o(\ell^2)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\Pi_s$.
 
+The circle in $\Pi_s$ with center $\gamma(s)+\tfrac1{\kur(s)}\cdot\norm(s)$ that passes thru $\gamma(s)$ is called the \emph{osculating circle} of $\gamma$ at~$s$; if $\kur(s)=$, it degenerates to the tangent line.
+
 \section{Torsion}
 
 Let $\gamma$ be a smooth unit-speed space curve,
@@ -58,6 +59,12 @@ and let $\tan,\norm,\bi$ be its Frenet frame.
 The value \index{10tau@$\tor$ (torsion)}
 \[\tor(s)=\langle \norm'(s),\bi(s)\rangle\]
 is called the \index{torsion}\emph{torsion} of $\gamma$ at~$s$.
+
+
+The tangent indicatrix $\tan$ describes a spherical trajectory with speed  $\kur$ and direction is $\norm$.
+Depending on sign of $\tor$, it it turns left or right --- left if $\tor>0$ and right if $\tor<0$.
+Since the osculating plane is spanned by $\tan$ and $\norm$, the torsion $\tor$ measures its clockwise twisting.
+We will come back to this in the next section.
 
 The torsion $\tor(s_0)$ is defined if $\kur(s_0)\z\ne0$.
 Indeed, since the function $s\mapsto \kur(s)$ is continuous, 
@@ -79,7 +86,6 @@ $\gamma_{a,b}(t)=(a\cdot \cos t,a\cdot\sin t, b\cdot t)$.
 
 Conclude that for any $\kur>0$ and $\tor$ there is a helix with constant curvature $\kur$ and torsion $\tor$.
 \end{thm}
-
 
 \section{Frenet formulas}
 
@@ -165,7 +171,9 @@ Show that $\gamma$ lies in a plane if and only if its torsion vanishes.
 Let $\gamma_0\:[a,b]\to \mathbb{R}^3$ be a smooth space curve with Frenet frame $\tan,\norm,\bi$.
 Consider the curve $\gamma_1(t)=\gamma_0(t)+\bi(t)$.
 Show that
-\[\length\gamma_1\ge\length\gamma_0.\]
+\[\length\gamma_1\ge\length\gamma_0,\]
+and if equality holds, then $\gamma_0$ is a plane curve.
+
 \end{thm}
 
 
@@ -182,6 +190,18 @@ Show that
 
 \begin{thm}{Exercise}\label{ex:moment-curve}
 Find curvature $\kur(t)$ and torsion $\tor(t)$ of the \index{moment curve}\emph{moment curve} $\gamma\:t\z\mapsto (t,t^2,t^3)$ at $\gamma(t)$.
+\end{thm}
+
+\begin{thm}{Exercise}\label{ex:projection-torsion}
+Let $\gamma$ be a closed smooth unit-speed space curve with with well defined torsion $\tau$.
+Suppose the integral of $|\tor|$ is smaller than~$2\cdot\pi$.
+Show that some orthogonal projection of $\gamma$ onto a plane is a smooth curve with positive curvature.
+\end{thm}
+
+\begin{thm}{Exercise}\label{ex:point-on-osc-planes}
+Let $\gamma$ be a smooth space curve with nonvanishing curvature.
+Assume all its osculating planes pass thru a point $p$.
+Show that $\gamma$ is a plane curve.
 \end{thm}
 
 The following exercise is closely related to the bow lemma (\ref{lem:bow}).
@@ -204,6 +224,7 @@ Show that the tangent indicatrix of $\gamma$ has a self-intersection.
 \section{Curves of constant slope}
 
 We say that a smooth space curve $\gamma$ has \index{constant slope}\emph{constant slope} if its velocity vector makes a constant angle with a fixed direction.
+In other words, its tangent indicatrix lies in a circle (possibly degenerate to a point).
 The following theorem was proved by Michel Ange Lancret~\cite{lancret}.
 
 \begin{thm}{Theorem}\label{thm:const-slope}
@@ -235,18 +256,20 @@ Conclude that $\gamma$ has a constant slope.
 Let $\gamma\colon\mathbb{I}\to\mathbb{R}^3$ be a smooth unit-speed curve and $s_0$ a fixed real number.
 Then the curve 
 \[\alpha(s)=\gamma(s)+(s_0-s)\cdot \gamma'(s)\]
-is called the \index{evolvent}\emph{evolvent} of~$\gamma$.
+is called the \index{evolvent}\emph{evolvent} of~$\gamma$.%
+\footnote{If you may imagine a taut string unwound from a curve, then its free end traces an evolvent.}
 Note that if $\ell(s)$ denotes the tangent line to $\gamma$ at $s$,
 then $\alpha(s)\in \ell(s)$ and $\alpha'(s)\perp \ell$ for all~$s$.
 
 \begin{thm}{Exercise}\label{ex:evolvent-constant-slope}
-Show that the evolvent of a constant slope curve is a plane curve.
+Let $\gamma$ be a smooth unit-speed space curve.
+Show that $\gamma$ is constant slope curve is and only if some of its evolvents is a plane curve.
 \end{thm}
 
 \section{Spherical curves}
 
 \begin{thm}{Theorem}
-Suppose $\gamma$ is a smooth space curve with nonvanishing torsion $\tor$ and (therefore) curvature $\kur$.
+Suppose $\gamma$ is a smooth space curve with positive curvature $\kur$ and torsion $\tor$.
 Then $\gamma$ lies on a unit sphere if and only if there is a function $\theta$ such that
 \[
 \theta'=\tor
@@ -278,7 +301,7 @@ Show that
 Use \ref{SHORT.ex:spherical-frenet:beta} to show that if $\gamma$ is closed, then $\tor(s)=0$ for some~$s$.
 \end{subthm}
 
-\begin{subthm}{ex:spherical-frenet:kur-tor} Assume the torsion of $\gamma$ does not vanish.
+\begin{subthm}{ex:spherical-frenet:kur-tor}
 Use \ref{SHORT.ex:spherical-frenet:tau}--\ref{SHORT.ex:spherical-frenet:beta} to show that \ref{eq:theta-tor-kur} holds for $\theta=\arcsin\langle\bi,\gamma\rangle$.
 \end{subthm}
 Now assume $\gamma$ is a space curve that satisfies \ref{eq:theta-tor-kur}.
@@ -292,7 +315,9 @@ the sphere $\Sigma_s$ that passes thru $\gamma(s)$ and has the center at
 \[p(s)=\gamma(s)+\tfrac1{\kur(s)}\cdot \norm(s)-\tfrac{\kur'(s)}{\kur^2(s)\cdot\tor(s)}\cdot\bi(s)\]
  is called the \index{osculating!sphere}\emph{osculating sphere} of $\gamma$ at~$s$.
 This is the unique sphere that has \index{order of contact}\emph{third-order contact} with $\gamma$ at~$s$;
-that is, $\rho(\ell)=o(\ell^3)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\Sigma_s$.
+that is, $\rho(\ell)=o(\ell^3)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\Sigma_s$.%
+\footnote{To check this, consider function $f(t)=\tfrac12|\gamma(t)-p|^2$ for a fixed a point $p$.
+Note that $\gamma$ has third-order contact at $s$ with a sphere centered at $p$ if and only if $f'(s)=f''(s)/\kur(s)=(f''(s)/\kur(s))'=0$.}
  
 \section{Fundamental theorem of space curves}
 
@@ -306,7 +331,8 @@ Moreover, $\gamma$ is uniquely defined up to an orientation-preserving isometry 
 The proof is an application of the theorem on the existence and uniqueness of solutions of ordinary differential equations (\ref{thm:ODE}).
 
 \parbf{Proof.}
-Fix a parameter value $s_0$, a point $\gamma(s_0)$, and an oriented orthonormal frame $\tan(s_0)$, $\norm(s_0)$, $\bi(s_0)$.
+First suppose that $\mathbb{I}$ is open.
+Fix  $s_0\in \mathbb{I}$, a point $\gamma(s_0)$, and an oriented orthonormal frame $\tan(s_0)$, $\norm(s_0)$, $\bi(s_0)$.
 Consider the following system of differential equations
 \[
 \begin{cases}
@@ -326,12 +352,13 @@ with the initial values $\gamma(s_0)$, $\tan(s_0)$, $\norm(s_0)$, $\bi(s_0)$.
 By \ref{thm:ODE}, this system has a unique solution which is defined in a maximal subinterval $\mathbb{J}\subset \mathbb{I}$ containing $s_0$.
 Let us show that actually $\mathbb{J}=\mathbb{I}$.
 
-First let us show that the frame $\tan(s)$, $\norm(s)$, $\bi(s)$ remains orthornomal for any $s$.
+So far $\tan,\norm,\bi$ are just three vector functions.
+Let us show that they remains orthonormal.
 The latter is equivalent to
 \[\vec w=\langle\tan(s),\vec w\rangle\cdot\tan(s)+\langle\norm(s),\vec w\rangle\cdot\norm(s)+\langle\bi(s),\vec w\rangle\cdot\bi(s)\eqlbl{eq:w=w}\]
 for any vector $\vec w$.
-Fix $\vec w$ and let
-\[\vec v(s)=\langle\tan(s),\vec w\rangle\cdot\tan(s)+\langle\norm(s),\vec w\rangle\cdot\norm(s)+\langle\bi(s),\vec w\rangle\cdot\bi(s).\]
+
+Fix $\vec w$; let $\vec v(s)$ be the right-hand side in \ref{eq:w=w}.
 Since $\vec w$ is a constant vector, we have
 \begin{align*}
 \vec v'=
@@ -348,11 +375,12 @@ therefore, at least one of the values $\gamma(s)$, $\tan(s)$, $\norm(s)$, $\bi(s
 escapes to infinity as $s\to b$.
 But this is impossible --- the vectors $\tan(s)$, $\norm(s)$, $\bi(s)$ remain unit, and $|\gamma'(s)|\z=|\tan(s)|=1$;
 so $\gamma$ travels only a finite distance as $s\to b$ --- a contradiction.
-Hence, $\mathbb{J}$ contains the ineror of $\mathbb{I}$.
+Hence, $\mathbb{J}=\mathbb{I}$.
 
+If $\mathbb{I}$ is not open then $\mathbb{J}$ contains its interior.
 At each endpoint in $\mathbb{I}$, the solution extends by continuity since all four derivatives remain bounded near the endpoint.
 Moreover, the extension is smooth.
-Thus $\mathbb{J}=\mathbb{I}$.
+Thus $\mathbb{J}=\mathbb{I}$ again.
 
 
 Now assume there are two curves $\gamma_1$ and $\gamma_2$ with the given curvature and torsion functions.

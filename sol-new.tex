@@ -720,7 +720,7 @@ An example for the second question can be found among logarithmic spirals, or co
 
 
 \parbf{\ref{ex:helix-torsion}.}
-The case $a=0$ needs a special treatment;
+The case $a=0$ needs special treatment;
 once it is done we can assume that $a>0$.
 
 The arc-length parameter $s$ is already found in   \ref{ex:arc-length-helix}.
@@ -771,12 +771,28 @@ This is a consequence of the equation $\bi' = - \tor\cdot \norm $.
 We can assume that $\gamma_0$ is unit-speed.
 Show that
 $|\gamma_1'|=|\tan-\tor\cdot \norm|\ge 1$ and use it.
+For the second part, use \ref{ex:torsion=0}.
 
 \parbf{\ref{ex:frenet}.}
 Observe that $\tfrac{\gamma'\times\gamma''}{|\gamma'\times\gamma''|}$ is a unit vector perpendicular to the plane spanned by $\gamma'$ and $\gamma''$, so, up to sign, it has to be equal to $\bi$.
-It remains to check that the sign is right.
+Check that the sign is right and differentiate
+$\langle\bi,\gamma''\rangle=0$.
 
-\parbf{\ref{ex:moment-curve}.} Apply \ref{ex:curvature-formulas:b} and \ref{ex:frenet}.
+\parbf{\ref{ex:moment-curve}.}
+Apply \ref{ex:curvature-formulas:b} and \ref{ex:frenet}.
+
+\parbf{\ref{ex:projection-torsion}.}
+Note that the curvature of an orthogonal projection vanish at a point only if its binormal vector $\bi$ is parallel to its plane.
+Observe that that $\bi$ traces a spherical curve of length $\int|\tor|$ and apply the hemisphere lemma (\ref{lem:hemisphere}).
+
+\parbf{\ref{ex:point-on-osc-planes}.}
+Assume the contrary.
+By \ref{ex:torsion=0} the torsion of $\gamma$ does not vanish,
+and we can choose $\gamma(s)\ne p$ such that $\tor(s)\ne0$.
+Move $p$ to the origin.
+Observe that $\langle\gamma,\bi\rangle=0$.
+Conclude that $\langle\gamma,\norm\rangle=0$, $\langle\gamma,\tan\rangle=0$, and arrive at a contradiction.
+
 
 \parbf{\ref{ex:bow-converse}.}
 We can assume that $t_0=0$ and $\gamma_i(0)\z=0$.
@@ -797,6 +813,12 @@ Show that
 \end{align*}
 Make a conclusion. (Compare to \ref{ex:const-dist}.)
 
+Alternatively, assume $\kur(t_0)_{\gamma_1}> \kur(t_0)_{\gamma_2}$ for some $t$.
+Show that
+\[\langle\tan_1(t),\tan_1(s)\rangle<\langle\tan_2(t),\tan_2(s)\rangle\]
+if $s$ and $t$ are distinct parameters near $t_0$,
+and arrive at a contradiction.
+
 \parbf{\ref{ex:torsion-indicatrix}.} Assume that the tangent indicatrix has no self-intersection.
 Show that it lies in an open hemisphere and argue as in Fenchel's theorem.
 
@@ -814,16 +836,17 @@ In particular, the velocity vector makes a constant angle with $\vec w$; that is
 
 \parbf{\ref{ex:evolvent-constant-slope}.}
 Suppose $\alpha$ is an evolvent of $\gamma$, and $\vec w$ is a fixed vector.
-Show and use that $\langle \vec w,\alpha\rangle$ is constant if $\gamma$ makes a constant angle with $\vec w$.
+Show and use that $\langle \vec w,\alpha\rangle$ is constant if and only if $\gamma$ makes a constant angle with $\vec w$.
 
 \parbf{\ref{ex:spherical-frenet}}.
 Part \ref{SHORT.ex:spherical-frenet:tau} follows since $(\tan,\norm,\bi)$ is an orthonormal basis.
 For \ref{SHORT.ex:spherical-frenet:nu}, take the first and second derivatives of the identity $\langle\gamma,\gamma\rangle=1$ and simplify them using the Frenet formulas.
 Part \ref{SHORT.ex:spherical-frenet:beta} follows from \ref{SHORT.ex:spherical-frenet:nu} and the Frenet formulas.
 By \ref{SHORT.ex:spherical-frenet:beta}, $\int\tfrac\tor\kur=0$, hence \ref{SHORT.ex:spherical-frenet:beta+} follows.
-Part \ref{SHORT.ex:spherical-frenet:kur-tor} is proved by algebraic manipulations.
+For \ref{SHORT.ex:spherical-frenet:kur-tor},
+differentiate $\sin\theta=\langle\bi,\gamma\rangle$.
 For \ref{SHORT.ex:spherical-frenet:f},
-use the Frenet formulas to show that $(\gamma+\tfrac1\kur\cdot \norm-\tfrac{\kur'}{\kur^2\cdot\tor}\cdot\bi)'=0$.
+differentiate and apply the Frenet formulas.
 
 \parit{Remark.}
 Part \ref{SHORT.ex:spherical-frenet:beta} implies that \textit{$\int\tfrac\tor\kur=0$ for any closed smooth spherical curve}.
@@ -831,7 +854,10 @@ It is known that this property characterizes spheres and planes; this was proved
 
 \parbf{\ref{ex:cur+tor=helix}.} Use the second statement in \ref{ex:helix-torsion}.
 
-\parbf{\ref{ex:const-dist}.} The function
+\parbf{\ref{ex:const-dist}.}
+Show and use that $\gamma'$ has the same properties as $\gamma$.
+
+Alternatively, note that the function
 \begin{align*}
 \rho(\ell)&=|\gamma(t+\ell)-\gamma(t)|^2=
 \\
@@ -841,11 +867,11 @@ is smooth and does not depend on~$t$.
 Express speed, curvature, and $|$torsion$|$ of $\gamma$ in terms of the derivatives $\rho^{(n)}(0)$.
 Be patient, you will need two derivatives for the speed,
 four for the curvature,
-and six for the torsion.
+and six for the torsion (compare to \ref{ex:bow-converse}.).
 Once it is done, apply \ref{ex:cur+tor=helix}.
 
-To simlify calculations, you may show and use that
-$2\cdot|\gamma^{(n)}|=(-1)^{n+1}\cdot\rho^{(2\cdot n)}(0)$
+To simplify calculations, you may show and use that
+$2\cdot|\gamma^{(n)}|^2=(-1)^{n+1}\cdot\rho^{(2\cdot n)}(0)$
 for any positive integer $n$.
 
 %\end{multicols}
@@ -967,7 +993,7 @@ Use the definition of osculating circle via order of contact, and that inversion
 
 \parbf{\ref{ex:evolute}.}
 We assume that $\gamma$ is unit-speed.
-Show that $\omega'=\tfrac{\skur'}{\skur^2}\cdot \norm$. 
+Show that $\omega'=-\tfrac{\skur'}{\skur^2}\cdot \norm$.
 Conclude that $\omega$ has Frenet frame either $(\norm,-\tan)$ or $(-\norm,\tan)$, and its curvature is $|\tfrac{\kur^3}{\kur'}|$.
 
 \begin{wrapfigure}{r}{19 mm}
