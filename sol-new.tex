@@ -449,7 +449,7 @@ Show that the following sequence of curves solves the problem:
 Reuse the construction in \ref{ex:antipodal} to get a closed smooth simple spherical curve $\tan\:\mathbb{S}^1\z\to\mathbb{S}^2$ that contains no pair of antipodal points and has zero average.
 Then construct a curve with tangent indicatrix $\tan$.
 
-\parit{Source:} This curve was constructed by Beniamino Segre \cite{segre}.
+\parit{Source:} This curve was constructed by Beniamino Segre \cite{segre1968}.
 
 \parbf{\ref{ex:helix-curvature}.}
 Show that $\gamma_{a,b}''\perp \gamma'_{a,b}$, and apply \ref{ex:curvature-formulas:a}.
@@ -479,9 +479,6 @@ It remains to integrate this inequality and show that the set with $\theta\in\{0
 
 One alternative solution can be built on \ref{prop:inscribed-total-curvature}.
 For yet another solution, apply Rolle's theorem to the function $t\mapsto \langle\gamma(t),u\rangle$ and use the spherical Crofton formula in the form mention right after \ref{adex:crofton}.
-
-\parit{Comment.}
-A more elementary proof is based on \ref{ex:total-curvature=}, and it also leads to a generalization.
 
 \parbf{\ref{ex:DNA}}; \ref{SHORT.ex:DNA:c''c>=k}.
 Since $|\gamma(s)|\le 1$, we have
@@ -592,10 +589,10 @@ Apply the bow lemma (\ref{lem:bow}) to $\gamma$ and an arc of the unit circle of
 
 \parbf{\ref{ex:tc-length-converge}.}
 Fix a large integer $N$.
-Given $n$, consider a polygonal line  $\beta_n$ inscribedbe in $\gamma_n$ with $N$ edges such that its vertices divide the total curvature of $\gamma_n$ into $N$ equal parts.
+Given $n$, consider a polygonal line  $\beta_n$ inscribed in $\gamma_n$ with $N$ edges such that its vertices divide the total curvature of $\gamma_n$ into $N$ equal parts.
 Use \ref{ex:length-dist:>} to bound $\length \beta_n$ in terms of $\length \gamma_n$.
 
-Let $\beta_\infty$ be an inscribed polygonal line in $\gamma_\infty$ defined by the same partition.
+Let $\beta_\infty$ be an inscribed polygonal line in $\gamma_\infty$ defined by the same partition (some edges might degenerate).
 Show that $|\length \beta_\infty-\length \beta_n|$ is small assuming that $n$ is large.
 Apply the definition of length and pass to the limit as $N\to \infty$ to show that
 \[\limsup_{n\to\infty}\length\gamma_n\le\length\gamma_\infty.\]
@@ -722,7 +719,10 @@ An example for the second question can be found among logarithmic spirals, or co
 \setcounter{eqtn}{0}
 
 
-\parbf{\ref{ex:helix-torsion}.} 
+\parbf{\ref{ex:helix-torsion}.}
+The case $a=0$ needs a special treatment;
+once it is done we can assume that $a>0$.
+
 The arc-length parameter $s$ is already found in   \ref{ex:arc-length-helix}.
 It remains to calculate the Frenet frame, curvature, and torsion.
 
@@ -753,11 +753,9 @@ One should get
 \tor &\equiv \tfrac{b}{a^2+b^2}.
 \end{align*}
 
-}
-
 It remains to show that the map $(a,b) \z\mapsto (\frac{a}{a^2+b^2}, \frac{b}{a^2+b^2})$ sends bijectively the half plane $a>0$ onto itself.
 
-
+}
 
 \parbf{\ref{ex:beta-from-tau+nu}.} By the product rule, we get
 \begin{align*}
@@ -825,11 +823,11 @@ Part \ref{SHORT.ex:spherical-frenet:beta} follows from \ref{SHORT.ex:spherical-f
 By \ref{SHORT.ex:spherical-frenet:beta}, $\int\tfrac\tor\kur=0$, hence \ref{SHORT.ex:spherical-frenet:beta+} follows.
 Part \ref{SHORT.ex:spherical-frenet:kur-tor} is proved by algebraic manipulations.
 For \ref{SHORT.ex:spherical-frenet:f},
-use the Frenet formulas to show that $(\gamma+\tfrac1\kur\cdot \norm+\tfrac{\kur'}{\kur^2\cdot\tor}\cdot\bi)'=0$.
+use the Frenet formulas to show that $(\gamma+\tfrac1\kur\cdot \norm-\tfrac{\kur'}{\kur^2\cdot\tor}\cdot\bi)'=0$.
 
 \parit{Remark.}
 Part \ref{SHORT.ex:spherical-frenet:beta} implies that \textit{$\int\tfrac\tor\kur=0$ for any closed smooth spherical curve}.
-It is known that this property characterizes spheres and planes; this was proved by Beniamino Segre \cite{segre}.
+It is known that this property characterizes spheres and planes; this was proved by Beniamino Segre \cite{segre1947}.
 
 \parbf{\ref{ex:cur+tor=helix}.} Use the second statement in \ref{ex:helix-torsion}.
 
@@ -840,11 +838,15 @@ It is known that this property characterizes spheres and planes; this was proved
 &=\langle \gamma(t+\ell)-\gamma(t),\gamma(t+\ell)-\gamma(t)\rangle
 \end{align*}
 is smooth and does not depend on~$t$.
-Express speed, curvature, and torsion of $\gamma$ in terms of the derivatives $\rho^{(n)}(0)$.
+Express speed, curvature, and $|$torsion$|$ of $\gamma$ in terms of the derivatives $\rho^{(n)}(0)$.
 Be patient, you will need two derivatives for the speed,
 four for the curvature,
 and six for the torsion.
 Once it is done, apply \ref{ex:cur+tor=helix}.
+
+To simlify calculations, you may show and use that
+$2\cdot|\gamma^{(n)}|=(-1)^{n+1}\cdot\rho^{(2\cdot n)}(0)$
+for any positive integer $n$.
 
 %\end{multicols}
 %\par\noindent\rule{\textwidth}{0.4pt}
