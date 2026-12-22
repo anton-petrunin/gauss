@@ -50,7 +50,7 @@ equivalently it can be defined as a plane thru $\gamma(s)$ that is perpendicular
 This is the unique plane that has a \index{order of contact}\emph{second-order contact} with $\gamma$ at $s$;
 that is, $\rho(\ell)=o(\ell^2)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\Pi_s$.
 
-The circle in $\Pi_s$ with center $\gamma(s)+\tfrac1{\kur(s)}\cdot\norm(s)$ that passes thru $\gamma(s)$ is called the \emph{osculating circle} of $\gamma$ at~$s$; if $\kur(s)=$, it degenerates to the tangent line.
+The circle in $\Pi_s$ with center $\gamma(s)+\tfrac1{\kur(s)}\cdot\norm(s)$ that passes thru $\gamma(s)$ is called the \emph{osculating circle} of $\gamma$ at~$s$; if $\kur(s)=0$, it degenerates to the tangent line.
 
 \section{Torsion}
 
@@ -61,10 +61,9 @@ The value \index{10tau@$\tor$ (torsion)}
 is called the \index{torsion}\emph{torsion} of $\gamma$ at~$s$.
 
 
-The tangent indicatrix $\tan$ describes a spherical trajectory with speed  $\kur$ and direction is $\norm$.
-Depending on sign of $\tor$, it it turns left or right --- left if $\tor>0$ and right if $\tor<0$.
-Since the osculating plane is spanned by $\tan$ and $\norm$, the torsion $\tor$ measures its clockwise twisting.
-We will come back to this in the next section.
+The tangent indicatrix $\tan$ moves on the unit sphere with speed $\kur$ in the direction of $\norm$.
+Since $\bi=\tan\times\norm$ points to the left, the indicatrix turns left if $\tor>0$ and right if $\tor<0$.
+So $\tor$ measures how fast the osculating plane screws in the direction of $\tan$; the right-handed screw corresponds to positive sign.
 
 The torsion $\tor(s_0)$ is defined if $\kur(s_0)\z\ne0$.
 Indeed, since the function $s\mapsto \kur(s)$ is continuous, 
@@ -193,7 +192,7 @@ Find curvature $\kur(t)$ and torsion $\tor(t)$ of the \index{moment curve}\emph{
 \end{thm}
 
 \begin{thm}{Exercise}\label{ex:projection-torsion}
-Let $\gamma$ be a closed smooth unit-speed space curve with with well defined torsion $\tau$.
+Let $\gamma$ be a closed smooth unit-speed space curve with well-defined torsion $\tau$.
 Suppose the integral of $|\tor|$ is smaller than~$2\cdot\pi$.
 Show that some orthogonal projection of $\gamma$ onto a plane is a smooth curve with positive curvature.
 \end{thm}
@@ -257,19 +256,20 @@ Let $\gamma\colon\mathbb{I}\to\mathbb{R}^3$ be a smooth unit-speed curve and $s_
 Then the curve 
 \[\alpha(s)=\gamma(s)+(s_0-s)\cdot \gamma'(s)\]
 is called the \index{evolvent}\emph{evolvent} of~$\gamma$.%
-\footnote{If you may imagine a taut string unwound from a curve, then its free end traces an evolvent.}
+\footnote{Imagine unwinding a taut string from a curve.
+Its free end traces an evolvent.}
 Note that if $\ell(s)$ denotes the tangent line to $\gamma$ at $s$,
 then $\alpha(s)\in \ell(s)$ and $\alpha'(s)\perp \ell$ for all~$s$.
 
 \begin{thm}{Exercise}\label{ex:evolvent-constant-slope}
 Let $\gamma$ be a smooth unit-speed space curve.
-Show that $\gamma$ is constant slope curve is and only if some of its evolvents is a plane curve.
+Show that $\gamma$ has constant slope if and only if one of its evolvents is a plane curve.
 \end{thm}
 
 \section{Spherical curves}
 
 \begin{thm}{Theorem}
-Suppose $\gamma$ is a smooth space curve with positive curvature $\kur$ and torsion $\tor$.
+Suppose $\gamma$ is a smooth unit-speed space curve with defined curvature $\kur$ and torsion $\tor$.
 Then $\gamma$ lies on a unit sphere if and only if there is a function $\theta$ such that
 \[
 \theta'=\tor
@@ -316,7 +316,7 @@ the sphere $\Sigma_s$ that passes thru $\gamma(s)$ and has the center at
  is called the \index{osculating!sphere}\emph{osculating sphere} of $\gamma$ at~$s$.
 This is the unique sphere that has \index{order of contact}\emph{third-order contact} with $\gamma$ at~$s$;
 that is, $\rho(\ell)=o(\ell^3)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\Sigma_s$.%
-\footnote{To check this, consider function $f(t)=\tfrac12|\gamma(t)-p|^2$ for a fixed a point $p$.
+\footnote{To check this, consider the function $f(t)=\tfrac12|\gamma(t)-p|^2$ for a fixed point $p$.
 Note that $\gamma$ has third-order contact at $s$ with a sphere centered at $p$ if and only if $f'(s)=f''(s)/\kur(s)=(f''(s)/\kur(s))'=0$.}
  
 \section{Fundamental theorem of space curves}
@@ -353,7 +353,7 @@ By \ref{thm:ODE}, this system has a unique solution which is defined in a maxima
 Let us show that actually $\mathbb{J}=\mathbb{I}$.
 
 So far $\tan,\norm,\bi$ are just three vector functions.
-Let us show that they remains orthonormal.
+Let us show that they remain orthonormal.
 The latter is equivalent to
 \[\vec w=\langle\tan(s),\vec w\rangle\cdot\tan(s)+\langle\norm(s),\vec w\rangle\cdot\norm(s)+\langle\bi(s),\vec w\rangle\cdot\bi(s)\eqlbl{eq:w=w}\]
 for any vector $\vec w$.

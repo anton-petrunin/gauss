@@ -782,13 +782,14 @@ $\langle\bi,\gamma''\rangle=0$.
 Apply \ref{ex:curvature-formulas:b} and \ref{ex:frenet}.
 
 \parbf{\ref{ex:projection-torsion}.}
-Note that the curvature of an orthogonal projection vanish at a point only if its binormal vector $\bi$ is parallel to its plane.
-Observe that that $\bi$ traces a spherical curve of length $\int|\tor|$ and apply the hemisphere lemma (\ref{lem:hemisphere}).
+Show that the orthogonal projections of $\gamma'(s)$
+and $\gamma''(s)$ onto a plane are linearly independent
+if $\bi(s)$ is not parallel to the plane.
+Observe that $\bi$ traces a spherical curve of length $\int|\tor|$ and apply the hemisphere lemma (\ref{lem:hemisphere}).
 
 \parbf{\ref{ex:point-on-osc-planes}.}
 Assume the contrary.
-By \ref{ex:torsion=0} the torsion of $\gamma$ does not vanish,
-and we can choose $\gamma(s)\ne p$ such that $\tor(s)\ne0$.
+By \ref{ex:torsion=0} $\tor(s)\ne0$ for some $s$.
 Move $p$ to the origin.
 Observe that $\langle\gamma,\bi\rangle=0$.
 Conclude that $\langle\gamma,\norm\rangle=0$, $\langle\gamma,\tan\rangle=0$, and arrive at a contradiction.
@@ -813,7 +814,7 @@ Show that
 \end{align*}
 Make a conclusion. (Compare to \ref{ex:const-dist}.)
 
-Alternatively, assume $\kur(t_0)_{\gamma_1}> \kur(t_0)_{\gamma_2}$ for some $t$.
+Alternatively, assume $\kur(t_0)_{\gamma_1}> \kur(t_0)_{\gamma_2}$ for some $t_0$.
 Show that
 \[\langle\tan_1(t),\tan_1(s)\rangle<\langle\tan_2(t),\tan_2(s)\rangle\]
 if $s$ and $t$ are distinct parameters near $t_0$,
@@ -835,7 +836,7 @@ it implies that $\langle \vec w,\tan\rangle\z=\tfrac\tor\kur$.
 In particular, the velocity vector makes a constant angle with $\vec w$; that is, $\gamma$ has a constant slope.
 
 \parbf{\ref{ex:evolvent-constant-slope}.}
-Suppose $\alpha$ is an evolvent of $\gamma$, and $\vec w$ is a fixed vector.
+Suppose $\alpha$ is an evolvent of $\gamma$, and $\vec w$ is a fixed nonzero vector.
 Show and use that $\langle \vec w,\alpha\rangle$ is constant if and only if $\gamma$ makes a constant angle with $\vec w$.
 
 \parbf{\ref{ex:spherical-frenet}}.
@@ -855,7 +856,8 @@ It is known that this property characterizes spheres and planes; this was proved
 \parbf{\ref{ex:cur+tor=helix}.} Use the second statement in \ref{ex:helix-torsion}.
 
 \parbf{\ref{ex:const-dist}.}
-Show and use that $\gamma'$ has the same properties as $\gamma$.
+Show and use that $|\gamma'(t+\ell)-\gamma'(t)|$
+depends only on $\ell$.
 
 Alternatively, note that the function
 \begin{align*}
@@ -867,7 +869,7 @@ is smooth and does not depend on~$t$.
 Express speed, curvature, and $|$torsion$|$ of $\gamma$ in terms of the derivatives $\rho^{(n)}(0)$.
 Be patient, you will need two derivatives for the speed,
 four for the curvature,
-and six for the torsion (compare to \ref{ex:bow-converse}.).
+and six for the torsion (compare to \ref{ex:bow-converse}).
 Once it is done, apply \ref{ex:cur+tor=helix}.
 
 To simplify calculations, you may show and use that
@@ -966,7 +968,7 @@ By regularity of $\gamma$, $\gamma'\ne0$.
 So if $\gamma_\ell'(t)=0$, then $\ell\cdot \skur(t)=1$.
 
 \parit{\ref{SHORT.ex:length':formula}.} We can assume that $\gamma$ is parametrized by its arc-length, so $\gamma'(t)=\tan(t)$.
-Suppose $|\ell|<\frac{1}{\kur(t)}=\frac{1}{|\skur(t)|}$ for any~$t$.
+Choose $\ell$ so so small that $\ell|\cdot |\skur(t)|<1$ for any~$t$.
 Then 
 \[
 |\gamma_\ell'(t)|=(1-\ell\cdot\skur(t)).
@@ -982,8 +984,6 @@ L(\ell)
 &=
 L(0)-\ell\cdot\tgc\gamma.
 \end{align*}
-
-
 
 \parit{\ref{SHORT.ex:length':antiformula}.}
 Consider the unit circle $\gamma(t)=(\cos t,\sin t)$ for $t\in[0,2\cdot\pi]$ and $\gamma_\ell$ for $\ell=2$.
@@ -1012,10 +1012,23 @@ Increasing the torsion can rotate normal vector $\norm$ arbitrary around $\tan$.
 An intersection appears if $\norm$ is rotated by certain angle near $\pi$.
 (Compare to \ref{ex:approximation-const-curvature}.)
 
-\parbf{\ref{ex:double-tangent}.} 
+\parbf{\ref{ex:double-tangent}.}
 Observe that if a line or circle is tangent to $\gamma$,
 then it is tangent to the osculating circle at the same point.
 Then apply the spiral lemma (\ref{lem:spiral}).
+
+\parbf{\ref{ex:osculating-function}}; \ref{SHORT.ex:osculating-function:a}.
+If $\skur(s)=0$, then the statement is evident.
+Otherwise, complete the square to get
+\[f(s,p)=\tfrac12\cdot\skur(s)\cdot\bigl(|p-\omega|^2-r^2\bigr),\]
+where $\omega$ and $r$ are the center and radius of curvature at~$s$.
+
+\parit{\ref{SHORT.ex:osculating-function:b}.}
+In \ref{lem:spiral}, use sets on left side from the osculating circles instead of discs.
+For proof calculate $\tfrac{\partial}{\partial s}f(s,p)$ and inrepretate the result.
+
+Conclude that the osculating circles do not intersect.
+Then the the argument \ref{thm:spiral} proves the generalized version.
 
 \parbf{\ref{ex:spherical-spiral}.}
 Note that osculating circles of a spherical curve lie in the sphere.

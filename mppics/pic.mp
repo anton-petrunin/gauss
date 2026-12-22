@@ -3346,7 +3346,7 @@ z3=(3,0)*u;
 z4=(4,0)*u;
 
 
-p4=z1{up}..z4{down}..z3{up}..z2{down}..cycle;
+p4=z1{down}..z4{up}..z3{down}..z2{up}..cycle;
 drawarrow subpath (0,.5) of p4;
 drawarrow subpath (.5,2.5) of p4;
 draw subpath (2.5,4) of p4;

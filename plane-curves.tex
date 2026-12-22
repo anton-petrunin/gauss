@@ -28,7 +28,7 @@ We may use the notation $\skur(s)_\gamma$ if we need to specify the curve~$\gamm
 Note that 
 \[\kur(s)=|\skur(s)|;\]
 that is, up to sign, the signed curvature $\skur(s)$ equals the curvature $\kur(s)$  of $\gamma$ at $s$ defined in Section~\ref{sec:curvature};
-the sign prescribes the direction of turn --- if $\gamma$ turns left at time $s$, then $\skur (s)>0$.
+the sign prescribes the direction of turn --- if $\skur(s)>0$, then $\gamma$ turns left at time $s$.
 If we want to emphasize that we are working with the \textit{non-signed} curvature of a curve, 
 we call it \index{curvature}\index{absolute curvature}\emph{absolute curvature}.
 
@@ -95,7 +95,7 @@ Show that
 \end{thm}
 
 The curves $\gamma_0$ and $\gamma_1$ in the exercise above describe the tracks of an idealized bicycle with  distance 1 from the rear to the front wheel.
-Thus, by the exercise, the front wheel must have a longer track.
+Thus, by the exercise, the longer track must be from the front wheel.
 For more on the geometry of bicycle tracks, see the survey of Robert Foote, Mark Levi, and Serge Tabachnikov \cite{foote-levi-tabachnikov} and the references therein.
 
 \section{Fundamental theorem of plane curves}
@@ -106,7 +106,7 @@ Then there is a smooth unit-speed curve $\gamma\:\mathbb{I}\to\mathbb{R}^2$ with
 Moreover, $\gamma$ is uniquely defined up to an orientation-preserving isometry of the plane.
 \end{thm}
 
-This theorem is nearly a specital case of its $3$-dimensional analog (\ref{thm:fund-curves});
+This theorem is nearly a special case of its $3$-dimensional analog (\ref{thm:fund-curves});
 it can be proved along the same lines, but we present a direct proof.
 
 \parbf{Proof.} 
@@ -198,7 +198,7 @@ If $\gamma$ is closed, then the concatenation is cyclic, and
 \[\tgc\gamma=\tgc{\gamma_1}+\dots+\tgc{\gamma_n}+\theta_1+\dots+\theta_{n},\]
 where $\theta_n$ is the signed external angle at the joint between $\gamma_n$ and $\gamma_1$.
 
-Since $\left|\int \skur(s)\cdot ds\right|\le \int|\skur(s)|\cdot ds$, we have
+Suppose $\tgc\gamma$ is defined. Since $\left|\int \skur(s)\cdot ds\right|\le \int|\skur(s)|\cdot ds$, we have
 \[|\tgc\gamma|\le \tc\gamma\eqlbl{eq:tsc-tc}\] 
 for any smooth plane curve $\gamma$;
 that is, the total signed curvature $\tgc{}$ cannot exceed the total curvature $\tc{}$ in absolute value.
@@ -243,9 +243,19 @@ Without loss of generality, we may assume that $\gamma$ is oriented in such a wa
 We can also assume that $\gamma$ is unit-speed.
 
 Consider a closed polygonal line $p_1\dots p_n$ inscribed in~$\gamma$.
-We can assume that the arcs between the vertices are sufficiently small 
-so that the polygonal line is simple, and each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ has small total absolute curvature, say  $\tc{\gamma_i}<\pi$ for each~$i$.
+We can assume that each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ is very short and has small total absolute curvature, say  $\tc{\gamma_i}<\tfrac\pi2$.
+We can also assume that the polygonal line is simple.
+(Indeed the curve $\gamma$ can be covered by finite number of graphs;
+a self-intersection cannot happen within one graph, and  since edges are short and $\gamma$ is simple, there is no self-intersection of far away edges of $p_1\dots p_n$.)
 
+{
+
+\begin{wrapfigure}[13]{o}{43 mm}
+\vskip-4mm
+\centering
+\includegraphics{mppics/pic-59}
+\vskip0mm
+\end{wrapfigure}
 
 Assume $p_i=\gamma(t_i)$.
 As usual, we use indexes modulo $n$; in particular, $p_{n+1}\z=p_1$.
@@ -257,14 +267,7 @@ Set
 \end{align*}
 where $\alpha_i,\beta_i\in(-\pi,\pi)$ are signed angles --- $\alpha_i$ is positive if $\vec w_i$ points to the left from~$\vec v_i$.
 
-{
-
-\begin{wrapfigure}[13]{o}{43 mm}
-\vskip-4mm
-\centering
-\includegraphics{mppics/pic-59}
-\vskip0mm
-\end{wrapfigure}
+}
 
 By \ref{eq:tsc-theta}, the value
 \[\tgc{\gamma_i}-\alpha_i-\beta_{i+1}\eqlbl{eq:Psi-alpha-beta}\]
@@ -274,8 +277,6 @@ By \ref{eq:tsc-tc}, we have that $|\tgc{\gamma_i}|\z\le\tc{\gamma_i}$;
 therefore the value in \ref{eq:Psi-alpha-beta} vanishes.
 In other words, for each $i$ we have
 \[\tgc{\gamma_i}=\alpha_i+\beta_{i+1}.\]
-
-}
 
 Note that 
 \[\delta_i=\pi-\alpha_i-\beta_i\eqlbl{eq:delta=pi-alpha-beta}\] 
@@ -300,9 +301,9 @@ Therefore,
 \end{aligned}\eqlbl{eq:delta=pi-alpha-beta-sum}\]
 
 The case of piecewise smooth curves is done the same way;
-we need to subdivide the arcs in the cyclic concatenation further to meet the requirement above, and, instead of equation \ref{eq:delta=pi-alpha-beta}, we have 
-\[\delta_i=\pi-\alpha_i-\beta_i-\theta_i,\]
-where $\theta_i$ is the signed external angle of $\gamma$ at $p_i$; it vanishes if the curve $\gamma$ is smooth at $p_i$.
+we need to subdivide the arcs in the cyclic concatenation further to meet the requirement $\tc{\gamma_{i-1}}+|\theta_i|+\tc{\gamma_i-1}<\pi$, and, instead of equation \ref{eq:delta=pi-alpha-beta}, we have
+\[\delta_i=\pi-\alpha_i-\beta_i-\theta_i;\]
+here $\alpha_i$ and $\beta_i$ are defined via right and left tangent vectors at $p_i$, respectively, and $\theta_i$ is the signed external angle of $\gamma$ at $p_i$ (it vanishes if the curve $\gamma$ is smooth at $p_i$).
 Therefore, instead of equation \ref{eq:delta=pi-alpha-beta-sum}, we have
 \begin{align*}
 \tgc\gamma&=\tgc{\gamma_1}+\dots+\tgc{\gamma_n}+\theta_1+\dots+\theta_n=
@@ -365,7 +366,7 @@ Describe an example showing that formula \ref{eq:length(parallel-curve)} may not
 Given a point $p\in\mathbb{R}^2$,
 a unit vector $\tan$ 
 and a real number $\skur$, there is a unique smooth unit-speed curve $\sigma\:\mathbb{R}\to\mathbb{R}^2$ 
-that starts at $p$ in the direction of $\tan$ and signed curvature $\skur$.
+such that $\sigma(0)=p$, $\sigma'(0)=\tan$, and its signed curvature is identically $\skur$.
 
 Moreover, if $\skur=0$, then it is a line $\sigma(s)=p+s\cdot \tan$;
 if $\skur\ne 0$, then $\sigma$ runs around a circle of radius $\tfrac1{|\skur|}$ with center at $p+\tfrac1\skur\cdot \norm$, where $\tan,\norm$ is an oriented orthonormal frame.
@@ -400,8 +401,8 @@ The center and radius of the osculating circle at a given point are called the \
 
 {
 
-\begin{wrapfigure}{o}{31 mm}
-\vskip-0mm
+\begin{wrapfigure}{r}{31 mm}
+\vskip-4mm
 \centering
 \includegraphics{mppics/pic-21}
 \vskip0mm
@@ -414,19 +415,26 @@ In the latter case, the center of curvature is undefined and the radius of curva
 The osculating circle $\sigma_s$ can be also defined as the unique circle (or line) that has \index{order of contact}\emph{second-order contact} with $\gamma$ at $s$;
 that is, $\rho(\ell)\z=o(\ell^2)$, where $\rho(\ell)$ denotes the distance from $\gamma(s+\ell)$ to $\sigma_s$.
 
+}
+
 The following exercise is recommended to the reader familiar with the notion of \index{inversion}\emph{inversion}.
 
-}
 
 \begin{thm}{Advanced exercise}\label{ex:inverse}
 Suppose $\gamma$ is a smooth plane curve that does not pass thru the origin.
 Let $\hat \gamma$ be the inversion of $\gamma$ with respect to a circle centered at the origin.
-Show that the osculating circle of $\hat\gamma$ at $s$ is the inversion of the osculating circle of $\gamma$ at~$s$.
+Show that an osculating circle of $\hat\gamma$ is the inversion of the osculating circle of $\gamma$ at the corresponding point.
 \end{thm}
 
 \section{Spiral lemma}
 \label{spiral}
 \index{spiral lemma}
+
+
+\begin{wrapfigure}{r}{31 mm}
+\vskip-6mm
+\includegraphics{mppics/pic-61}
+\end{wrapfigure}
 
 The following lemma was proved by Peter Tait \cite{tait}
 and later rediscovered by Adolf Kneser \cite{kneser}.
@@ -436,13 +444,7 @@ Assume $\gamma$ is a smooth plane curve with strictly decreasing positive signed
 then $\sigma_{s_0}$ lies in the open disc bounded by $\sigma_{s_1}$ for any $s_0<s_1$. \index{10sigma@$\sigma_s$ (osculating circle)}
 \end{thm}
 
-{
-
-\begin{wrapfigure}{r}{31 mm}
-\vskip-6mm
-\includegraphics{mppics/pic-61}
-\end{wrapfigure}
-
+Exercise \ref{ex:osculating-function:b} is about an analogous statwemnet without assuming positivity of curvature.
 
 The picture shows a curve $\gamma$ as in the theorem and its osculating circles.
 They form a peculiar foliation of the annulus; it meets the following property:
@@ -450,7 +452,6 @@ if a smooth function is constant on each osculating circle, then it must be cons
 Also, the curve $\gamma$ is tangent to a circle of the foliation at each of its points.
 However, it does not run along any of those circles.
 
-}
 
 \parbf{Proof.}
 Let $\tan(s),\norm(s)$ be the Frenet frame,
@@ -470,10 +471,9 @@ Therefore, applying Frenet formula \ref{eq:nu'}, we get that
 \end{align*}
 Since $\skur(s)$ is decreasing, $r(s)$ is increasing;
 therefore $r'\ge 0$.
-It follows that $|\omega'(s)|= r'(s)$ and $\omega'(s)$ points in the direction of $\norm(s)$.
+It follows that $|\omega'(s)|= r'(s)$, and if $\omega'(s)\ne 0$, then it points in the direction of $\norm(s)$.
 
-Since $\norm'(s)=-\skur(s)\cdot\tan(s)$, the direction of $\omega'(s)$ cannot be constant on a nontrivial interval;
-in other words, the curve $s\mapsto \omega(s)$ contains no line segments.
+Since $\norm'(s)=-\skur(s)\cdot\tan(s)$, the curve $s\mapsto \omega(s)$ contains no line segments.
 
 \begin{wrapfigure}[5]{o}{35 mm}
 \vskip-0mm
@@ -522,7 +522,7 @@ Assume $\gamma$ is a smooth plane curve with positive strictly monotone signed c
 Then $\gamma$ is simple.
 \end{thm}
 
-The same statement holds true without assuming positivity of curvature; the proof requires only minor modifications.
+By \ref{ex:osculating-function:b}, the same statement holds true without assuming positivity of curvature.
 
 \parbf{Proof.}
 Note that $\gamma(s)$ lies on the osculating circle $\sigma_s$ of $\gamma$ at~$s$.
@@ -541,23 +541,42 @@ Assume $\gamma$ is a smooth plane curve with positive strictly monotone signed c
 \begin{subthm}{ex:double-tangent:a}Show that no line can be tangent to $\gamma$ at two distinct points.
 \end{subthm}
 
-\begin{subthm}{ex:double-tangent:b}Show that no circle can be tangent to $\gamma$ at three distinct points. 
+\begin{subthm}{ex:double-tangent:b}Show that no circle can be tangent to $\gamma$ at three distinct points.
 \end{subthm}
 
 \end{thm}
 
 {
 
-\begin{wrapfigure}{o}{25 mm}
+\begin{wrapfigure}{r}{25 mm}
 \vskip-6mm
 \centering
 \includegraphics{mppics/pic-25}
 \vskip0mm
 \end{wrapfigure}
 
-Part \ref{SHORT.ex:double-tangent:a} does not hold if we allow the curvature to be negative; an example is shown on the picture.
+Part \ref{SHORT.ex:double-tangent:a} does not hold if we allow the signed curvature to change sign; an example is shown on the picture.
 
 }
+
+\begin{thm}{Exercise}\label{ex:osculating-function}
+Let $\gamma$ be a smooth unit-speed plane curve with signed curvature $\skur$ and Frenet frame $\tan,\norm$.
+Consider the function defined by
+\[f(s,p)=\tfrac12\cdot\skur(s)\cdot|p-\gamma(s)|^2
+-\langle p-\gamma(s),\norm(s)\rangle.\]
+
+\begin{subthm}{ex:osculating-function:a}
+Show that the equation $f(s,p)=0$ describes the osculating circle $\sigma_s$ of $\gamma$ at~$s$.
+Moreover, $f(s,p)<0$ if and only if $p$ lies to the left of~$\sigma_s$.
+\end{subthm}
+
+\begin{subthm}{ex:osculating-function:b}
+Generalize \ref{lem:spiral} and \ref{thm:spiral} to smooth plane curves with strictly monotone signed curvature (which is not nessesary positive) and
+prove them using prat~\ref{SHORT.ex:osculating-function:a}.
+\end{subthm}
+
+\end{thm}
+
 
 \begin{thm}{Advanced exercise}\label{ex:spherical-spiral}
 Show that a smooth spherical curve with nonvanishing torsion has no self-intersections.
