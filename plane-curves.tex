@@ -202,7 +202,8 @@ Suppose $\tgc\gamma$ is defined. Since $\left|\int \skur(s)\cdot ds\right|\le \i
 \[|\tgc\gamma|\le \tc\gamma\eqlbl{eq:tsc-tc}\] 
 for any smooth plane curve $\gamma$;
 that is, the total signed curvature $\tgc{}$ cannot exceed the total curvature $\tc{}$ in absolute value.
-The equality holds if and only if the signed curvature does not change the sign.
+The equality holds if the signed curvature does not change the sign
+(the convese holds if $\tc\gamma<\infty$).
 
 \begin{figure}[!ht]
 \centering
@@ -245,7 +246,7 @@ We can also assume that $\gamma$ is unit-speed.
 Consider a closed polygonal line $p_1\dots p_n$ inscribed in~$\gamma$.
 We can assume that each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ is very short and has small total absolute curvature, say  $\tc{\gamma_i}<\tfrac\pi2$.
 We can also assume that the polygonal line is simple.
-(Indeed the curve $\gamma$ can be covered by finite number of graphs;
+(Indeed, the curve $\gamma$ can be covered by а finite number of graphs;
 a self-intersection cannot happen within one graph, and  since edges are short and $\gamma$ is simple, there is no self-intersection of far away edges of $p_1\dots p_n$.)
 
 {
@@ -301,7 +302,7 @@ Therefore,
 \end{aligned}\eqlbl{eq:delta=pi-alpha-beta-sum}\]
 
 The case of piecewise smooth curves is done the same way;
-we need to subdivide the arcs in the cyclic concatenation further to meet the requirement $\tc{\gamma_{i-1}}+|\theta_i|+\tc{\gamma_i-1}<\pi$, and, instead of equation \ref{eq:delta=pi-alpha-beta}, we have
+we need to subdivide the arcs in the cyclic concatenation further to meet the requirement $\tc{\gamma_{i-1}}+|\theta_i|+\tc{\gamma_i}<\pi$, and, instead of equation \ref{eq:delta=pi-alpha-beta}, we have
 \[\delta_i=\pi-\alpha_i-\beta_i-\theta_i;\]
 here $\alpha_i$ and $\beta_i$ are defined via right and left tangent vectors at $p_i$, respectively, and $\theta_i$ is the signed external angle of $\gamma$ at $p_i$ (it vanishes if the curve $\gamma$ is smooth at $p_i$).
 Therefore, instead of equation \ref{eq:delta=pi-alpha-beta-sum}, we have
@@ -444,9 +445,9 @@ Assume $\gamma$ is a smooth plane curve with strictly decreasing positive signed
 then $\sigma_{s_0}$ lies in the open disc bounded by $\sigma_{s_1}$ for any $s_0<s_1$. \index{10sigma@$\sigma_s$ (osculating circle)}
 \end{thm}
 
-Exercise \ref{ex:osculating-function:b} is about an analogous statwemnet without assuming positivity of curvature.
+Exercise \ref{ex:osculating-function:b} is about an analogous statement without assuming positivity of curvature.
 
-The picture shows a curve $\gamma$ as in the theorem and its osculating circles.
+The picture shows a curve $\gamma$ as in the lemma and its osculating circles.
 They form a peculiar foliation of the annulus; it meets the following property:
 if a smooth function is constant on each osculating circle, then it must be constant in the annulus \cite[Lecture 10]{fuchs-tabachnikov}.
 Also, the curve $\gamma$ is tangent to a circle of the foliation at each of its points.
@@ -512,12 +513,12 @@ Find the Frenet frame and curvature of \(\omega\) in terms of $\skur$ and Frenet
 Conclude that $\gamma$ is an evolvent of $\omega$.
 \end{thm}
 
-The following theorem states formally that 
+The following corollary states formally that
 \textit{if you drive on the plane and turn the steering wheel to the left all the time,
 then you will not be able to come back to the place you started.}
 
 
-\begin{thm}{Theorem}\label{thm:spiral}
+\begin{thm}{Corollary}\label{thm:spiral}
 Assume $\gamma$ is a smooth plane curve with positive strictly monotone signed curvature. 
 Then $\gamma$ is simple.
 \end{thm}
@@ -527,8 +528,13 @@ By \ref{ex:osculating-function:b}, the same statement holds true without assumin
 \parbf{Proof.}
 Note that $\gamma(s)$ lies on the osculating circle $\sigma_s$ of $\gamma$ at~$s$.
 If $s_1\ne s_0$, then by \ref{lem:spiral}, $\sigma_{s_0}$ does not intersect $\sigma_{s_1}$.
-Therefore, $\gamma(s_1)\ne \gamma(s_0)$,
-hence the result.\qeds
+Therefore, $\gamma(s_1)\ne \gamma(s_0)$, hence the result.
+
+Thus $\gamma$ is injective.
+We still need to show that it has continuous inverse.
+This follows since each osculating circle separates the preceding part of
+$\gamma$ from the following part.
+\qeds
 
 \begin{thm}{Advanced exercise}\label{ex:3D-spiral}
 Show that a 3-dimensional analog of the theorem does not hold.
@@ -571,8 +577,8 @@ Moreover, $f(s,p)<0$ if and only if $p$ lies to the left of~$\sigma_s$.
 \end{subthm}
 
 \begin{subthm}{ex:osculating-function:b}
-Generalize \ref{lem:spiral} and \ref{thm:spiral} to smooth plane curves with strictly monotone signed curvature (which is not nessesary positive) and
-prove them using prat~\ref{SHORT.ex:osculating-function:a}.
+Generalize \ref{lem:spiral} and \ref{thm:spiral} to smooth plane curves with strictly monotone signed curvature (which is not necessarily positive) and
+prove them using part~\ref{SHORT.ex:osculating-function:a}.
 \end{subthm}
 
 \end{thm}

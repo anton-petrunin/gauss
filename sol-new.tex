@@ -789,7 +789,7 @@ Observe that $\bi$ traces a spherical curve of length $\int|\tor|$ and apply the
 
 \parbf{\ref{ex:point-on-osc-planes}.}
 Assume the contrary.
-By \ref{ex:torsion=0} $\tor(s)\ne0$ for some $s$.
+By \ref{ex:torsion=0} $\tor$ does not vanish on some open interval.
 Move $p$ to the origin.
 Observe that $\langle\gamma,\bi\rangle=0$.
 Conclude that $\langle\gamma,\norm\rangle=0$, $\langle\gamma,\tan\rangle=0$, and arrive at a contradiction.
@@ -968,7 +968,7 @@ By regularity of $\gamma$, $\gamma'\ne0$.
 So if $\gamma_\ell'(t)=0$, then $\ell\cdot \skur(t)=1$.
 
 \parit{\ref{SHORT.ex:length':formula}.} We can assume that $\gamma$ is parametrized by its arc-length, so $\gamma'(t)=\tan(t)$.
-Choose $\ell$ so so small that $\ell|\cdot |\skur(t)|<1$ for any~$t$.
+Suppose $\ell\approx0$; namely, $|\ell|\cdot |\skur(t)|<1$ for any~$t$.
 Then 
 \[
 |\gamma_\ell'(t)|=(1-\ell\cdot\skur(t)).
@@ -1024,11 +1024,11 @@ Otherwise, complete the square to get
 where $\omega$ and $r$ are the center and radius of curvature at~$s$.
 
 \parit{\ref{SHORT.ex:osculating-function:b}.}
-In \ref{lem:spiral}, use sets on left side from the osculating circles instead of discs.
-For proof calculate $\tfrac{\partial}{\partial s}f(s,p)$ and inrepretate the result.
+In \ref{lem:spiral}, replace the open discs by the regions to the left of the osculating circles.
+Fix $p$, differentiate $f(s,p)$ with respect to $s$, and interpret the result.
 
 Conclude that the osculating circles do not intersect.
-Then the the argument \ref{thm:spiral} proves the generalized version.
+Now repeat the argument in the proof of \ref{thm:spiral}.
 
 \parbf{\ref{ex:spherical-spiral}.}
 Note that osculating circles of a spherical curve lie in the sphere.
@@ -1044,7 +1044,7 @@ Prove an analog of \ref{lem:spiral} for these circles.
 \setcounter{eqtn}{0}
 
 \parbf{\ref{ex:vertex-support}.}
-Apply the spiral lemma (\ref{lem:spiral}).
+Apply the spiral lemma (\ref{lem:spiral}, \ref{ex:osculating-function:b}).
 
 \parit{Computational solution.} 
 We will assume that the curvature does not vanish at $p$, the remaining case is simpler.
