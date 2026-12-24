@@ -35,16 +35,7 @@ we call it \index{curvature}\index{absolute curvature}\emph{absolute curvature}.
 If we reverse the parametrization of the curve or change the orientation of the plane, then
 the signed curvature changes its sign.
 
-Recall that multiplication by
-$
-\left(
-\begin{smallmatrix}
-0&1\\-1&0
-\end{smallmatrix}
-\right)
-$
-defines the counterclockwise by~$\tfrac\pi2$.
-Thus, rotating both sides of \ref{eq:tau'} counterclockwise by $\tfrac\pi2$, we get
+Rotating both sides of \ref{eq:tau'} counterclockwise by $\tfrac\pi2$, we get
 \[\norm'(s)=-\skur(s)\cdot \tan(s).\eqlbl{eq:nu'}\]
 The equations \ref{eq:tau'} and \ref{eq:nu'} are the Frenet formulas for plane curves. 
 They can be written in a matrix form as:
@@ -237,7 +228,7 @@ Without loss of generality, we may assume that $\gamma$ is oriented in such a wa
 We can also assume that $\gamma$ is unit-speed.
 
 Consider a closed polygonal line $p_1\dots p_n$ inscribed in~$\gamma$.
-We can assume that each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ is very short and has small total absolute curvature.
+We can assume that each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ is smooth, very short.
 Since $\gamma$ has no cusps, we may assume that
 any two consecutive arcs together form a graph
 in a suitable coordinate system.
@@ -281,7 +272,7 @@ $\tgc\gamma=2\cdot \pi$ and $\tc\gamma=4\cdot\pi$.
 \end{thm}
 
 \begin{thm}{Exercise}\label{ex:tsc(n)}
-Let $\gamma$ be a smooth closed plane curve with $n$ self-intersections.
+Let $\gamma$ be a smooth closed plane curve with $n$ double points and on other self-intersections.
 Show that $|\tgc\gamma|\le 2\cdot\pi\cdot(n+1)$.
 \end{thm}
 
@@ -311,7 +302,7 @@ Describe an example showing that formula \ref{eq:length(parallel-curve)} may not
 
 \section{Osculating circle}
 
-Next proposition states that \textit{if we hold the steering wheel fixed, then a car follows a circle or line}.
+The next proposition states that \textit{if we hold the steering wheel fixed, then a car follows a circle or line}.
 
 \begin{thm}{Proposition}\label{prop:circline}
 Given a point $p\in\mathbb{R}^2$,
@@ -398,8 +389,9 @@ then $\sigma_{s_0}$ lies in the open disc bounded by $\sigma_{s_1}$ for any $s_0
 
 Exercise \ref{ex:osculating-function:b} is about an analogous statement without assuming positivity of curvature.
 
-The picture shows a curve $\gamma$ as in the lemma and its osculating circles.
-The curve $\gamma$ is tangent to each circle of the foliation, but it does not run along any of them.
+The picture shows the foliation of an annulus by osculating circles of a curve $\gamma$ as in the lemma.
+The curve is tangent to each circle of the foliation, but it does not run along any of them.
+
 This foliation has a peculiar property.
 If a smooth function $f$ is constant on each circle, then it is constant in the annulus.
 Indeed, by tangency, $(f\circ\gamma)'=0$ and $\gamma$ meets every circle; see also \cite[Lecture 10]{fuchs-tabachnikov}.

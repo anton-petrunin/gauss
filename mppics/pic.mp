@@ -3537,11 +3537,11 @@ z.q3=z.p3+(z.p4-z.p3) zscaled (.65,-.2);
 z.q4=z.p4+(z.p0-z.p4) zscaled (.4,-.2);
 
 save p; path p[];
-p0=z.p0..z.q0{z.p1-z.p0}..
-z.p1..z.q1{z.p2-z.p1}..
-z.p2..z.q2{z.p3-z.p2}..
+p0=z.p0{(1,0)}..z.q0{z.p1-z.p0}..
+z.p1{(.1,1)}..z.q1{z.p2-z.p1}..
+z.p2{(-1,.11)}..z.q2{z.p3-z.p2}..
 z.p3..z.q3{z.p4-z.p3}..
-z.p4..z.q4{z.p0-z.p4}..cycle;
+z.p4{(.1,-1)}..z.q4{z.p0-z.p4}..cycle;
 p1=z.p0--z.p1--z.p2--z.p3--z.p4--cycle;
 
 

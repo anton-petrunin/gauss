@@ -856,11 +856,10 @@ It is known that this property characterizes spheres and planes; this was proved
 \parbf{\ref{ex:cur+tor=helix}.} Use the second statement in \ref{ex:helix-torsion}.
 
 \parbf{\ref{ex:periodic-kur}.}
-Let $T$ be the period of $\kur$ and $\tor$.
-Consider the motion of $m\colon\mathbb{R}^3\selfup$ that maps the Frenet frame at $\gamma(0)$ to the the Frenet frame at $\gamma(T)$.
-Show that $m$ fixes a line or a point and apply \ref{thm:fund-curves}.
-
-
+By \ref{thm:fund-curves}, there is an isometry $m$ of $\mathbb{R}^3$
+such that $m(\gamma(s))=\gamma(s+T)$ for any $s$.
+Show that there is a point $p\in \mathbb{R}^3$ that minimizes $|p-m(p)|$
+and consider two cases $m(p)=p$ and $m(p\ne p$.
 
 
 \parbf{\ref{ex:const-dist}.}
@@ -968,8 +967,12 @@ In the last picture, we assume that the two marked points have parallel tangent 
 \end{Figure}
 
 \parbf{\ref{ex:tsc(n)}.}
+Assume first that intersections are transversal; that is, two tangent lines at double points are distinct.
 Cut the curve at the self-intersections and rearrange the arcs into closed curves.
 Apply \ref{prop:total-signed-curvature}.
+
+In general case, the resulting closed curves might have cusps; in this case their total signed curvature is undefined.
+Perturb curve slightly to make intersections transversal, without increasing their number and keeping the totoal signed curvature the same, and then apply the argument above.
 
 
 \parbf{\ref{ex:length'}}; \ref{SHORT.ex:length':reg}.
