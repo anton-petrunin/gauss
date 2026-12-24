@@ -1,3 +1,95 @@
+Consider a closed polygonal line $p_1\dots p_n$ inscribed in~$\gamma$.
+We can assume that each arc $\gamma_i$ from $p_i$ to $p_{i+1}$ is very short and has small total absolute curvature, say  $\tc{\gamma_i}<\tfrac\pi2$.
+We can also assume that the polygonal line is simple.
+(Indeed, the curve $\gamma$ can be covered by a finite number of graphs;
+a self-intersection cannot happen within one graph, and  since edges are short and $\gamma$ is simple, there is no self-intersection of far away edges of $p_1\dots p_n$.)
+
+{
+
+\begin{wrapfigure}[13]{o}{43 mm}
+\vskip-4mm
+\centering
+\includegraphics{mppics/pic-59}
+\vskip0mm
+\end{wrapfigure}
+
+Assume $p_i=\gamma(t_i)$.
+As usual, we use indexes modulo $n$; in particular, $p_{n+1}\z=p_1$.
+Set
+\begin{align*}
+\vec w_i&=p_{i+1}-p_i,& \vec v_i&=\gamma'(t_i),
+\\
+\alpha_i&=\measuredangle(\vec v_i,\vec w_i),&\beta_i&=\measuredangle(\vec w_{i-1},\vec v_i),
+\end{align*}
+where $\alpha_i,\beta_i\in(-\pi,\pi)$ are signed angles --- $\alpha_i$ is positive if $\vec w_i$ points to the left from~$\vec v_i$.
+
+}
+
+By \ref{eq:tsc-theta}, the value
+\[\tgc{\gamma_i}-\alpha_i-\beta_{i+1}\eqlbl{eq:Psi-alpha-beta}\]
+is a multiple of $2\cdot\pi$.
+Since $\tc{\gamma_i}\z<\pi$, the chord lemma (\ref{lem:chord}) implies that $|\alpha_i|\z+|\beta_{i+1}|\z<\pi$.
+By \ref{eq:tsc-tc}, we have that $|\tgc{\gamma_i}|\z\le\tc{\gamma_i}$;
+therefore the value in \ref{eq:Psi-alpha-beta} vanishes.
+In other words, for each $i$ we have
+\[\tgc{\gamma_i}=\alpha_i+\beta_{i+1}.\]
+
+Note that
+\[\delta_i=\pi-\alpha_i-\beta_i\eqlbl{eq:delta=pi-alpha-beta}\]
+is the internal angle of the polygonal line at $p_i$;
+$\delta_i\in (0,2\cdot\pi)$ for each~$i$.
+Recall that the sum of the internal angles of an $n$-gon is $(n-2)\cdot \pi$ (see \ref{thm:sum=(n-2)pi}); that is,
+\[\delta_1+\dots+\delta_n=(n-2)\cdot \pi.\]
+Therefore,
+\[
+\begin{aligned}
+\tgc\gamma&=\tgc{\gamma_1}+\dots+\tgc{\gamma_n}=
+\\
+&=(\alpha_1+\beta_2)+\dots+(\alpha_n+\beta_1)=
+\\
+&=(\beta_1+\alpha_1)+\dots+(\beta_n+\alpha_n)=
+\\
+&=(\pi-\delta_1)+\dots+(\pi-\delta_n)=
+\\
+&=n\cdot\pi-(n-2)\cdot \pi=
+\\
+&=2\cdot\pi.
+\end{aligned}\eqlbl{eq:delta=pi-alpha-beta-sum}\]
+
+The case of piecewise smooth curves is done the same way;
+we need to subdivide the arcs in the cyclic concatenation further to meet the requirement $\tc{\gamma_{i-1}}+|\theta_i|+\tc{\gamma_i}<\pi$, and, instead of equation \ref{eq:delta=pi-alpha-beta}, we have
+\[\delta_i=\pi-\alpha_i-\beta_i-\theta_i;\]
+here $\alpha_i$ and $\beta_i$ are defined via right and left tangent vectors at $p_i$, respectively, and $\theta_i$ is the signed external angle of $\gamma$ at $p_i$ (it vanishes if the curve $\gamma$ is smooth at $p_i$).
+Therefore, instead of equation \ref{eq:delta=pi-alpha-beta-sum}, we have
+\begin{align*}
+\tgc\gamma&=\tgc{\gamma_1}+\dots+\tgc{\gamma_n}+\theta_1+\dots+\theta_n=
+\\
+&=(\alpha_1+\beta_2)+\dots+(\alpha_n+\beta_1)+\theta_1+\dots+\theta_n=
+\\
+&=(\beta_1+\alpha_1+\theta_1)+\dots+(\beta_n+\alpha_n+\theta_n)=
+\\
+&=(\pi-\delta_1)+\dots+(\pi-\delta_n)=
+\\
+&=n\cdot\pi-(n-2)\cdot \pi=
+\\
+&=2\cdot\pi.
+\end{align*}
+\qedsf
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \begin{thm}{Advanced Exercise}\label{ex:pogorelov}
 Let $f\:\Sigma\to \Sigma^*$ be an intrinsic isometry between open strictly convex surfaces.
 Suppose that the equality

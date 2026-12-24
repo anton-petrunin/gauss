@@ -3520,6 +3520,50 @@ label.rt(btex $p_2$ etex, z.a1);
 label.lft(btex $p_3$ etex, z.a3);
 endfig;
 
+beginfig(625)
+save u;
+u:=1.4cm;
+
+z.p0=(0,0)*u;
+z.p1=(1,1.2)*u;
+z.p2=(0.1,2)*u;
+z.p3=(-.4,1.4)*u;
+z.p4=(-1,1.1)*u;
+
+z.q0=z.p0+(z.p1-z.p0) zscaled (.5,-.2);
+z.q1=z.p1+(z.p2-z.p1) zscaled (.4,-.2);
+z.q2=z.p2+(z.p3-z.p2) zscaled (.35,-.2);
+z.q3=z.p3+(z.p4-z.p3) zscaled (.65,-.2);
+z.q4=z.p4+(z.p0-z.p4) zscaled (.4,-.2);
+
+save p; path p[];
+p0=z.p0..z.q0{z.p1-z.p0}..
+z.p1..z.q1{z.p2-z.p1}..
+z.p2..z.q2{z.p3-z.p2}..
+z.p3..z.q3{z.p4-z.p3}..
+z.p4..z.q4{z.p0-z.p4}..cycle;
+p1=z.p0--z.p1--z.p2--z.p3--z.p4--cycle;
+
+
+draw p0;
+draw p1;
+
+draw z.q0-15*unitvector(z.p1-z.p0)--z.q0+15*unitvector(z.p1-z.p0) penhair;
+draw z.q1-15*unitvector(z.p2-z.p1)--z.q1+15*unitvector(z.p2-z.p1) penhair;
+draw z.q2-15*unitvector(z.p3-z.p2)--z.q2+15*unitvector(z.p3-z.p2) penhair;
+draw z.q3-15*unitvector(z.p4-z.p3)--z.q3+15*unitvector(z.p4-z.p3) penhair;
+draw z.q4-15*unitvector(z.p0-z.p4)--z.q4+15*unitvector(z.p0-z.p4) penhair;
+
+dOt z.p0,z.p1,z.p2,z.p3,z.p4,z.q0,z.q1,z.q2,z.q3,z.q4;
+
+label.bot(btex $p_1$ etex, z.p0);
+label.rt(btex $p_2$ etex, z.p1);
+whitelabel.top(btex $\cdots$ etex rotated 10, z.p2+(0,-2));
+whitelabel.ulft(btex $p_n$ etex, z.p4);
+label.lrt(btex $q_1$ etex, z.q0);
+label.llft(btex $q_n$ etex, z.q4);
+endfig;
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 beginfig(713) 

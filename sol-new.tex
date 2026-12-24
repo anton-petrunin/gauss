@@ -855,6 +855,14 @@ It is known that this property characterizes spheres and planes; this was proved
 
 \parbf{\ref{ex:cur+tor=helix}.} Use the second statement in \ref{ex:helix-torsion}.
 
+\parbf{\ref{ex:periodic-kur}.}
+Let $T$ be the period of $\kur$ and $\tor$.
+Consider the motion of $m\colon\mathbb{R}^3\selfup$ that maps the Frenet frame at $\gamma(0)$ to the the Frenet frame at $\gamma(T)$.
+Show that $m$ fixes a line or a point and apply \ref{thm:fund-curves}.
+
+
+
+
 \parbf{\ref{ex:const-dist}.}
 Show and use that $|\gamma'(t+\ell)-\gamma'(t)|$
 depends only on $\ell$.
@@ -889,7 +897,7 @@ for any positive integer $n$.
 Without loss of generality, we may assume that $\gamma_0$ is parametrized by its arc-length.
 Then
 \begin{align*}
-|\gamma_1'|&=|\gamma_0'+\tan'|=|\tan+\kur\cdot\norm|.
+|\gamma_1'|&=|\gamma_0'+\tan'|=|\tan+\skur\cdot\norm|.
 \end{align*}
 It follows that
 \[|\gamma_1'(t)|\ge|\gamma_0'(t)|
@@ -934,7 +942,7 @@ So $\gamma_1$ has undefined total signed curvature.
 As in the previous case, the curvature blows up at $t=\pi$;
 therefore $\gamma_1$ is not piecewise smooth, and formally $\tc{\gamma_{1}}$ is undefined (if we use the definition in \ref{sec:Piecewise smooth curves}).
 For the generalized definition in \ref{sec:Generalized curvature},
-the two arcs meet at an external angle of $\pi$,
+the turn at the cusp contributes $\pi$,
 and the total curvature of each arc is $\tfrac\pi2$, so
 $\tc{\gamma_{1}}=\tfrac\pi2+\pi+\tfrac\pi2=2\cdot\pi$.
 (For an inscribed polygon with a vertex at the cusp, the turn at that vertex tends to $\pi$ as its two neighbors approach the cusp.)
@@ -958,6 +966,11 @@ In the last picture, we assume that the two marked points have parallel tangent 
 \includegraphics{mppics/pic-262}
 \end{minipage}
 \end{Figure}
+
+\parbf{\ref{ex:tsc(n)}.}
+Cut the curve at the self-intersections and rearrange the arcs into closed curves.
+Apply \ref{prop:total-signed-curvature}.
+
 
 \parbf{\ref{ex:length'}}; \ref{SHORT.ex:length':reg}.
 Show that
@@ -995,6 +1008,7 @@ Use the definition of osculating circle via order of contact, and that inversion
 We assume that $\gamma$ is unit-speed.
 Show that $\omega'=-\tfrac{\skur'}{\skur^2}\cdot \norm$.
 Conclude that $\omega$ has Frenet frame either $(\norm,-\tan)$ or $(-\norm,\tan)$, and its curvature is $|\tfrac{\kur^3}{\kur'}|$.
+Use the radius of curvature of $\gamma$ as a parameter on $\omega$.
 
 \begin{wrapfigure}{r}{19 mm}
 \vskip-4mm
@@ -1500,6 +1514,8 @@ conclude that $f_t$ is a smooth embedding.
 \parit{\ref{SHORT.ex:equidistant:area}.} By the area formula (\ref{prop:surface-integral}), we have
 \[\area\Sigma_t=\int_{p\in \Sigma}\jac_pf_t.\]
 Show and use that $\jac_pf_t=1-t\cdot H+t^2\cdot K$.
+
+\parit{Remarks.} For an analogous exercise for curves see \ref{ex:length'}.
 
 \parbf{\ref{ex:flat-plane};} \ref{SHORT.ex:flat-plane:orthonormal}.
 Use that principal directions are orthogonal; see \ref{sec:Principal curvatures}.
