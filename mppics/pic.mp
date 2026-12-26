@@ -3533,7 +3533,7 @@ z.p4=(-1,1.1)*u;
 z.q0=z.p0+(z.p1-z.p0) zscaled (.5,-.2);
 z.q1=z.p1+(z.p2-z.p1) zscaled (.4,-.2);
 z.q2=z.p2+(z.p3-z.p2) zscaled (.35,-.2);
-z.q3=z.p3+(z.p4-z.p3) zscaled (.65,-.2);
+z.q3=z.p3+(z.p4-z.p3) zscaled (.65,-.15);
 z.q4=z.p4+(z.p0-z.p4) zscaled (.4,-.2);
 
 save p; path p[];
@@ -3545,14 +3545,15 @@ z.p4{(.1,-1)}..z.q4{z.p0-z.p4}..cycle;
 p1=z.p0--z.p1--z.p2--z.p3--z.p4--cycle;
 
 
-draw p0;
-draw p1;
+draw p1 withcolor .3;
 
-draw z.q0-15*unitvector(z.p1-z.p0)--z.q0+15*unitvector(z.p1-z.p0) penhair;
-draw z.q1-15*unitvector(z.p2-z.p1)--z.q1+15*unitvector(z.p2-z.p1) penhair;
-draw z.q2-15*unitvector(z.p3-z.p2)--z.q2+15*unitvector(z.p3-z.p2) penhair;
-draw z.q3-15*unitvector(z.p4-z.p3)--z.q3+15*unitvector(z.p4-z.p3) penhair;
-draw z.q4-15*unitvector(z.p0-z.p4)--z.q4+15*unitvector(z.p0-z.p4) penhair;
+draw z.q0-15*unitvector(z.p1-z.p0)--z.q0+15*unitvector(z.p1-z.p0) penhair withcolor .3;
+draw z.q1-15*unitvector(z.p2-z.p1)--z.q1+15*unitvector(z.p2-z.p1) penhair withcolor .3;
+draw z.q2-15*unitvector(z.p3-z.p2)--z.q2+15*unitvector(z.p3-z.p2) penhair withcolor .3;
+draw z.q3-15*unitvector(z.p4-z.p3)--z.q3+15*unitvector(z.p4-z.p3) penhair withcolor .3;
+draw z.q4-15*unitvector(z.p0-z.p4)--z.q4+15*unitvector(z.p0-z.p4) penhair withcolor .3;
+
+draw p0;
 
 dOt z.p0,z.p1,z.p2,z.p3,z.p4,z.q0,z.q1,z.q2,z.q3,z.q4;
 

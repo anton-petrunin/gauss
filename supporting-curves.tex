@@ -36,7 +36,7 @@ If we reverse the parametrization of one of the curves, then cooriented curves b
 Let $\gamma_1$ and $\gamma_2$ be two smooth plane curves that share a point 
 \[p=\gamma_1(t_1)=\gamma_2(t_2);\] 
 we assume that $p$ is not an endpoint for $\gamma_1$ nor $\gamma_2$.
-Suppose that there is $\epsilon>0$ such that the arc $\gamma_2|_{[t_2-\epsilon, t_2+\epsilon]}$ lies in a closed plane region $R$ with the arc $\gamma_1|_{[t_1-\epsilon, t_1+\epsilon]}$ in its boundary,
+Suppose that there is $\epsilon>0$ such that the arc $\gamma_2|_{[t_2-\epsilon, t_2+\epsilon]}$ lies in a closed plane region $R$ bounded by a simple closed curve with an arc $\gamma_1|_{[t_1-\epsilon, t_1+\epsilon]}$,
 then we say that $\gamma_1$ \index{supporting!curve}\emph{locally supports} $\gamma_2$ at the time parameters $t_1$ and $t_2$.
 Furthermore, if the curves on the picture are oriented according to the arrows, then $\gamma_1$ supports $\gamma_2$ from the right at $p$ (as well as $\gamma_2$ supports $\gamma_1$ from the left at~$p$).
 
@@ -69,8 +69,8 @@ that is, if $\skur'(s)_\gamma=0$.
 If in addition to that, $\gamma$ is simple, we could say that the point $p=\gamma(s)$ is a vertex of~$\gamma$.
 
 \begin{thm}{Exercise}\label{ex:vertex-support}
-Assume the osculating circle $\sigma_s$ of a smooth plane curve $\gamma$ at $s$ locally supports $\gamma$ at $p=\gamma(s)$.
-Show that $p$ is a vertex of~$\gamma$.
+Assume the osculating circle $\sigma_s$ of a smooth plane curve $\gamma$ at $s$ locally supports $\gamma$ at $s$.
+Show that $\gamma$ has a vertex at $s$.
 \end{thm}
 
 \section{Supporting test}
@@ -97,7 +97,7 @@ Then small arcs $\gamma_1|_{[-\epsilon,+\epsilon]}$ and $\gamma_2|_{[-\epsilon,+
 $y=f_1(x)$ and $y=f_2(x)$ for smooth functions $f_1$ and $f_2$ such that $f_i(0)=0$ and $f_i'(0)=0$.
 Note that $f_1''(0)=\skur_1(0)$, and $f_2''(0)=\skur_2(0)$ (see \ref{ex:curvature-graph})
 
-Clearly, $\gamma_1$ supports $\gamma_2$ from the left (right) if 
+Clearly, $\gamma_1$ supports $\gamma_2$ from the left (right) if and only if
 \[f_1(x)\ge f_2(x)\quad(\text{respectively}\quad f_1(x)\le f_2(x))\]
 for all sufficiently small values of~$x$.
 Applying the second derivative test to the function $f_1-f_2$, we get the result.
@@ -199,7 +199,7 @@ so that the points $p, x, y, q$ appear in that order.
 We can assume that $p$ and $q$ lie sufficiently far from $x$ and $y$, so the half-disc with diameter $pq$ contains~$\gamma$.
 
 Consider the smallest disc segment with chord $[p,q]$ that contains~$\gamma$.
-Its arc $\sigma$ supports $\gamma$ at some point $w=\gamma(t_0)$.
+Its arc $\sigma$ supports $\gamma$ at some point $w=\gamma(t_0)$; we can assume that $w$ is the first point of $\gamma$ on $\sigma$.
 
 Let us parametrize $\sigma$ from $p$ to~$q$.
 Note that $\gamma$ and $\sigma$ are tangent and cooriented at~$w$.
@@ -228,9 +228,8 @@ The same argument shows that the curvature at $w$ is nonnegative, which is sligh
 }
 
 \parbf{Proof of \ref{prop:convex};} \textit{only-if part.}
-If $F$ is convex, then every tangent line of $\gamma$ supports~$\gamma$.
-If a point moves along $\gamma$, the figure $F$ has to stay on one side from its tangent line;
-that is, we can assume that each tangent line supports $\gamma$ on one side, say on the right.
+If $F$ is convex, then $\gamma$ is supported by every tangent line.
+Note that each tangent line supports $\gamma$ on one side, say on the right.
 Since a line has vanishing curvature, the supporting test (\ref{prop:supporting-circline}) implies that $\skur\ge 0$ at each point.
 
 \begin{wrapfigure}{r}{35 mm}
@@ -248,7 +247,7 @@ In other words, there is a line that supports $\gamma$ at two points, say $x$ an
 These points divide $\gamma$ in two arcs $\gamma_1$ and $\gamma_2$, both distinct from the line segment $[x,y]$.
 
 One of the arcs $\gamma_1$ or $\gamma_2$ is parametrized from $x$ to $y$ and the other from $y$ to~$x$.
-Passing to a smaller arc if necessary we can ensure that only its endpoints lie on the line. 
+Passing to a smaller arc if necessary we can keep the order of endpoints and ensure that the resto of arc lies on the line.
 Applying the lens lemma, we get that the arcs $\gamma_1$ and $\gamma_2$ contain points with signed curvatures of opposite signs.
 \qeds
 
@@ -263,7 +262,7 @@ Show that $\gamma$ has a point with absolute curvature less than~$1$.
 \end{thm}
 
 \begin{wrapfigure}{r}{45 mm}
-\vskip-8mm
+\vskip-0mm
 \centering
 \includegraphics{mppics/pic-713}
 \vskip0mm
@@ -271,7 +270,7 @@ Show that $\gamma$ has a point with absolute curvature less than~$1$.
 
 \begin{thm}{Exercise}\label{ex:convex-lens}
 Let $\gamma$ be a simple smooth plane arc with endpoints $p$ and~$q$.
-Suppose that $\gamma$ has nonnegative signed curvature and $|p-q|$ is the maximal distance between points on~$\gamma$.
+Assume that $\gamma$ is not a line segment, it has nonnegative signed curvature and $|p-q|$ is the maximal distance between points on~$\gamma$.
 Show that the arc $\gamma$ and its chord $[p,q]$ bound a convex figure of the plane.
 \end{thm}
 
@@ -317,8 +316,8 @@ However, as one may see from the spinner-like example on the picture it does not
 }
 
 \begin{thm}{Key lemma}\label{thm:moon}
-Assume $\gamma$ is a simple smooth plane loop.
-Then at one point of $\gamma$ (distinct from its base), its osculating circle globally supports $\gamma$ from the inside.
+Assume $\gamma$ is a simple smooth regular plane loop with interior angle at most $\pi$ at its base $p_0$.
+Then at one point of $\gamma$ (distinct from $p_0$), its osculating circle globally supports $\gamma$ from the inside.
 \end{thm}
 
 First, let us show that the theorem follows from the lemma.
@@ -333,7 +332,7 @@ In particular, $\sigma$ lies inside $\gamma$, whence the result.
 Denote by $F$ the closed region surrounded by $\gamma$.
 We can assume that $F$ lies on the left from~$\gamma$.
 Arguing by contradiction,
-assume that the osculating circle at each point $p\in \gamma$ does not lie in~$F$.
+assume that the osculating circle at each point $p\ne p_0$ on $\gamma$ does not lie in~$F$; in particular $F$ is not a round disc.
 
 \begin{figure}[!ht]
 \vskip-0mm
@@ -350,17 +349,15 @@ The latter is impossible by our assumption.
 
 It follows that $\sigma$ has to touch $\gamma$ at another point.
 Otherwise, we can increase $\sigma$ slightly while keeping it inside~$F$.
+Furthermore, since the angle at the base is at most $\pi$, two distinct incircles cannot meet on $\gamma$.
 
 Indeed, since $\skur_\sigma> \skur(p)_\gamma$, 
 by \ref{prop:supporting-circline} we can choose a neighborhood $U$ of $p$ such that after a slight increase of $\sigma$, the intersection $U\cap \sigma$ is still in~$F$.
 On the other hand, if $\sigma$ does not touch $\gamma$ at another point, then after some (maybe smaller) increase of $\sigma$ the complement $\sigma\setminus U$ is still in~$F$.
 That is, a slightly increased $\sigma$ is still in $F$ --- a contradiction.
 
-
-
-Choose a point $p_1$ on $\gamma$ that is distinct from its base point. 
-Let $\sigma_1$ be the incircle at $p_1$.
-Denote by $\gamma_1$ an arc of $\gamma$ from $p_1$ to a first point $q_1$ on $\sigma_1$.
+Choose a point $p_1\ne p_0$ on $\gamma$ so that its incircle $\sigma_1$ does not pass thru $p_0$.
+Choose an arc $\gamma_1$ of $\gamma$ that avoids $p_0$ and runs from $p_1$ to a first point $q_1$ on $\sigma_1$.
 Denote by $\hat\sigma_1$ and $\check\sigma_1$ two arcs of $\sigma_1$ from $p_1$ to $q_1$ such that the cyclic concatenation of $\hat\sigma_1$ and $\gamma_1$ surrounds~$\check\sigma_1$. 
 
 \begin{wrapfigure}{r}{32 mm}
@@ -427,7 +424,7 @@ Any smooth simple closed plane curve has at least four vertices.
 
 }
 
-Evidently, any closed smooth curve has at least two vertices --- where the minimum and the maximum of the curvature are attained.
+Evidently, any closed smooth curve has at least two vertices --- where the minimum and the maximum of the signed curvature are attained.
 On the picture the vertices are marked;
 the first curve has one self-intersection and exactly two vertices;
 the second curve has exactly four vertices and no self-intersections.
@@ -467,6 +464,8 @@ Therefore $\sigma$ does not support $\gamma$ locally at~$p$.
 
 
 \parbf{Proof of \ref{thm:4-vert-supporting}.}
+We can assume that our curve $\gamma$ is not a circle; otherwise there is nothing to prove.
+
 According to the key lemma (\ref{thm:moon}), there is a point $p\in\gamma$ such that its osculating circle supports $\gamma$ from the inside.
 The curve $\gamma$ can be considered as a loop with the base at~$p$.
 Therefore, the key lemma implies the existence of another point $q\in\gamma$ with the same property.
@@ -514,14 +513,15 @@ Show that it has curvature $\sqrt{\pi/a}$ at some point.
 
 \begin{thm}{Advanced exercise}\label{ex:curve-crosses-circle}
 Suppose $\gamma$ is a simple closed smooth plane curve, and $\sigma$ is a circle.
-Assume $\gamma$ crosses $\sigma$ at the points $p_1,\dots,p_{2{\cdot} n}$, and these points appear in the same cyclic order on $\gamma$ and on $\sigma$.
+Assume $\gamma$ meets $\sigma$ at exactly $2\cdot n$ points $p_1,\dots,p_{2{\cdot} n}$ and crosses it at each of them.
+Furthermore, these points appear in the same cyclic order on $\gamma$ and on $\sigma$.
 Show that $\gamma$ has at least $2\cdot n$ vertices.
 
 Construct an example of a simple closed smooth plane curve $\gamma$ with only $4$ vertices that crosses a given circle at arbitrarily many points.
 \end{thm}
 
 \begin{thm}{Advanced exercise}\label{ex:berk}
-Let $\gamma$ be a simple smooth plane curve with absolute curvature bounded by~$1$.
+Let $\gamma$ be a simple closed smooth plane curve with absolute curvature bounded by~$1$.
 Show that $\gamma$ surrounds two disjoint open unit discs if and only if its diameter is at least $4$;
 that is, $\dist{p}{q}{}\ge 4$ for some points $p,q\in\gamma$. 
 \end{thm}

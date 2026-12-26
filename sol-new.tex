@@ -858,9 +858,15 @@ It is known that this property characterizes spheres and planes; this was proved
 \parbf{\ref{ex:periodic-kur}.}
 By \ref{thm:fund-curves}, there is an isometry $m$ of $\mathbb{R}^3$
 such that $m(\gamma(s))=\gamma(s+T)$ for any $s$.
-Show that there is a point $p\in \mathbb{R}^3$ that minimizes $|p-m(p)|$
-and consider two cases $m(p)=p$ and $m(p\ne p$.
+Show that there is a point $p\in \mathbb{R}^3$ that minimizes $|p-m(p)|$.
 
+If $m(p)=p$, then show and use that $\gamma$ is bounded.
+
+If $m(p)\ne p$, then show and use that the points $m^n(p)$ for integers $n$ lie on one line.
+
+\parit{Comment.}
+In the second case we might have a \index{glide rotation}\emph{glide rotation}; for example,
+\[m\colon (x,y,z)\mapsto (-y,x,z+1).\]
 
 \parbf{\ref{ex:const-dist}.}
 Show and use that $|\gamma'(t+\ell)-\gamma'(t)|$
@@ -971,8 +977,14 @@ Assume first that intersections are transversal; that is, two tangent lines at d
 Cut the curve at the self-intersections and rearrange the arcs into closed curves.
 Apply \ref{prop:total-signed-curvature}.
 
-In general case, the resulting closed curves might have cusps; in this case their total signed curvature is undefined.
-Perturb curve slightly to make intersections transversal, without increasing their number and keeping the totoal signed curvature the same, and then apply the argument above.
+The case with nontraversal self-intersections requres extra care.
+(In this case the resulting closed curves might have cusps and thus the total signed curvature is undefined.)
+
+For a nontranversal self-intersection, draw a small circle around it
+and replace the two arcs inside by their chords.
+Show that this does not change total signed curvature;
+this aslo removes the self-intersection or makes it transversal,
+and the argument above applies.
 
 
 \parbf{\ref{ex:length'}}; \ref{SHORT.ex:length':reg}.
@@ -1064,10 +1076,10 @@ Prove an analog of \ref{lem:spiral} for these circles.
 Apply the spiral lemma (\ref{lem:spiral}, \ref{ex:osculating-function:b}).
 
 \parit{Computational solution.} 
-We will assume that the curvature does not vanish at $p$, the remaining case is simpler.
-We may assume that $\gamma$ is unit-speed, $p=\gamma(0)$,
-and the center of curvature of $\gamma$ at $p$ is the origin;
-in other words, $\kur(0)\cdot\gamma(0)+ \norm(0)=0$.
+We will assume that the curvature does not vanish at $s$, the remaining case is simpler.
+We may assume that $\gamma$ is unit-speed, $s=0$,
+and the center of curvature of $\gamma$ at $s$ is the origin;
+in other words, $\skur(0)\cdot\gamma(0)+ \norm(0)=0$.
 
 Consider the function $f\:t\mapsto \langle\gamma(t),\gamma(t)\rangle$.
 Direct calculations show that 
@@ -1078,38 +1090,38 @@ f'
 \\
 f''
 &=2\cdot\langle\tan,\gamma\rangle'
-=2\cdot\kur\cdot\langle\norm,\gamma\rangle+2,
+=2\cdot\skur\cdot\langle\norm,\gamma\rangle+2,
 \\
 f'''
-&=2\cdot\kur'\cdot\langle\norm,\gamma\rangle
-+2\cdot\kur\cdot\langle\norm',\gamma\rangle+\cancel{2\cdot\kur\cdot\langle\norm,\tan\rangle}.
+&=2\cdot\skur'\cdot\langle\norm,\gamma\rangle
++2\cdot\skur\cdot\langle\norm',\gamma\rangle+\cancel{2\cdot\skur\cdot\langle\norm,\tan\rangle}.
 \end{align*}
 
 Observe that $\norm'(0)\perp\gamma(0)$.
-Therefore, $f'(0)=0$, $f''(0)=0$, and $f'''(0)\z=-2\cdot\kur'/\kur$.
+Therefore, $f'(0)=0$, $f''(0)=0$, and $f'''(0)\z=-2\cdot\skur'/\skur$.
 
 If the osculating circle supports $\gamma$ at $p$,
 then the function $f$ has a local maximum or minimum at $0$.
-Therefore $f'''(0)=0$ and $\kur'=0$.
+Therefore $f'''(0)=0$ and $\skur'=0$.
 
 \parbf{\ref{ex:support}.}
-Consider the coordinate system with the origin at $p$ and the common tangent line to $\gamma_1$ and $\gamma_2$ as the $x$-axis.
-We may assume that $\gamma_1$ and $\gamma_2$ are defined in $(-\epsilon,\epsilon)$ for small $\epsilon>0$,
+Consider the coordinate system with the origin at $p$ and the common tangent line to $\gamma_0$ and $\gamma_1$ as the $x$-axis.
+We may assume that $\gamma_0$ and $\gamma_1$ are defined in $(-\epsilon,\epsilon)$ for small $\epsilon>0$,
 and they run almost horizontally.
 
-Given $t\in[0,1]$ consider the curve $\gamma_t$ that is tangent and cooriented to the $x$-axis at $\gamma_t(0)\z=p$ and has signed curvature defined by $\skur_t(s)\z\df(1\z-t)\cdot\skur_0(s)+t\cdot\skur_1(s)$.
+Given $t\in[0,1]$ consider the curve $\gamma_t$ that is tangent and cooriented to the $x$-axis at $\gamma_t(0)\z=p$ and has signed curvature defined by $\skur_t(s)\z\df(1\z-t)\cdot\skur_0(s)+t\cdot\skur_0(s)$.
 It exists by \ref{thm:fund-curves-2D}.
 
 Choose $s\approx 0$.
 Consider the curve $\alpha_s\:t\z\mapsto \gamma_t(s)$.
 Show that $\alpha_s$ moves almost vertically up.
-Use that $\gamma_t$ moves almost horizontally to show that in a small neighborhood of $p$, the curve $\gamma_1$ lies above $\gamma_0$,
+Use that $\gamma_t$ moves almost horizontally to show that in a small neighborhood of $p$, the curve $\gamma_0$ lies above $\gamma_0$,
 whence the statement follows.
 
 \parbf{\ref{ex:in-circle}.}
 Move the unit circle straight until its center gets to the base of the loop,
 and then reduce its radius to zero.
-Show that at the moment when the circle first touches the loop, it supports the loop at a point distinct from the base.
+Show that at the last moment when the circle contains the loop, it supports the loop at a point distinct from the base.
 Apply~\ref{prop:supporting-circline}.
 
 
@@ -1146,7 +1158,7 @@ The second part in \ref{ex:between-parallels-1} can be reduced to \ref{ex:in-cir
 
 \parbf{\ref{ex:convex small}.}
 Note that we can assume that $\gamma$ bounds a convex figure~$F$.
-Otherwise, by \ref{prop:convex} its curvature changes sign.
+Otherwise, by \ref{prop:convex} its signed curvature changes sign.
 Therefore, $\gamma$ has zero curvature at some point.
 
 Choose two points $x$ and $y$ surrounded by $\gamma$ such that $|x\z-y|\z>2$.
@@ -1182,8 +1194,8 @@ In fact the diameter can be made arbitrarily close to the length of the curve.
 \end{Figure}
 
 \parbf{\ref{ex:moon-rad}.}
-Show that $\gamma$ contains a simple loop $\gamma_1$.
-Apply \ref{thm:moon-orginal} to $\gamma_1$.
+Start at a leftmost point of $\gamma$ and stop as soon as you visit a point twice.
+Apply \ref{thm:moon-orginal} to the obtained loop.
 
 \parbf{\ref{ex:2-squares}.}
 We may assume that the smaller square is on the left of $\gamma$.
@@ -1194,13 +1206,10 @@ Apply the intermediate value theorem for signed curvature to show that there is 
 
 \parbf{\ref{ex:moon-area}.} 
 Applying rescaling, we may assume that $a=\pi$; that is, our loop bounds area of the unit disc.
-Then apply \ref{thm:moon} to show that the curvature is at least 1 at some point.
+Argue as in \ref{thm:moon} to show that the curvature is at least 1 at some point.
 Argue as at the end of the proof of \ref{thm:4-vert-supporting}, showing that the curvature is at most 1 at some point.
 
 Apply the intermediate value theorem to show that curvature is $1$ at some point.
-
-\parbf{\ref{ex:curve-crosses-circle}.}
-Repeat the proof of \ref{thm:moon} for each cyclic concatenation of an arc of $\gamma$ from $p_i$ to $p_{i+3}$ and the arc of the circle with points $p_{i+4},\z\dots,p_{i-1}$ on it.
 
 \begin{wrapfigure}{r}{20 mm}
 \vskip-2mm
@@ -1208,6 +1217,9 @@ Repeat the proof of \ref{thm:moon} for each cyclic concatenation of an arc of $\
 \includegraphics{mppics/pic-305}
 \vskip-2mm
 \end{wrapfigure}
+
+\parbf{\ref{ex:curve-crosses-circle}.}
+Repeat the proof of \ref{thm:moon} for each cyclic concatenation of an arc of $\gamma$ from $p_i$ to $p_{i+3}$ and the arc of the circle with points $p_{i+4},\z\dots,p_{i-1}$ on it.
 
 An example for the second part can be guessed from the picture.
 
@@ -1225,7 +1237,7 @@ An example for the second part can be guessed from the picture.
 %Show that there is 
 
 \parbf{\ref{ex:berk}.}
-The if part is trivial; let us show the only-if part.
+The only-if part is trivial; let us show the if part.
 Choose two points $p,q\in\gamma$ such that $\dist{p}{q}{}\ge 4$.
 Denote by $\sigma_p$, $\sigma_q$, $r_p$, $r_q$ the incircles and inradii at $p$ and $q$ respectively.
 
@@ -1242,15 +1254,13 @@ make a conclusion.
 In the remaining case $r_p\ge 1$ and $r_q<1$, combine both arguments.
 
 \parit{Source:} The problem is due to Berk Ceylan \cite{ceylan}.
-It is unknown whether \textit{any simple closed plane curve with curvature at most 1 and length at least $4\cdot\pi$ surrounds two disjoint unit discs.}
+It is unknown whether \textit{any simple closed plane curve with curvature at most 1 and length at least $4\cdot\pi$ surrounds two disjoint open  unit discs.}
 
 \parbf{\ref{ex:4x0-torsion}.}
 (A smooth closed space curve without parallel tangent lines was constructed in \ref{ex:no-parallel-tangents}, and the constructed curve has nonzero curvature everywhere.)
 
 Observe that the tangent indicatrix $\tan$ of $\gamma$ is a smooth simple closed spherical curve.
-Show that each point of $\gamma$ with vanishing torsion corresponds to an {}\emph{inflection point} of $\tan$;
-that is, a point with vanishing geodesic curvature (see Section~\ref{sec:Darboux}).
-
+Show that the geodesic curvature of $\tan$ vanishes precisely where the torsion of $\gamma$ vanishes (see Section~\ref{sec:Darboux}).
 Try to prove that if $\tan$ has less than $4$ inflection points, then it lies in an open hemisphere,
 or extract this statement from the proof of the tennis ball theorem \cite[§ 20]{arnold1994}.
 After that argue as in \ref{thm:fenchel}.
