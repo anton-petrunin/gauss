@@ -977,13 +977,13 @@ Assume first that intersections are transversal; that is, two tangent lines at d
 Cut the curve at the self-intersections and rearrange the arcs into closed curves.
 Apply \ref{prop:total-signed-curvature}.
 
-The case with nontraversal self-intersections requres extra care.
+The case with nontransversal self-intersections requires extra care.
 (In this case the resulting closed curves might have cusps and thus the total signed curvature is undefined.)
 
-For a nontranversal self-intersection, draw a small circle around it
+For a nontransversal self-intersection, draw a small circle around it
 and replace the two arcs inside by their chords.
 Show that this does not change total signed curvature;
-this aslo removes the self-intersection or makes it transversal,
+this also removes the self-intersection or makes it transversal,
 and the argument above applies.
 
 
@@ -1076,7 +1076,7 @@ Prove an analog of \ref{lem:spiral} for these circles.
 Apply the spiral lemma (\ref{lem:spiral}, \ref{ex:osculating-function:b}).
 
 \parit{Computational solution.} 
-We will assume that the curvature does not vanish at $s$, the remaining case is simpler.
+We will assume that the curvature does not vanish at $s$; the remaining case is simpler.
 We may assume that $\gamma$ is unit-speed, $s=0$,
 and the center of curvature of $\gamma$ at $s$ is the origin;
 in other words, $\skur(0)\cdot\gamma(0)+ \norm(0)=0$.
@@ -1100,7 +1100,7 @@ f'''
 Observe that $\norm'(0)\perp\gamma(0)$.
 Therefore, $f'(0)=0$, $f''(0)=0$, and $f'''(0)\z=-2\cdot\skur'/\skur$.
 
-If the osculating circle supports $\gamma$ at $p$,
+If the osculating circle supports $\gamma$ at $s=0$,
 then the function $f$ has a local maximum or minimum at $0$.
 Therefore $f'''(0)=0$ and $\skur'=0$.
 
@@ -1109,19 +1109,19 @@ Consider the coordinate system with the origin at $p$ and the common tangent lin
 We may assume that $\gamma_0$ and $\gamma_1$ are defined in $(-\epsilon,\epsilon)$ for small $\epsilon>0$,
 and they run almost horizontally.
 
-Given $t\in[0,1]$ consider the curve $\gamma_t$ that is tangent and cooriented to the $x$-axis at $\gamma_t(0)\z=p$ and has signed curvature defined by $\skur_t(s)\z\df(1\z-t)\cdot\skur_0(s)+t\cdot\skur_0(s)$.
+Given $t\in[0,1]$ consider the curve $\gamma_t$ that is tangent and cooriented to the $x$-axis at $\gamma_t(0)\z=p$ and has signed curvature defined by $\skur_t(s)\z\df(1\z-t)\cdot\skur_0(s)+t\cdot\skur_1(s)$.
 It exists by \ref{thm:fund-curves-2D}.
 
 Choose $s\approx 0$.
 Consider the curve $\alpha_s\:t\z\mapsto \gamma_t(s)$.
-Show that $\alpha_s$ moves almost vertically up.
-Use that $\gamma_t$ moves almost horizontally to show that in a small neighborhood of $p$, the curve $\gamma_0$ lies above $\gamma_0$,
+Show that if $s\mapsto\alpha_s(t)$ moves, then almost vertically up.
+Use that $\gamma_t$ moves almost horizontally to show that in a small neighborhood of $p$, the curve $\gamma_1$ lies on or above $\gamma_0$,
 whence the statement follows.
 
 \parbf{\ref{ex:in-circle}.}
 Move the unit circle straight until its center gets to the base of the loop,
 and then reduce its radius to zero.
-Show that at the last moment when the circle contains the loop, it supports the loop at a point distinct from the base.
+Show that at the last moment when the disc contains the loop, it supports the loop at a point distinct from the base.
 Apply~\ref{prop:supporting-circline}.
 
 
@@ -1206,7 +1206,7 @@ Apply the intermediate value theorem for signed curvature to show that there is 
 
 \parbf{\ref{ex:moon-area}.} 
 Applying rescaling, we may assume that $a=\pi$; that is, our loop bounds area of the unit disc.
-Argue as in \ref{thm:moon} to show that the curvature is at least 1 at some point.
+Apply \ref{thm:moon} to show that the curvature is at least 1 at some point.
 Argue as at the end of the proof of \ref{thm:4-vert-supporting}, showing that the curvature is at most 1 at some point.
 
 Apply the intermediate value theorem to show that curvature is $1$ at some point.
@@ -1261,7 +1261,7 @@ It is unknown whether \textit{any simple closed plane curve with curvature at mo
 
 Observe that the tangent indicatrix $\tan$ of $\gamma$ is a smooth simple closed spherical curve.
 Show that the geodesic curvature of $\tan$ vanishes precisely where the torsion of $\gamma$ vanishes (see Section~\ref{sec:Darboux}).
-Try to prove that if $\tan$ has less than $4$ inflection points, then it lies in an open hemisphere,
+Try to prove that if $\tan$ has fewer than $4$ such points, then it lies in an open hemisphere,
 or extract this statement from the proof of the tennis ball theorem \cite[§ 20]{arnold1994}.
 After that argue as in \ref{thm:fenchel}.
 

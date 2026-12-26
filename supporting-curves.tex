@@ -229,7 +229,8 @@ The same argument shows that the curvature at $w$ is nonnegative, which is sligh
 
 \parbf{Proof of \ref{prop:convex};} \textit{only-if part.}
 If $F$ is convex, then $\gamma$ is supported by every tangent line.
-Note that each tangent line supports $\gamma$ on one side, say on the right.
+Orient $\gamma$ so that $F$ lies on its left.
+Then every tangent line supports $\gamma$ from the right.
 Since a line has vanishing curvature, the supporting test (\ref{prop:supporting-circline}) implies that $\skur\ge 0$ at each point.
 
 \begin{wrapfigure}{r}{35 mm}
@@ -247,7 +248,7 @@ In other words, there is a line that supports $\gamma$ at two points, say $x$ an
 These points divide $\gamma$ in two arcs $\gamma_1$ and $\gamma_2$, both distinct from the line segment $[x,y]$.
 
 One of the arcs $\gamma_1$ or $\gamma_2$ is parametrized from $x$ to $y$ and the other from $y$ to~$x$.
-Passing to a smaller arc if necessary we can keep the order of endpoints and ensure that the resto of arc lies on the line.
+Passing to smaller arcs if necessary, we can preserve the order of their endpoints on the line and ensure that only their endpoints lie on the line.
 Applying the lens lemma, we get that the arcs $\gamma_1$ and $\gamma_2$ contain points with signed curvatures of opposite signs.
 \qeds
 
@@ -270,7 +271,7 @@ Show that $\gamma$ has a point with absolute curvature less than~$1$.
 
 \begin{thm}{Exercise}\label{ex:convex-lens}
 Let $\gamma$ be a simple smooth plane arc with endpoints $p$ and~$q$.
-Assume that $\gamma$ is not a line segment, it has nonnegative signed curvature and $|p-q|$ is the maximal distance between points on~$\gamma$.
+Assume that $\gamma$ is not a line segment and has nonnegative signed curvature and $|p-q|$ is the maximal distance between points on~$\gamma$.
 Show that the arc $\gamma$ and its chord $[p,q]$ bound a convex figure of the plane.
 \end{thm}
 
@@ -316,8 +317,9 @@ However, as one may see from the spinner-like example on the picture it does not
 }
 
 \begin{thm}{Key lemma}\label{thm:moon}
-Assume $\gamma$ is a simple smooth regular plane loop with interior angle at most $\pi$ at its base $p_0$.
-Then at one point of $\gamma$ (distinct from $p_0$), its osculating circle globally supports $\gamma$ from the inside.
+Assume $\gamma$ is a simple smooth plane loop with base~$p_0$.
+Then at some parameter value its osculating circle globally supports $\gamma$ from the inside.
+Furthermore, if the interior angle at $p_0$ is at most $\pi$, the point of support can be chosen distinct from $p_0$.
 \end{thm}
 
 First, let us show that the theorem follows from the lemma.
@@ -329,10 +331,11 @@ In particular, $\sigma$ lies inside $\gamma$, whence the result.
 \qeds
 
 \parbf{Proof of \ref{thm:moon}.}
+We can assume that $\gamma\colon[0,\ell]\to\mathbb{R}^2$ is unit-speed.
 Denote by $F$ the closed region surrounded by $\gamma$.
 We can assume that $F$ lies on the left from~$\gamma$.
 Arguing by contradiction,
-assume that the osculating circle at each point $p\ne p_0$ on $\gamma$ does not lie in~$F$; in particular $F$ is not a round disc.
+assume that the osculating circle at each $s\in[0,\ell]$ does not lie in~$F$; in particular $F$ is not a round disc.
 
 \begin{figure}[!ht]
 \vskip-0mm
@@ -341,23 +344,24 @@ assume that the osculating circle at each point $p\ne p_0$ on $\gamma$ does not 
 \vskip-2mm
 \end{figure}
 
-Given a point $p\in\gamma$ let us consider the maximal circle that lies completely in $F$ and tangent to $\gamma$ at~$p$.
-This circle, say $\sigma$, will be called the {}\emph{incircle} of $F$ at~$p$;
-its curvature $\skur_\sigma$ has to be larger than $\skur(p)_\gamma$.
-Indeed, since $\sigma$ supports $\gamma$ from the left, by \ref{prop:supporting-circline} we have $\skur_\sigma\ge \skur(p)_\gamma$; in the case of equality, $\sigma$ is the osculating circle at~$p$.
+Given a point $s\in[0,\ell]$ let us consider the maximal circle that lies completely in $F$ and tangent to $\gamma$ at~$s$.
+If the interior angle at $p_0$ is smaller than $\pi$, then we have two such circles at $s=0$ and $s=\ell$ degenerate to a point $p_0$.
+
+Such a circle, say $\sigma$, will be called the {}\emph{incircle} of $F$ at~$s$;
+its curvature $\skur_\sigma$ has to be larger than $\skur(s)_\gamma$.
+Indeed, since $\sigma$ supports $\gamma$ from the left, by \ref{prop:supporting-circline} we have $\skur_\sigma\ge \skur(s)_\gamma$; in the case of equality, $\sigma$ is the osculating circle at~$s$.
 The latter is impossible by our assumption.
 
 It follows that $\sigma$ has to touch $\gamma$ at another point.
 Otherwise, we can increase $\sigma$ slightly while keeping it inside~$F$.
-Furthermore, since the angle at the base is at most $\pi$, two distinct incircles cannot meet on $\gamma$.
 
-Indeed, since $\skur_\sigma> \skur(p)_\gamma$, 
-by \ref{prop:supporting-circline} we can choose a neighborhood $U$ of $p$ such that after a slight increase of $\sigma$, the intersection $U\cap \sigma$ is still in~$F$.
+Indeed, since $\skur_\sigma> \skur(s)_\gamma$,
+by \ref{prop:supporting-circline} we can choose a neighborhood $U$ of $\gamma(s)$ such that after a slight increase of $\sigma$, the intersection $U\cap \sigma$ is still in~$F$.
 On the other hand, if $\sigma$ does not touch $\gamma$ at another point, then after some (maybe smaller) increase of $\sigma$ the complement $\sigma\setminus U$ is still in~$F$.
 That is, a slightly increased $\sigma$ is still in $F$ --- a contradiction.
 
-Choose a point $p_1\ne p_0$ on $\gamma$ so that its incircle $\sigma_1$ does not pass thru $p_0$.
-Choose an arc $\gamma_1$ of $\gamma$ that avoids $p_0$ and runs from $p_1$ to a first point $q_1$ on $\sigma_1$.
+Choose a point $p_1=\gamma(\tfrac\ell2)$; let $\sigma_1$ be its incircle.
+Choose an arc $\gamma_1$ of $\gamma$ that runs from $p_1$ to a first point $q_1$ on $\sigma_1$.
 Denote by $\hat\sigma_1$ and $\check\sigma_1$ two arcs of $\sigma_1$ from $p_1$ to $q_1$ such that the cyclic concatenation of $\hat\sigma_1$ and $\gamma_1$ surrounds~$\check\sigma_1$. 
 
 \begin{wrapfigure}{r}{32 mm}
@@ -470,7 +474,7 @@ According to the key lemma (\ref{thm:moon}), there is a point $p\in\gamma$ such 
 The curve $\gamma$ can be considered as a loop with the base at~$p$.
 Therefore, the key lemma implies the existence of another point $q\in\gamma$ with the same property.
 
-It gives a pair osculating circles that support $\gamma$ from the inside;
+It gives a pair of osculating circles that support $\gamma$ from the inside;
 it remains to find another pair.
 
 In order to get the osculating circles supporting $\gamma$ from the outside, one can repeat the proof of the key lemma taking instead of incircle the circle (or line) of maximal signed curvature that supports the curve from the outside, assuming that $\gamma$ is oriented so that the region on the left from it is bounded.\qeds
