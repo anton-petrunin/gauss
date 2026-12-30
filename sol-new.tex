@@ -1114,7 +1114,7 @@ It exists by \ref{thm:fund-curves-2D}.
 
 Choose $s\approx 0$.
 Consider the curve $\alpha_s\:t\z\mapsto \gamma_t(s)$.
-Show that if $s\mapsto\alpha_s(t)$ moves, then almost vertically up.
+Show that whenever $t\mapsto\alpha_s(t)$ moves, it moves almost vertically up.
 Use that $\gamma_t$ moves almost horizontally to show that in a small neighborhood of $p$, the curve $\gamma_1$ lies on or above $\gamma_0$,
 whence the statement follows.
 
@@ -1146,6 +1146,7 @@ Observe that one of the arcs of curvature 1 in the families shown on the picture
 \end{Figure}
 
 The second part in \ref{ex:between-parallels-1} can be reduced to \ref{ex:in-circle} using the shown family and another family of arcs curved in the opposite direction.
+If the curve in \ref{ex:between-parallels-1} and \ref{ex:in-triangle}touches the boundary, rescale it down a bit, apply the argument and then pass to the limit.
 
 \parit{Remark.} Compare to \ref{ex:moon-rad}.
 
@@ -1164,6 +1165,17 @@ Therefore, $\gamma$ has zero curvature at some point.
 Choose two points $x$ and $y$ surrounded by $\gamma$ such that $|x\z-y|\z>2$.
 Look at the maximal lens bounded by two arcs with a common chord $xy$ that lies in~$F$.
 Apply the supporting test (\ref{prop:supporting-circline}).
+
+\parbf{\ref{ex:sum-radii}.}
+Assume the contrary, look at the picture and think.
+
+\begin{Figure}
+\centering
+\includegraphics{mppics/pic-760}
+\end{Figure}
+
+\parit{Comment.}
+This idea was used by Paul Vincensini in his study of convex curves \cite[70--71]{vincensini1937}.
 
 \parbf{\ref{ex:convex-lens}.}
 Apply the lens lemma (\ref{lem:lens}) to show that $\gamma$ lies on one side from the line $pq$.
@@ -1264,6 +1276,9 @@ Show that the geodesic curvature of $\tan$ vanishes precisely where the torsion 
 Try to prove that if $\tan$ has fewer than $4$ such points, then it lies in an open hemisphere,
 or extract this statement from the proof of the tennis ball theorem \cite[§ 20]{arnold1994}.
 After that argue as in \ref{thm:fenchel}.
+
+\parit{Comment}.
+In fact there are at least 6 points with zero torsion \cite[1.1]{ghomi2013}.
 
 
 %\end{multicols}
@@ -2765,7 +2780,7 @@ By \ref{prop:gamma''}, it maps the $R$-ball in $\T_p$ centered at the origin ont
 Whence the statement follows.
 
 \parbf{\ref{ex:moon-}.}
-Mimic the proof of \ref{thm:moon-orginal} using \ref{ex:disc-:kg}.
+Mimic the proof of \ref{thm:moon} using \ref{ex:disc-:kg}.
 For the last statement, apply \ref{ex:disc-:area}.
 
 \parit{Source:}

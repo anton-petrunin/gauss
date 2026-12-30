@@ -703,6 +703,40 @@ whitelabel.lrt (btex $(u,v,1)$ etex, z.q);
 label.rt (btex $s(u,v)$ etex, z.p);
 endfig;
 
+beginfig(760);
+save u,p;
+path p[];
+u:=1cm;
+
+z.o=origin;
+z.p=(-2,0)*u;
+z.q=(3,0)*u;
+z.pu=z.p rotated -20;
+z.pb=z.p rotated 20;
+z.qt=z.q rotated 20;
+z.qb=z.q rotated -20;
+
+p1=z.pu..z.p..z.pb;
+p2=p1 scaled -1.5;
+
+z.pp= (point 0 of p1)*1.04;
+z.qq= z.pp scaled (-1.5);
+
+p11=z.pp..z.p..(z.pp yscaled -1);
+p12=p11 scaled -1.5;
+
+p21=(subpath (.3,1.8) of p1)--reverse(subpath (.3,1.8) of p2)--cycle;
+
+fill p21 withcolor .8;
+draw p11;
+draw p12;
+draw z.p--z.q;
+
+dOt z.p,z.o,z.q;
+
+label.lft (btex $p$ etex, z.p);
+label.rt (btex $q$ etex, z.q);
+endfig;
 
 beginfig(1050)
 save u,p;
