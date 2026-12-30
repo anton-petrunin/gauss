@@ -2199,7 +2199,7 @@ endfig;
 
 beginfig(63);
 save u;
-u:=1cm;
+u:=.9cm;
 
 save p; path p[];
 p0=(0,0)*u..(0,1)*u..(1,0)*u..(0,-1)*u..cycle;
@@ -2315,7 +2315,9 @@ save p; path p[];
 p0=z.x{right}..z.xy..z.y{right}..z.yx{-1,.2}..cycle;
 
 hatchfill p0  withcolor (67, 1.5mm, -.5bp);
-draw p0;
+drawarrow subpath (0,1) of p0;
+drawarrow subpath (1,3) of p0;
+draw subpath (3,4) of p0;
 
 draw ddline(z.x,z.y)(.4,.3)dashed evenly;
 
@@ -3187,24 +3189,24 @@ endfig;
 
 beginfig(230) 
 save u;
-u:=1cm;
+u:=.833333333cm;
 
 z.pp=(2,0)*u;
 z.qq=(-2,0)*u;
 z.s=(.5,1.5)*u;
 
 save p; path p[];
-p0=(ddline(z.pp,z.qq)(0.1, 0.1)) shifted (0,y.s);
-draw p0;
 
 z.p=.2[z.pp,z.qq];
 z.q=.8[z.pp,z.qq];
 z.sq=(0,.7)*u;
 
 p1=z.p{dir 170}..z.s{left}..z.sq..{dir -120}z.q;
-draw p1;
+draw subpath (2,3) of p1;
 
-draw ddline(z.pp,z.qq)(0.1, 0.1);
+p0=(ddline(z.p,z.q)(0.3, 0.3));
+draw p0 shifted (0,y.s);
+draw p0;
 
 %drawarrow subpath (0,1.4) of p0;
 drawarrow subpath (0,2) of p1;

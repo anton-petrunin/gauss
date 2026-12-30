@@ -40,16 +40,6 @@ Suppose that there is $\epsilon>0$ such that the arc $\gamma_2|_{[t_2-\epsilon, 
 then we say that $\gamma_1$ \index{supporting!curve}\emph{locally supports} $\gamma_2$ at the time parameters $t_1$ and $t_2$.
 Furthermore, if the curves on the picture are oriented according to the arrows, then $\gamma_1$ supports $\gamma_2$ from the right at $p$ (as well as $\gamma_2$ supports $\gamma_1$ from the left at~$p$).
 
-Suppose $\gamma_1$ is a simple curve that cuts the plane into two closed regions, one lies on the left and the other on the right from~$\gamma_1$.
-We say that $\gamma_1$ \index{supporting!curve}\emph{globally supports} $\gamma_2$ at point $p=\gamma_2(t_2)$ 
-if $\gamma_2$ runs in one of these closed regions, and 
-$p$ lies on~$\gamma_1$.
-
-Further, suppose $\gamma_2$ is a simple closed plane curve.
-By Jordan's theorem (\ref{thm:jordan}), $\gamma_2$ cuts from the plane two closed regions, one is bounded and the other is unbounded.
-We say that a point $p$ lies {}\emph{inside} (respectively, {}\emph{outside}) $\gamma_2$ if $p$ lies in the bounded region (respectively, unbounded) region.
-In this case, we say that $\gamma_1$ supports $\gamma_2$ \index{supporting!curve}\emph{from the inside} (\index{supporting!curve}\emph{from the outside}) if $\gamma_1$ supports $\gamma_2$ and lies inside $\gamma_2$ (respectively outside $\gamma_2$). 
-
 If $\gamma_1$ and $\gamma_2$ share a point $p=\gamma_1(t_1)=\gamma_2(t_2)$ and are not tangent at $t_1$ and $t_2$, then at time $t_2$ the curve $\gamma_2$ crosses $\gamma_1$  moving from one of its sides to the other.
 It follows that $\gamma_1$ cannot locally support $\gamma_2$ at the time parameters $t_1$ and $t_2$.
 Whence we get the following.
@@ -62,6 +52,16 @@ Then $\gamma_1$ is tangent to $\gamma_2$ at $t_1$ and $t_2$.
 In such a case, if the curves are cooriented, and the region $R$ in the definition of supporting curves lies on the right (left) from the arc of $\gamma_1$, then we say that 
 $\gamma_1$ supports $\gamma_2$ from the left (respectively right).
 \end{thm}
+
+Suppose $\gamma_1$ is a simple curve that cuts the plane into two closed regions, one lies on the left and the other on the right from~$\gamma_1$.
+We say that $\gamma_1$ \index{supporting!curve}\emph{globally supports} $\gamma_2$ at point $p=\gamma_2(t_2)$
+if $\gamma_2$ runs in one of these closed regions, and
+$p$ lies on~$\gamma_1$.
+
+Further, suppose $\gamma_2$ is a simple closed plane curve.
+By Jordan's theorem (\ref{thm:jordan}), $\gamma_2$ cuts from the plane two closed regions, one is bounded and the other is unbounded.
+We say that a point $p$ lies {}\emph{inside} (respectively, {}\emph{outside}) $\gamma_2$ if $p$ lies in the bounded region (respectively, unbounded) region.
+In this case, we say that $\gamma_1$ supports $\gamma_2$ \index{supporting!curve}\emph{from the inside} (\index{supporting!curve}\emph{from the outside}) if $\gamma_1$ supports $\gamma_2$ and lies inside $\gamma_2$ (respectively outside $\gamma_2$).
 
 We say that a smooth plane curve $\gamma$ has a \index{vertex of  curve}\emph{vertex} at $s$
 if the signed curvature function is critical at $s$;
@@ -115,7 +115,7 @@ Give an example of two simple curves $\gamma_0$ and $\gamma_1$ satisfying the ab
 \end{thm}
 
 According to \ref{thm:DNA}, for any closed smooth curve that runs in a unit disc, the average of its absolute curvature is at least~1; in particular, there is a point where the absolute curvature is at least~1.
-The following exercise says that this statement also holds for loops.
+The following exercise says that the last conclusion also holds for loops.
 
 \begin{thm}{Exercise}\label{ex:in-circle}
 Assume a smooth plane loop $\gamma$ runs in a unit disc.
@@ -172,12 +172,13 @@ Assume $\gamma$ runs strictly on the right side (left side) of the oriented line
 Then $\gamma$ has a point with positive (respectively negative) signed curvature.
 \end{thm}
 
-{
 
-\begin{wrapfigure}{o}{35 mm}
+\begin{wrapfigure}[11]{o}{35 mm}
 \vskip-4mm
 \centering
 \includegraphics{mppics/pic-22}
+\bigskip
+\includegraphics{mppics/pic-230}
 \vskip0mm
 \end{wrapfigure}
 
@@ -185,13 +186,9 @@ The lemma fails for curves with self-intersections.
 For example, the curve $\gamma$ on the picture always turns right, 
 so it has negative curvature everywhere, but it lies on the right side of the line $xy$.
 
-}
+It is tempting to check a point of $\gamma$ that maximizes the distance to the line $xy$, but the curvature of at this point might vanish.
+The following proof provides a walk around this issue.
 
-\begin{wrapfigure}[6]{i}{50 mm}
-\vskip-3mm
-\centering
-\includegraphics{mppics/pic-24}
-\end{wrapfigure}
 
 \parbf{Proof.}
 Choose points $p$ and $q$ on the line $xy$
@@ -201,29 +198,25 @@ We can assume that $p$ and $q$ lie sufficiently far from $x$ and $y$, so the hal
 Consider the smallest disc segment with chord $[p,q]$ that contains~$\gamma$.
 Its arc $\sigma$ supports $\gamma$ at some point $w=\gamma(t_0)$; we can assume that $w$ is the first point of $\gamma$ on $\sigma$.
 
+{
+
+\begin{wrapfigure}{o}{50 mm}
+\vskip-3mm
+\centering
+\includegraphics{mppics/pic-24}
+\bigskip
+\includegraphics{mppics/pic-23}
+\end{wrapfigure}
+
 Let us parametrize $\sigma$ from $p$ to~$q$.
 Note that $\gamma$ and $\sigma$ are tangent and cooriented at~$w$.
 If not, then the arc of $\gamma$ from $w$ to $y$ would be trapped in the curvilinear triangle $xwp$ bounded by the line segment $[p,x]$ and the arcs of $\sigma$,~$\gamma$.
 But this is impossible since $y$ does not belong to this triangle.
 
-{
-
-\begin{wrapfigure}{o}{50 mm}
-\vskip-4mm
-\centering
-\includegraphics{mppics/pic-23}
-\bigskip
-\includegraphics{mppics/pic-230}
-\end{wrapfigure}
-
 It follows that $\sigma$ supports $\gamma$ at $t_0$ from the right.
 By \ref{prop:supporting-circline}, 
 \[\skur(w)_\gamma\ge \skur_\sigma >0.\]
 \qedsf
-
-\parit{Remark.}
-Instead of taking the minimal disc segment, one can take a point $w$ on $\gamma$ that maximizes the distance to the line $xy$.
-The same argument shows that the curvature at $w$ is nonnegative, which is slightly weaker than the required positive curvature.
 
 }
 
@@ -263,7 +256,7 @@ Show that $\gamma$ has a point with absolute curvature less than~$1$.
 \end{thm}
 
 \begin{wrapfigure}{r}{45 mm}
-\vskip-0mm
+\vskip-4mm
 \centering
 \includegraphics{mppics/pic-713}
 \vskip0mm
@@ -284,12 +277,14 @@ Try to prove that $\gamma$ lies in a unit disc.
 
 \section{Moon in a puddle}
 
+In the last exercise we tried to put a curve in a unit disc.
+Now we will try to put a unit disc inside a curve.
 The following theorem is a slight generalization of the theorem proved by Vladimir Ionin and German Pestov \cite{ionin-pestov}.\index{Ionin--Pestov theorem}
 For convex curves, this result was known earlier \cite[§ 24]{blaschke}.
 
 
 \begin{wrapfigure}{r}{18 mm}
-\vskip-8mm
+\vskip-6mm
 \centering
 \includegraphics{mppics/pic-67}
 \vskip-2mm
@@ -390,19 +385,17 @@ Therefore we can choose a shortest arc $\gamma_2\subset \gamma_1$ that runs betw
 Since $p_2$ is the midpoint of $\gamma_1$, we have that
 \[\length \gamma_2\le \tfrac12\cdot\length\gamma_1.\eqlbl{eq:length<length/2}\]
 
-Repeating this construction recursively,
-we get an infinite sequence of arcs $\gamma_1\supset \gamma_2\supset\dots$;
+Repeating this construction recursively, we get an infinite sequence of arcs $\gamma_1\supset \gamma_2\supset\dots$;
 by \ref{eq:length<length/2}, we also get that 
 \[\length\gamma_n\to0\quad\text{as}\quad n\to\infty.\] 
-Therefore, the intersection $\gamma_1\cap\gamma_2\cap\dots$
-contains a single point; denote it by $p_\infty$.
+Therefore, the intersection $\gamma_1\cap\gamma_2\cap\dots$ contains a single point; denote it by $p_\infty$.
 
 Let $\sigma_\infty$ be the incircle at $p_\infty$.
 The circle $\sigma_\infty$ has to touch $\gamma$ at another point, say~$q_\infty$.
 The same argument as above shows that $q_\infty\in\gamma_n$ for any~$n$.
 Hence $q_\infty=p_\infty$ --- a contradiction.
 
-If the interior angle at $p_0$ is at least $\pi$, then start with incircle $\sigma_0$ at $s=0$.
+If the interior angle at $p_0$ is at least $\pi$, then start with  the incircle $\sigma_0$ at $s=0$.
 Follow $\gamma$ from $p_0$ until it meets $\sigma_0$ again;
 let $\gamma_0$ be the resulting arc and let $p_1$ be its midpoint.
 Then continue as above and arrive at a contradiction.
@@ -414,7 +407,8 @@ we have to show that it cannot be $\pi$.
 Suppose the angle is $\pi$.
 Choose a point $p_1$ on $\gamma$ that does not lie on the incircle at $p_0$.
 Then its incircle $\sigma_1$ does not pass thru $p_0$.
-Therefore we can choose $\gamma_1$ as above so that $p_0\notin\gamma_1$ and arrive at a contradiction in the same way.
+Choose a shortest arc $\gamma_1$ of $\gamma\setminus\{p_0\}$ from $p_1$ to another point on $\sigma_1$.
+Repeating the argument above, we arrive at a contradiction.
 \qeds
 
 \begin{thm}{Exercise}\label{ex:moon-rad}
@@ -471,23 +465,26 @@ Any smooth simple closed plane curve is globally supported by its osculating cir
 two from the inside and two from the outside.
 \end{thm}
 
-\parbf{Proof of \ref{thm:4-vert} modulo \ref{thm:4-vert-supporting}.}
-It is sufficient to show that if an osculating circle $\sigma$ at a point $p$ supports $\gamma$ locally, then $p$ is a vertex.
+By Exercise~\ref{ex:vertex-support}, Theorem \ref{thm:4-vert} follows from \ref{thm:4-vert-supporting}.
+
+%\parbf{Proof of \ref{thm:4-vert} modulo \ref{thm:4-vert-supporting}.}
+%It is sufficient to show that if an osculating circle $\sigma$ at a point $p$ supports $\gamma$ locally, then $p$ is a vertex.
+
+%If not, then a small arc around $p$ has strictly monotone signed curvature.
+%Applying the spiral lemma (\ref{lem:spiral}, \ref{ex:osculating-function:b}) we get that the osculating circles at this arc are nested.
+%In particular, the curve $\gamma$ crosses $\sigma$ at~$p$.
+%Therefore $\sigma$ does not support $\gamma$ locally at~$p$.
+%\qeds
+
 
 }
-
-If not, then a small arc around $p$ has strictly monotone signed curvature.
-Applying the spiral lemma (\ref{lem:spiral}, \ref{ex:osculating-function:b}) we get that the osculating circles at this arc are nested.
-In particular, the curve $\gamma$ crosses $\sigma$ at~$p$. 
-Therefore $\sigma$ does not support $\gamma$ locally at~$p$.
-\qeds
-
-
-
 
 
 \parbf{Proof of \ref{thm:4-vert-supporting}.}
 We can assume that our curve $\gamma$ is not a circle; otherwise there is nothing to prove.
+
+
+
 
 According to the key lemma (\ref{thm:moon}), there is a point $p\in\gamma$ such that its osculating circle supports $\gamma$ from the inside.
 The curve $\gamma$ can be considered as a loop with the base at~$p$.
@@ -552,6 +549,7 @@ that is, $\dist{p}{q}{}\ge 4$ for some points $p,q\in\gamma$.
 %\begin{thm}{Advanced exercise}\label{ex:order} Show that the points $a,b,c,d$ guaranteed by \ref{thm:4-vert-supporting} can be chosen so that they appear in the same order on the curve and the osculating circles at $a$ and $c$ support the curve from the inside and $b$ and $d$ support the curve from the outside. \end{thm}
 
 The following exercise is a version of the four-vertex theorem for space curves without parallel tangents; they exist by \ref{ex:no-parallel-tangents}.
+Compare with \ref{ex:torsion-indicatrix}.
 
 \begin{thm}{Advanced exercise}\label{ex:4x0-torsion}
 Let $\gamma$ be a closed smooth space curve that has no pair of points with parallel tangent lines.
