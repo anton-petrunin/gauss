@@ -343,8 +343,8 @@ Arguing by contradiction, assume that the osculating circle at each $s\z\in[0,\e
 \end{figure}
 
 
-Given $s\in[0,\ell]$, consider the largest circle $\sigma\ni \gamma(s)$ in $F$ with the center on the normal line to $\gamma$ at~$s$.
-This circle will be called the \emph{incircle} at~$s$
+Given $s\in[0,\ell]$, consider the circle $\sigma\ni \gamma(s)$ in $F$ with the largest radius $r\ge 0$ centered at $\gamma(s)+r\cdot \norm(s)$.
+This circle will be called the \emph{incircle} at~$s$.
 At $s=0$ and $s=\ell$ incircles might degenerate to $p_0$,
 but it may happen only if the interior angle at $p_0$ is smaller than $\pi$.
 
@@ -363,8 +363,9 @@ If it is larger than $\pi$, the other branch does not obstruct the increase.)
 On the other hand, if $\sigma$ does not touch $\gamma$ at another point, then after some (maybe smaller) increase of $\sigma$ the complement $\sigma\setminus U$ is still in~$F$.
 That is, a slightly increased $\sigma$ is still in $F$ --- a contradiction.
 
+Suppose the interior angle at $p_0$ is less than $\pi$, so both incircles at $s=0$ and $s=\ell$  degenerate to $p_0$.
 Choose a point $p_1=\gamma(\tfrac\ell2)$; let $\sigma_1$ be its incircle.
-Choose a shortest arc $\gamma_1$ of $\gamma$ that runs between $p_1$ another point $q_1$ on $\sigma_1\cap\gamma$.
+Choose a shortest arc $\gamma_1$ of $\gamma$ that runs between $p_1$ and another point $q_1$ on $\sigma_1\cap\gamma$.
 Denote by $\hat\sigma_1$ and $\check\sigma_1$ two arcs of $\sigma_1$ from $p_1$ to $q_1$ such that the cyclic concatenation of $\hat\sigma_1$ and $\gamma_1$ surrounds~$\check\sigma_1$. 
 
 \begin{wrapfigure}{r}{32 mm}
@@ -387,7 +388,7 @@ On the other hand, by construction, $p_2\in \sigma_2$ and $p_2\notin \sigma_1$ -
 
 Recall that $\sigma_2$ has to meet $\gamma$ at another point.
 As we have just seen, this point lies on $\gamma_1$.
-Therefore we can choose a shorest arc $\gamma_2\subset \gamma_1$ that runs between $p_2$ and another point $q_2$ on $\sigma_2$.
+Therefore we can choose a shortest arc $\gamma_2\subset \gamma_1$ that runs between $p_2$ and another point $q_2$ on $\sigma_2$.
 Since $p_2$ is the midpoint of $\gamma_1$, we have that
 \[\length \gamma_2\le \tfrac12\cdot\length\gamma_1.\eqlbl{eq:length<length/2}\]
 
@@ -398,17 +399,23 @@ by \ref{eq:length<length/2}, we also get that
 Therefore, the intersection $\gamma_1\cap\gamma_2\cap\dots$
 contains a single point; denote it by $p_\infty$.
 
-Let $\sigma_\infty$ be the incircle at $p_\infty$; it has to touch $\gamma$ at another point, say~$q_\infty$.
+Let $\sigma_\infty$ be the incircle at $p_\infty$.
+The circle $\sigma_\infty$ has to touch $\gamma$ at another point, say~$q_\infty$.
 The same argument as above shows that $q_\infty\in\gamma_n$ for any~$n$.
-Hence $q_\infty =p_\infty$ --- a contradiction.
+Hence $q_\infty=p_\infty$ --- a contradiction.
+
+If the interior angle at $p_0$ is at least than $\pi$, then start with incircle $\sigma_0$ at $s=0$.
+Choose arc $\gamma_0$ in $\gamma$ from $0$ to the first point on $\sigma_0$;
+let $p_1$ be the midpoint of $\gamma_0$.
+Then continuing as above we arrive at a contradiction.
 
 Now suppose $p_0$ is the only point of support.
 In this case the interior angle at $p_0$ must be at least $\pi$;
 we have to show that it cannot be $\pi$.
 
-If this is the case, then two distinct incircles cannot meet on $\gamma$.
-Now notice that the proof above implies existence of a point of support in any arc of $\gamma$ between two on an incircle.
-Thus we can start with such an arc $p_0\notin\gamma_1$ and arrive at a contradiction in the same way.
+Choose a point $p_1$ on $\gamma$ that does not lie on the incircle at $p_0$.
+Then its incircle $\sigma_1$ does not pass thru $p_0$.
+Therefore we can choose $\gamma_1$ as above so that $p_0\notin\gamma_1$ and arrive at a contradiction in the same way.
 \qeds
 
 \begin{thm}{Exercise}\label{ex:moon-rad}
