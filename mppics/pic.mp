@@ -2243,7 +2243,7 @@ label.ulft(btex $x$ etex, z.y);
 label.lrt(btex $p_1$ etex, z.p1);
 label.urt(btex $q_1$ etex, z.q1);
 label.rt(btex $p_2$ etex, z.p2);
-label.llft(btex $s$ etex, z.s);
+label.llft(btex $w$ etex, z.s);
 label.urt(btex $\gamma_1$ etex, point 1.5 of p1);
 label.ulft(btex $\hat\sigma_1$ etex, point 1.5 of p0);
 whitelabel(btex $\check\sigma_1$ etex, point .6 of p0);
