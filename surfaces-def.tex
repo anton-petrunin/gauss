@@ -53,8 +53,9 @@ where each function $f_+$, $f_-$, $g_+$, $g_-$, $h_+$, and $h_-$ is defined in a
 Any point $p\in\mathbb{S}^2$ lies in one of these graphs therefore $\mathbb{S}^2$ is a smooth surface.
 
 \section{Surfaces with boundary}
-A connected subset in a surface that is bounded by one or more piecewise
-smooth curves is called a \index{surface!with boundary}\emph{surface with boundary}; such curves form the \index{boundary!line}\emph{boundary line} of the surface.
+
+A connected closed subset in a surface that is bounded by one or more piecewise
+smooth disjoint simple curves is called a \index{surface!with boundary}\emph{surface with boundary}; such curves form the \index{boundary!line}\emph{boundary line} of the surface.
 
 When we say {}\emph{surface} we usually mean a {}\emph{smooth surface without boundary}.
 If needed, one may use the term {}\emph{surface with possibly nonempty boundary}.
@@ -191,6 +192,11 @@ A connected set $\Sigma\subset \mathbb{R}^3$ is a smooth surface if and only if 
 A function $g\: \Sigma \to \mathbb{R}$ defined on a smooth surface $\Sigma$ is said to be \index{smooth!function}\emph{smooth} if for any chart $s \: U\to \Sigma$,
 the composition $g\circ s$ is smooth; that is, all partial derivatives $\frac{\partial^{m+n}}{\partial u^m\partial v^n}(g\circ s)$ are defined and continuous in the domain of definition.
 
+A family of charts that cover all points of the surface is called \index{atlas}\emph{atlas}.
+By the inverse function theorem, the condition on partial derivatives of $g\circ s$ can be checked only for the charts in an atlas.
+For example, the local coordinates $u$ and $v$ for any chart $s$ are smooth functions on $W=s(U)$.
+
+
 \begin{thm}{Exercise}\label{ex:smooth-fun(surf)}
 Let $\Sigma\subset \mathbb{R}^3$ be a smooth surface.
 Show that a function $g\:\Sigma\to\mathbb{R}$ is smooth if and only if for any point $p\in \Sigma$ there is a smooth function $h\:N\to\mathbb{R}$ defined in a neighborhood $N\subset \mathbb{R}^3$ of $p$ such that the equality $g(q)=h(q)$ holds for $q\in \Sigma\cap N$.
@@ -212,14 +218,15 @@ Show that $s$ is a chart of the unit sphere centered at $(0,0,1)$; describe the 
 \vskip0mm
 \end{wrapfigure}
 
-Let $\gamma(t)=(x(t),y(t))$ be a plane curve.
-Recall that the \index{surface!of revolution}\emph{surface of revolution} of the curve $\gamma$ around the $x$-axis can be described as the 
+
+Recall that the \index{surface!of revolution}\emph{surface of revolution} is a surface that can be obtained by rotating a plane curve, say $\gamma$, around a line in this plane.
+If the line is the $x$-axis and $\gamma(t)=(x(t),y(t))$, then the surface of revolution is the
 image of the map 
 \[(t, s)\mapsto (x(t), y(t)\cdot\cos s,y(t)\cdot\sin s).\]
 The parameters $t$ and $s$ are called \index{latitude}\emph{latitude} and \index{longitude}\emph{longitude} respectively;
 for fixed $t$ or $s$ the obtained curves are called \index{parallel}\emph{parallels} or
 \index{meridian}\emph{meridians} respectively. 
-The parallels are formed by circles in the plane perpendicular to the axis of rotation.
+The parallels are formed by circles (possibly degenerate to a point) in a plane perpendicular to the axis of rotation.
 The curve $\gamma$ is called the \index{generatrix}\emph{generatrix} of the surface.
 
 \begin{thm}{Exercise}\label{ex:revolution}
@@ -278,7 +285,7 @@ Open convex subsets of the plane bounded by smooth closed curves are diffeomorph
 
 
 \begin{subthm}{ex:star-shaped-disc:nonsmooth}
-Any pair of open convex subsets of the plane are diffeomorphic to each other.
+Any pair of nonempty open convex subsets of the plane are diffeomorphic to each other.
 \end{subthm}
 
 \begin{subthm}{ex:star-shaped-disc:star-shaped}
